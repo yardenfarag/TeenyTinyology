@@ -6,6 +6,9 @@ underwater()   inside a pond: surface at y ~ 430, light rays, plants on the bott
 parchment()    field-guide paper for diagrams
 skin_section() a dog's skin cut open: fur, dermis, fat (with a vein), muscle   (e003)
 vessel()       inside a blood vessel; blood_cells() streams the cells per frame (e003)
+rainforest()   sunny Costa Rican rainforest edge, open middle (e006)
+flower_tube()  inside a firebush flower, magnified; nectar pool at FLOWER_FLOOR; age 0..1 wilts it (e006)
+bokeh()        soft out-of-focus forest light for big close-ups (e006)
 Animated details (ripples, shimmer, floating motes) are separate functions drawn per frame.
 """
 import math
@@ -1029,3 +1032,161 @@ def gut(seed=33):
         return s
 
     return _cached(("gut", seed), build)
+
+
+# ================================================================ hummingbird country (episode 006)
+def _leaf(c, x, y, L, w, ang):
+    """A pointed tropical leaf (lance shape) from its base at (x, y)."""
+    c.save()
+    c.translate(x, y)
+    c.rotate(ang)
+    c.move_to(0, 0)
+    c.curve_to(L * 0.3, -w, L * 0.7, -w * 0.8, L, 0)
+    c.curve_to(L * 0.7, w * 0.8, L * 0.3, w, 0, 0)
+    c.close_path()
+    c.restore()
+
+
+def rainforest(seed=41):
+    """A sunny rainforest edge (Costa Rica): light through the canopy top-left, layers of soft foliage, big
+    dark leaves along the bottom. Open middle (scene y ~500-1500) for a hovering hummingbird and a shrub."""
+    def build():
+        s, c = new_surface(W, HH)
+        r = rng(seed)
+        _grad(c, 0, HH, [(0, "#f4f1d4"), (0.3, "#d6e6b4"), (0.65, "#9cc283"), (1, "#3f6a3a")])
+        c.paint()
+        g = cairo.RadialGradient(230, 230, 0, 230, 230, 900)
+        g.add_color_stop_rgba(0, 1, 0.98, 0.86, 0.95)
+        g.add_color_stop_rgba(1, 1, 0.98, 0.86, 0)
+        c.set_source(g)
+        c.paint()
+        # far canopy: pale blue-green clouds of leaves along the top and the sides
+        for _ in range(70):
+            x = r.choice((r.uniform(-100, 300), r.uniform(700, W + 100), r.uniform(-100, W + 100)))
+            y = r.uniform(-80, 520) if x > 0 else r.uniform(-80, 900)
+            c.arc(x, y, r.uniform(60, 150), 0, TAU)
+            c.set_source_rgba(*mix(hexc("#b9d4a8"), hexc("#94bb8e"), r.random())[:3], 0.55)
+            c.fill()
+        # mid layer: soft trunks and hanging leaves
+        for x in (90, 960):
+            c.rectangle(x - 26, 0, 52, HH)
+            c.set_source_rgba(*hexc("#7d8e64")[:3], 0.35)
+            c.fill()
+        for _ in range(90):
+            x, y = r.uniform(-60, W + 60), r.uniform(200, 1500)
+            if 300 < x < 780 and 500 < y < 1300:
+                continue                                   # keep the middle open
+            _leaf(c, x, y, r.uniform(90, 200), r.uniform(18, 38), r.uniform(0, TAU))
+            c.set_source_rgba(*mix(hexc("#7fae6a"), hexc("#5f9258"), r.random())[:3], 0.55)
+            c.fill()
+        # sun rays
+        for k in range(6):
+            a = 0.45 + k * 0.13
+            c.move_to(230, 230)
+            c.line_to(230 + math.cos(a - 0.03) * 2200, 230 + math.sin(a - 0.03) * 2200)
+            c.line_to(230 + math.cos(a + 0.03) * 2200, 230 + math.sin(a + 0.03) * 2200)
+            c.close_path()
+            c.set_source_rgba(1, 0.98, 0.85, 0.06)
+            c.fill()
+        # near ground: big dark leaves along the bottom
+        for _ in range(60):
+            x, y = r.uniform(-80, W + 80), r.uniform(1620, HH + 40)
+            _leaf(c, x, y, r.uniform(180, 320), r.uniform(40, 70), r.uniform(-2.6, -0.5))
+            c.set_source_rgba(*mix(hexc("#3d6a35"), hexc("#2c5229"), r.random()))
+            c.fill()
+        return s
+
+    return _cached(("rainforest", seed), build)
+
+
+FLOWER_FLOOR = 1520   # flower_tube(): top of the nectar pool (world)
+
+
+def flower_tube(seed=42, age=0.0):
+    """Inside a firebush flower, magnified ~150x: we look along the slim tube. Warm orange-red walls with fine
+    veins and tiny hairs, the bright mouth of the flower at the top (petal lobes against the sky), a pool of
+    nectar at the bottom (top at FLOWER_FLOOR). age 0..1 browns and dims it (a flower lasts about a day)."""
+    def build():
+        s, c = new_surface(W, HH)
+        r = rng(seed)
+        top, mid, low = mix(hexc("#ffd9a8"), hexc("#d9b08a"), age), mix(hexc("#f07a3e"), hexc("#a8643e"), age), \
+            mix(hexc("#a8261e"), hexc("#5e3020"), age)
+        _grad(c, 0, HH, [(0, top), (0.25, mid), (0.75, low), (1, mix(low, hexc("#000000"), 0.3))])
+        c.paint()
+        # the mouth: sky-light and five petal lobes at the top
+        g = cairo.RadialGradient(540, 120, 0, 540, 120, 520)
+        g.add_color_stop_rgba(0, 1, 0.98, 0.9, 0.95 * (1 - 0.5 * age))
+        g.add_color_stop_rgba(1, 1, 0.98, 0.9, 0)
+        c.set_source(g)
+        c.paint()
+        for k in range(5):
+            x = 60 + k * 240
+            droop = 60 * age
+            ellipse(c, x, 40 + droop, 170, 120 + droop * 0.5, 0.25 * (k - 2))
+            c.set_source_rgba(*mix(hexc("#f4683a"), hexc("#9a5a36"), age)[:3], 0.95)
+            c.fill()
+        # the side walls curve away (darker) so the middle reads as a tube
+        for side in (-1, 1):
+            x0 = 0 if side < 0 else W
+            g = cairo.LinearGradient(x0, 0, x0 - side * 330, 0)
+            g.add_color_stop_rgba(0, *mix(low, hexc("#000000"), 0.35)[:3], 0.85)
+            g.add_color_stop_rgba(1, *low[:3], 0.0)
+            c.set_source(g)
+            c.rectangle(0, 0, W, HH)
+            c.fill()
+        # veins running down the tube
+        c.set_line_cap(cairo.LINE_CAP_ROUND)
+        for k in range(16):
+            x = 40 + k * 66 + r.uniform(-14, 14)
+            c.move_to(x, 260)
+            for j in range(1, 12):
+                c.line_to(x + 18 * math.sin(j * 0.7 + k) + (x - 540) * 0.04 * j, 260 + j * 120)
+            c.set_source_rgba(*mix(hexc("#ffcf9a"), hexc("#c08a62"), age)[:3], 0.18)
+            c.set_line_width(r.uniform(4, 9))
+            c.stroke()
+        # fine hairs on the wall
+        for _ in range(260):
+            x, y = r.uniform(0, W), r.uniform(300, FLOWER_FLOOR - 40)
+            a = r.uniform(1.2, 1.9)
+            L = r.uniform(10, 22)
+            c.move_to(x, y)
+            c.line_to(x + math.cos(a) * L, y + math.sin(a) * L)
+            c.set_source_rgba(1, 0.9, 0.75, 0.22)
+            c.set_line_width(2)
+            c.stroke()
+        # the nectar pool
+        c.move_to(0, FLOWER_FLOOR + 30)
+        c.curve_to(300, FLOWER_FLOOR - 20, 780, FLOWER_FLOOR - 20, W, FLOWER_FLOOR + 30)
+        c.line_to(W, HH)
+        c.line_to(0, HH)
+        c.close_path()
+        g = cairo.LinearGradient(0, FLOWER_FLOOR - 20, 0, HH)
+        g.add_color_stop_rgba(0, *mix(hexc("#ffe7a6"), hexc("#c9a978"), age)[:3], 0.95)
+        g.add_color_stop_rgba(0.3, *mix(hexc("#f6b84e"), hexc("#a8803e"), age)[:3], 0.95)
+        g.add_color_stop_rgba(1, *mix(hexc("#c97a2a"), hexc("#6e4a22"), age)[:3], 1.0)
+        c.set_source(g)
+        c.fill()
+        ellipse(c, 420, FLOWER_FLOOR + 30, 260, 16)
+        c.set_source_rgba(1, 1, 0.95, 0.45 * (1 - 0.6 * age))
+        c.fill()
+        return s
+
+    return _cached(("flower_tube", seed, round(age, 2)), build)
+
+
+def bokeh(seed=43):
+    """Soft, out-of-focus rainforest light for big close-ups (the hummingbird's head)."""
+    def build():
+        s, c = new_surface(W, HH)
+        r = rng(seed)
+        _grad(c, 0, HH, [(0, "#e8f0cc"), (0.45, "#a9cc8e"), (1, "#4c7a44")])
+        c.paint()
+        for _ in range(55):
+            x, y, rad = r.uniform(-60, W + 60), r.uniform(-60, HH + 60), r.uniform(30, 120)
+            col = r.choice(("#fff6d6", "#d9eebb", "#9cc58a", "#f6c08a"))
+            c.arc(x, y, rad, 0, TAU)
+            c.set_source_rgba(*hexc(col)[:3], r.uniform(0.12, 0.3))
+            c.fill()
+        return s
+
+    return _cached(("bokeh", seed), build)

@@ -11,7 +11,7 @@ import cairo
 from engine.core import Palette, hexc, set_font, text_center
 from engine import style as styles
 from characters import (biscuit, dilly, doodle, kiwi, mango, mochi, noodle, peanut, pickle, pip, pixie, plum, poppy,
-                        roly, toffee)
+                        roly, sprinkle, sprout, toffee)
 
 CELL_W, CELL_H = 560, 560
 
@@ -198,6 +198,34 @@ def cell_toffee(c, st, t):
         toffee.draw_nauplius(c, st, 430 + 25 * (k % 2), 250 + 22 * k, 1.3, phase=t + k, ang=-0.4 * k)
 
 
+def cell_sprout(c, st, t):
+    sprout.draw(c, st, 220, 330, 1.25, hover=1.0, phase=t, happy=0.6, ang=0.05)
+
+
+def cell_sprout_perch(c, st, t):
+    c.set_source_rgba(*hexc("#6a4426"))
+    c.set_line_width(10)
+    c.move_to(80, 452)
+    c.line_to(500, 440)
+    c.stroke()
+    sprout.draw(c, st, 250, 448 - sprout.FEET_Y * 1.25, 1.25, hover=0.0, happy=0.4)
+
+
+def cell_sprinkle(c, st, t):
+    sprinkle.draw_top(c, st, 250, 300, 2.6, phase=t, feel=t, face=True)
+
+
+def cell_sprinkle_true(c, st, t):
+    sprinkle.draw_top(c, st, 250, 300, 2.6, phase=t + 0.3, feel=t, face=False)
+
+
+def cell_sprinkle_side(c, st, t):
+    sprinkle.draw(c, st, 220, 260, 2.4, phase=t * 1.3, run=1.0, feel=t * 2)
+    sprinkle.draw(c, st, 200, 450, 1.8, tuck=1.0, blink=True)
+    for k in range(3):
+        sprinkle.draw_egg(c, st, 380 + 46 * k, 470 - 10 * (k % 2), 1.6, ang=0.3 * k)
+
+
 CELLS = {
     "mochi": [("Mochi", cell_mochi), ("Mochi (napping)", cell_mochi_sleep)],
     "pip": [("Pip", cell_pip), ("Pip (larva)", cell_pip_larva)],
@@ -222,6 +250,10 @@ CELLS = {
              ("Kiwi x-ray: Toffee's roots", cell_kiwi_xray),
              ("Belly: male · mother · Kiwi", cell_kiwi_under)],
     "toffee": [("Toffee: larva, male, needle, sac, roots", cell_toffee)],
+    "sprout": [("Sprout hovering", cell_sprout), ("Sprout perched", cell_sprout_perch)],
+    "sprinkle": [("Sprinkle from above (tiny face)", cell_sprinkle),
+                 ("From above: no eyes (true to life)", cell_sprinkle_true),
+                 ("Side: running · tucked in · eggs", cell_sprinkle_side)],
 }
 
 

@@ -49,7 +49,7 @@ The per-episode `verify.py` scripts in e002/e004 are superseded by `engine.check
   it is *Paragordius varius*). The judge missed this, so check it explicitly.
 - **Hedge open science honestly.** "Scientists think so… but how is still a mystery" is fine. Never state a
   hypothesis as settled (e001 pass 1: an overstated claim had to be reworded).
-- **Every narrated beat needs a visual payoff** **(repeat ×6: e001 pass 2, l001 pass 1, e003 pass 1 twice, e004 pass 1, e005 pass 1 three times)**. e005: "holds on with a crown of hooks" over a head floating in open gut (now sunk among villi drawn IN FRONT of the crown, with a tug on "hooks"/"suckers"); "the oldest ones break off" while the tail was off frame (now the body ends inside the frame and the last two segments pop free on "break"); "swallows Pip" with no swallow (now eyes shut, chin dip on the gulp, a lip lick). Verbs of action (holds, breaks, swallows, hatches) are the ones that go missing: list every verb in the script and name the frame that shows it.
+- **Every narrated beat needs a visual payoff** **(repeat ×7: e001 pass 2, l001 pass 1, e003 pass 1 twice, e004 pass 1, e005 pass 1 three times, e006 pass 1)**. e006: "may even help mites leap aboard" showed sparks and then a mite simply appearing on the petal; the leap (the episode's newest fact) never happened on screen. **A "how it happened" line that comes after the event needs its own actor**: Sprinkle was already in the nostril, so the lens silently rewound. Use a second individual (the line said "mites") and put the verb on its word. e005: "holds on with a crown of hooks" over a head floating in open gut (now sunk among villi drawn IN FRONT of the crown, with a tug on "hooks"/"suckers"); "the oldest ones break off" while the tail was off frame (now the body ends inside the frame and the last two segments pop free on "break"); "swallows Pip" with no swallow (now eyes shut, chin dip on the gulp, a lip lick). Verbs of action (holds, breaks, swallows, hatches) are the ones that go missing: list every verb in the script and name the frame that shows it.
   e004: the "a sac" tag was placed *at* the sac's own coordinates, so the sac grew out behind its own name tag.
   A tag's pointer tip goes at the thing; the bubble must not sit on it. When the thing is the beat, use
   `pointer=False` and put the bubble beside it, and make the sub-line add a fact the caption does not say.
@@ -145,10 +145,14 @@ The per-episode `verify.py` scripts in e002/e004 are superseded by `engine.check
   queued before two earlier labels and held them back 10 s. Run the lag test after every fix pass.
 
 ## Science in the pictures
+- **A gesture for "can't" must not show a different ability** (e006 pass 2). A big hop for "a mite can't fly" showed a
+  mite that jumps; these mites can't jump either (2025 press). Use a reach that goes nowhere instead.
 - **Check each insect's resting posture, not just its anatomy.** Mayflies rest with their wings *upright*, pressed
   together over the back (e001 pass 2). Look up a photo of the resting pose for every new character.
-- **Exits and entrances happen where they really do.** The worm leaves through the tip of the abdomen,
-  underwater, not out of the back (e001 pass 1).
+- **Exits and entrances happen where they really do** **(repeat: e006 pass 1)**. The worm leaves through the tip of the abdomen,
+  underwater, not out of the back (e001 pass 1). e006: mite eggs appeared at the mouthparts and rode on a front leg;
+  mesostigmatid mites lay from an opening on the underside between the leg bases. Look up the opening before
+  animating "lays eggs" (or births, droppings); slide the egg out from under the body and step away from it.
 - **Keep scale consistent across scenes.** If a diagram says "several times longer", every later shot must show
   that length (e001 pass 2). Larvae are tiny; draw them at true relative scale (e001 pass 1).
 - **Background props are rulers too** **(repeat of true relative scale: e003 pass 1; repeat e005 pass 1 twice)**. e005: a 30 cm ruler drawn inside the magnified gut made the gut ~35 cm wide (a cat's is ~1 cm): a size comparison goes on a card of its own, never inside a magnified setting. And egg packets drawn 1/7 of the larva and 4x the crumbs reversed real sizes (120-200 µm vs a 2-5 mm larva): keep one hero item with a glint instead of drawing everything big. Red blood cells drawn at
@@ -228,7 +232,7 @@ The per-episode `verify.py` scripts in e002/e004 are superseded by `engine.check
   board: light up each region as it is named, underline, draw the teaser (l001). **Checklist item:** before
   rendering, list the stretches where nothing new appears on the board (board item starts, camera moves, erasers)
   and fix every one over 5 s at the start or end of a lesson.
-- **A fix is checked like new work** **(repeat ×6: e003 pass 2, e004 passes 2 and 3, e005 passes 2 and 3)**. e005 pass 3: lengthening a label window (to reach 2 s) parked it on the worm's tail exactly when the segments broke off. When you extend a label, re-scrub its new END against the camera framing at that moment, not just its start. e005: sinking Noodle's head among villi (to show her grip) put her face behind the caption bubble in every wide shot and gave the new foreground villi flat rectangular bottoms. **Check after moving a character:** scrub the whole setting and make sure its face stays out of the caption band (y 1340–1460 screen) in every frame; foreground props run off the background or fade out, never end in a straight edge. e004: the pass-1 push-in carried a
+- **A fix is checked like new work** **(repeat ×7: e003 pass 2, e004 passes 2 and 3, e005 passes 2 and 3, e006 pass 2)**. e006: a re-targeted flight path for the closing bird ran its bill straight through another flower on the way; **when a fix re-targets a path, check what lies between the start and the new target.** e005 pass 3: lengthening a label window (to reach 2 s) parked it on the worm's tail exactly when the segments broke off. When you extend a label, re-scrub its new END against the camera framing at that moment, not just its start. e005: sinking Noodle's head among villi (to show her grip) put her face behind the caption bubble in every wide shot and gave the new foreground villi flat rectangular bottoms. **Check after moving a character:** scrub the whole setting and make sure its face stays out of the caption band (y 1340–1460 screen) in every frame; foreground props run off the background or fade out, never end in a straight edge. e004: the pass-1 push-in carried a
   label off the frame; the pass-2 parked label then collided with a tag that still drifted with the camera. After a
   fix, re-scrub the whole window the fix lives in, with every other moving element in it, not just the fixed item. e003 moved two labels away from the badge but kept
   their 0.8 s windows, and a new "heart" tag covered the very worm the fix was meant to show. After every fix pass,
@@ -271,6 +275,30 @@ The per-episode `verify.py` scripts in e002/e004 are superseded by `engine.check
   exited 0 and still reported −14 LUFS, so nothing downstream caught it.
 - **Clear the stills folder before each run.** Stale frames get swept into the contact sheet and look like
   a timing bug (e002, cost a debugging cycle).
+
+- **A "problem → need" pair must match the real cause** (e006 pass 1). "A flower lasts about a day… she needs a ride"
+  was true sentence by sentence, but mites walk flower to flower on one cluster and ride when the cluster runs out.
+  Check cause-and-effect pairs in the script against facts.md, not each sentence alone; if the line is approved, make
+  the picture carry the real cause (e006: the whole cluster browns, no new buds).
+
+## Lenses
+- **A lens must never cover the action of the line it plays over** (e006 pass 1). A lens following Sprout's head hid
+  the purple flower on "Sprout visits all kinds of flowers". For every line in a lens scene, name the subject and
+  check it is outside the lens disk; fade or move the lens for that line.
+- **A lens that follows a character must glide, never swap sides** (e006, own QA): a rule "above him, unless that
+  overlaps, then below" made it jump between frames.
+- **The same object keeps its colours inside and outside a lens** (e006 pass 1); if the lens shows a part that
+  really is a different colour (the black bill tip), frame the lens so the familiar part is in it too.
+- **A lens magnifies ink outlines too** (e006 pass 2). Drawing the world through a 6x-zoomed context turned a thin
+  outline into a black band and the red bill read black. Inside a lens, draw characters AT the lens scale (s * Z)
+  instead of scaling the context, then compare lens and main-view colours at the leader point.
+- **A lens that tracks a moving subject must stay readable along its whole path** (e006 pass 3): checking the
+  colour at one leader point missed a stretch where the lens magnified the bill's dark edge until it filled the glass.
+  Scrub the full path; move the sample point off dark edges and shadows.
+- **"Into an opening": paint the hole, then the thing going in, then the lip in front** (e006 pass 2: the flower's
+  mouth was painted over the bill, so the bill stopped at the petals). `flower(part="body"|"lobes")` in e006.
+- **Characters' heads stay out of the badge corner too, not just labels** (e006 pass 1: a beak close-up put the
+  badge on Sprout's crown). Check every close-up whose subject sits at x < 200, y < 480 (scene coords).
 
 ## Labels and tags (they outlive their qualifiers)
 - **A label must not state what the episode's own `facts.md` forbids.** e002's `facts.md` says in writing

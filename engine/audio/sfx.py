@@ -208,6 +208,19 @@ def shimmer(d=1.2):
     return out
 
 
+def hum(d=1.6, f0=46.0, swell=0.35):
+    """A hummingbird's wings: a soft buzzy hum at the wingbeat (~40-50 Hz) carried by its harmonics (phones can't
+    play 46 Hz itself), wavering slightly, swelling in as the bird arrives and easing out."""
+    t = tv(d)
+    f = f0 * (1 + 0.04 * np.sin(2 * np.pi * 0.9 * t) + 0.02 * np.sin(2 * np.pi * 3.1 * t))
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    tone = sum(np.sin(k * ph + k * 0.7) / (1 + abs(k - 7) * 0.5) for k in range(3, 14))
+    air = _noise(d, 150, 1200) * (0.5 + 0.5 * np.sin(ph)) * 0.6
+    env = np.minimum(np.clip(t / (d * swell), 0, 1), np.clip((d - t) / 0.35, 0, 1)) ** 1.5
+    out = (tone / 6 + air) * env
+    return out / (np.abs(out).max() + 1e-9)
+
+
 LIB = {k: v for k, v in globals().items() if callable(v) and not k.startswith("_") and k not in ("tv", "attack")}
 
 
