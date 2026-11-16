@@ -9,6 +9,8 @@ vessel()       inside a blood vessel; blood_cells() streams the cells per frame 
 rainforest()   sunny Costa Rican rainforest edge, open middle (e006)
 flower_tube()  inside a firebush flower, magnified; nectar pool at FLOWER_FLOOR; age 0..1 wilts it (e006)
 bokeh()        soft out-of-focus forest light for big close-ups (e006)
+grassland()    daylight down among the grass blades, soil at GRASS_GROUND (e007; tint the frame for dusk/night)
+ant_head()     inside an ant's head, magnified: amber light, muscle bands (e007)
 Animated details (ripples, shimmer, floating motes) are separate functions drawn per frame.
 """
 import math
@@ -1190,3 +1192,103 @@ def bokeh(seed=43):
         return s
 
     return _cached(("bokeh", seed), build)
+
+
+# ================================================================ down in the grass (episode 007)
+GRASS_GROUND = 1400   # grassland(): the soil line the ants walk on (world)
+
+
+def _blade(c, x, base, hh, lean, w):
+    """Path of one grass blade as a filled, pointed shape (a round-capped stroke reads as a finger)."""
+    tx, ty = x + lean * hh, base - hh
+    c.move_to(x - w / 2, base)
+    c.curve_to(x - w / 2 + lean * hh * 0.25, base - hh * 0.5, tx - w * 0.22 - lean * hh * 0.1, ty + hh * 0.25, tx, ty)
+    c.curve_to(tx + w * 0.22 - lean * hh * 0.1, ty + hh * 0.25, x + w / 2 + lean * hh * 0.25, base - hh * 0.5,
+               x + w / 2, base)
+    c.close_path()
+
+
+def grassland(seed=51, part="all"):
+    """Daylight, down among the grass blades at an ant's eye level: pale sky, soft far blades, soil at
+    GRASS_GROUND. The middle-right is kept open for a hero blade drawn per frame. Evening and night are made
+    by tinting the finished frame (e007 `tint`), not by other bitmaps.
+    part: "sky" (the sky alone) and "front" (blades and soil on a clear ground) let a moon sit between them."""
+    def build():
+        s, c = new_surface(W, HH)
+        r = rng(seed)
+        if part != "front":
+            _grad(c, 0, GRASS_GROUND, [(0, "#fdf0d0"), (0.55, "#eaf0c8"), (1, "#cfe2a6")])
+            c.paint()
+            g = cairo.RadialGradient(250, 330, 0, 250, 330, 760)
+            g.add_color_stop_rgba(0, 1, 0.97, 0.84, 0.85)
+            g.add_color_stop_rgba(1, 1, 0.97, 0.84, 0)
+            c.set_source(g)
+            c.paint()
+        if part == "sky":
+            return s
+        c.set_line_cap(cairo.LINE_CAP_ROUND)
+        for _ in range(38):                       # far blades, out of focus: wide, pale, soft
+            x = r.uniform(-60, W + 60)
+            hh = r.uniform(450, 980)          # the top of the picture stays open sky
+            lean = r.uniform(-0.25, 0.25)
+            col = mix(hexc("#bcd596"), hexc("#a2c47e"), r.random())
+            for k, a in ((1.0, 0.13), (0.55, 0.17)):
+                _blade(c, x, GRASS_GROUND + 30, hh, lean, r.uniform(50, 96) * k)
+                c.set_source_rgba(col[0], col[1], col[2], a)
+                c.fill()
+        for _ in range(64):                       # middle blades, sharper; few tall ones around the hero blade
+            x = r.uniform(-30, W + 30)
+            hh = r.uniform(220, 780)
+            if 520 < x < 900 and hh > 330:
+                hh = r.uniform(160, 330)
+            lean = r.uniform(-0.3, 0.3)
+            col = mix(hexc("#8fb964"), hexc("#6f9e4c"), r.random())
+            _blade(c, x, GRASS_GROUND + 20, hh, lean, r.uniform(14, 28))
+            c.set_source_rgba(col[0], col[1], col[2], 0.55)
+            c.fill()
+        _grad(c, GRASS_GROUND - 6, HH, [(0, "#9a7a50"), (0.2, "#84653f"), (1, "#5a422a")])   # soil
+        c.rectangle(0, GRASS_GROUND - 6, W, HH - GRASS_GROUND + 6)
+        c.fill()
+        ellipse(c, 540, GRASS_GROUND + 6, 700, 26)                                         # light on the soil top
+        c.set_source_rgba(*hexc("#c9a978", 0.5))
+        c.fill()
+        for _ in range(150):                      # crumbs and pebbles
+            x, y = r.uniform(0, W), r.uniform(GRASS_GROUND + 8, HH)
+            ellipse(c, x, y, r.uniform(4, 16), r.uniform(3, 9), r.uniform(0, 3))
+            c.set_source_rgba(*hexc(r.choice(("#6e5334", "#b08f62", "#4f3a24")), r.uniform(0.3, 0.7)))
+            c.fill()
+        _grass_blades(c, r, GRASS_GROUND + 4, GRASS_GROUND + 30, 70, ("#7fae52", "#5f9440"), (40, 150), (7, 13), 0.9)
+        _grass_blades(c, r, GRASS_GROUND + 150, HH + 60, 240, ("#6f9e48", "#4f7d32"), (80, 240), (8, 16))
+        return s
+
+    return _cached(("grassland", seed, part), build)
+
+
+def ant_head(seed=52):
+    """Inside an ant's head, magnified: warm amber light through the shell, jaw-muscle bands down both sides,
+    soft light patches. The brain and what sits beside it are drawn per frame (e007)."""
+    def build():
+        s, c = new_surface(W, HH)
+        r = rng(seed)
+        g = cairo.RadialGradient(540, 1000, 80, 540, 1000, 1250)
+        g.add_color_stop_rgba(0, *hexc("#e2a66c"))
+        g.add_color_stop_rgba(0.55, *hexc("#bd7c4a"))
+        g.add_color_stop_rgba(1, *hexc("#6e4226"))
+        c.set_source(g)
+        c.paint()
+        c.set_line_cap(cairo.LINE_CAP_ROUND)
+        for side in (-1, 1):                      # jaw muscles: long bands fanning down each side
+            for k in range(9):
+                x0 = 540 + side * (430 + k * 46)
+                c.move_to(x0, 150)
+                c.curve_to(x0 + side * 60, 700, x0 - side * 40, 1400, x0 - side * 170, HH)
+                c.set_source_rgba(*hexc("#f0b98a" if k % 2 else "#8a5230", 0.16))
+                c.set_line_width(34)
+                c.stroke()
+        for _ in range(60):
+            ellipse(c, r.uniform(0, W), r.uniform(0, HH), r.uniform(30, 160), r.uniform(20, 110), r.uniform(0, 3))
+            c.set_source_rgba(1, 0.85, 0.6, r.uniform(0.02, 0.05))
+            c.fill()
+        return s
+
+    return _cached(("ant_head", seed), build)

@@ -379,6 +379,10 @@ def check_layout(tl, ctx, fps=4.0):
     return out
 
 
+STILL_WINDOW = 4.0     # seconds: a stretch this long...
+STILL_RATIO = 0.12      # ...moving less than this share of the episode's 75th-percentile motion is "near-still"
+
+
 def motion_findings(ts, greys, tl, group, masked=True, scale=8, freeze=0.02):
     """Frozen runs > 2 s and scenes far stiller than the episode's own 75th percentile (captions + badge masked)."""
     out = []
@@ -412,6 +416,24 @@ def motion_findings(ts, greys, tl, group, masked=True, scale=8, freeze=0.02):
                                    f"this episode's usual amount — near-dead on a phone (on a flat card, confirm by eye)",
                                    sc.start, min(sc.end, tl.duration),
                                    "judge-lessons: judge a scene against this episode's own baseline"))
+        # a sliding window too: a lively start hides a dead stretch inside the same scene (e007 pass 1: 8.5 s of
+        # near-still hook passed the per-scene test because the climb before it raised the scene's average)
+        step = ts[1] - ts[0]
+        n = max(2, int(round(STILL_WINDOW / step)))
+        last = tl.captions[-1].end if tl.captions else tl.duration
+        run = None
+        for i in range(len(d) - n + 1):
+            quiet = d[i:i + n].mean() / p75 < STILL_RATIO and ts[i + n] <= last
+            if quiet and run is None:
+                run = [ts[i], ts[i + n]]
+            elif quiet:
+                run[1] = ts[i + n]
+            if run is not None and (not quiet or i == len(d) - n):
+                out.append(Finding("WARN", group, "still stretch", f"{run[1] - run[0]:.1f}s of near-still picture "
+                                   f"(under {STILL_RATIO:.2f}x this episode's usual motion) — sway, idle motion or a "
+                                   f"push-in you can see", run[0], run[1],
+                                   "judge-lessons: don't hold a still frame > 5 s (sliding window, e007 pass 1)"))
+                run = None
     return out
 
 

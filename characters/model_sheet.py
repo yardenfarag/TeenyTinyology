@@ -8,10 +8,10 @@ import os
 
 import cairo
 
-from engine.core import Palette, hexc, set_font, text_center
+from engine.core import Palette, hexc, set_font, smooth_path, text_center
 from engine import style as styles
-from characters import (biscuit, dilly, doodle, kiwi, mango, mochi, noodle, peanut, pickle, pip, pixie, plum, poppy,
-                        roly, sprinkle, sprout, toffee)
+from characters import (biscuit, button, clover, dilly, doodle, kiwi, mango, mochi, noodle, peanut, pickle, pip, pixie, plum, poppy,
+                        roly, sprinkle, sprout, toffee, willow)
 
 CELL_W, CELL_H = 560, 560
 
@@ -42,6 +42,33 @@ def cell_pip_larva(c, st, t):
 
 def cell_peanut(c, st, t):
     peanut.draw(c, st, 270, 380, 1.55, phase=t * 4, wiggle=t * 3, happy=0.6)
+
+
+def cell_peanut_clamp(c, st, t):
+    # a grass blade; she has climbed it head-up and clamps her jaws on the tip
+    gx, ay, sc, dip = 330, 330, 1.25, 0.5
+    mx, my = peanut.to_world(gx - 12, ay, sc, -math.pi / 2, *peanut.mandible_local(dip))
+    blade = [(gx + 10, 560), (gx + 4, 400), (gx, 250), (gx - 8, my + 40), (mx + 6, my + 4), (mx - 8, my - 6)]
+    for col, w in (("#4f7a34", 26), ("#7fae52", 20)):
+        smooth_path(c, blade)
+        c.set_source_rgba(*hexc(col))
+        c.set_line_width(w)
+        c.set_line_cap(1)
+        c.stroke()
+    peanut.draw(c, st, gx - 12, ay, sc, ang=-math.pi / 2, walking=False, head_dip=dip, jaw=0.35,
+                wiggle=t * 3, blink=True)
+
+
+def cell_peanut_xray(c, st, t):
+    def head(cc):
+        wx, wy = peanut.WILLOW_SPOT
+        peanut.draw_brain(cc, st, t, lambda c2: willow.draw(c2, st, wx, wy, 0.22, ang=-2.2, grown=0.0, phase=t))
+
+    def belly(cc):
+        for k, (bx, by) in enumerate(peanut.BELLY_SPOTS):
+            willow.draw_cyst(cc, st, bx, by, 10.5, t + k)
+    peanut.draw(c, st, 280, 400, 1.75, phase=t * 4, wiggle=t * 3, walking=False, xray_head=head, xray_belly=belly,
+                xray_alpha=1.0)
 
 
 def cell_noodle(c, st, t):
@@ -226,10 +253,88 @@ def cell_sprinkle_side(c, st, t):
         sprinkle.draw_egg(c, st, 380 + 46 * k, 470 - 10 * (k % 2), 1.6, ang=0.3 * k)
 
 
+def cell_willow(c, st, t):
+    willow.draw(c, st, 190, 300, 3.4, ang=-math.pi / 2 + 0.12, grown=0.0, phase=t * 2, happy=0.5)
+    willow.draw(c, st, 400, 300, 2.3, ang=-math.pi / 2 - 0.10, grown=1.0, phase=t * 2 + 1, happy=0.3)
+
+
+def cell_willow_stages(c, st, t):
+    willow.draw_slime_ball(c, st, 150, 190, 78, t, seed=2)
+    for k in range(3):
+        willow.draw_cercaria(c, st, 330 + 70 * k, 150 + 40 * (k % 2), 3.2, t + k, ang=0.3 - 0.4 * k, face=True)
+    for k in range(3):
+        willow.draw_cyst(c, st, 120 + 120 * k, 400 + 24 * (k % 2), 46, t + k)
+    for k in range(3):
+        willow.draw_egg(c, st, 440 + 26 * k, 480 - 34 * k, 2.2, ang=0.5 * k)
+
+
+def cell_button(c, st, t):
+    button.draw(c, st, 290, 440, 1.25, phase=t * 2, happy=0.5)
+
+
+def cell_button_slime(c, st, t):
+    x, y, sc = 262, 440, 1.32
+    px, py = button.PORE
+
+    def squeeze(cc):                               # one ball half-way out of the breathing hole
+        willow.draw_slime_ball(cc, st, px + 5, py + 15, 19, t, n=6, seed=1)
+
+    button.draw(c, st, x, y, sc, phase=t * 2 + 1, pore=1.0, blink=True, tent=0.6, out=squeeze)
+    # the balls she has already dropped lie beside her (toward us) in a glistening trail
+    smooth_path(c, [(x - 250, y + 40), (x - 110, y + 48), (x + 40, y + 40)])
+    c.set_source_rgba(1, 1, 1, 0.55)
+    c.set_line_width(22)
+    c.set_line_cap(1)
+    c.stroke()
+    willow.draw_slime_ball(c, st, x + 20, y + 38, 25, t + 1, n=8, seed=4)
+    willow.draw_slime_ball(c, st, x - 150, y + 44, 25, t + 2, n=8, seed=6)
+    # sheet-only helpers: where the hole is, and the way the balls go
+    wx, wy = button.pore_world(x, y, sc)
+    ink = hexc("#3a2a1a")
+    c.set_source_rgba(*ink[:3], 0.8)
+    c.set_line_width(2.5)
+    c.move_to(wx + 8, wy - 12)
+    c.line_to(wx + 92, wy - 190)
+    c.stroke()
+    text_center(c, "breathing hole", wx + 96, wy - 200, 26, ink, bold=True)
+    ax, ay = x + 14, y + 6                         # arrow: out of the hole, down her side, onto the ground
+    c.set_dash([8, 7])
+    c.move_to(wx + 4, wy + 50)
+    c.curve_to(wx + 2, wy + 80, ax + 10, ay - 40, ax, ay)
+    c.stroke()
+    c.set_dash([])
+    c.move_to(ax - 9, ay - 12)
+    c.line_to(ax, ay + 2)
+    c.line_to(ax + 11, ay - 10)
+    c.stroke()
+
+
+def cell_clover(c, st, t):
+    clover.draw(c, st, 240, 500, 0.66, tail=t, happy=0.6, breathe=math.sin(t * 2))
+
+
+def cell_clover_graze(c, st, t):
+    clover.draw(c, st, 240, 500, 0.66, graze=1.0, mouth=0.5, tongue=0.7, tail=t + 1, blink=True)
+
+
+def cell_clover_head(c, st, t):
+    clover.draw_head(c, st, 210, 270, 1.3, ang=0.9, mouth=0.6, tongue=0.9, happy=0.4)
+
+
+def cell_clover_xray(c, st, t):
+    def flukes(cc):
+        for k, (d, u) in enumerate(((0, 2), (1, 1), (3, 1), (4, 1))):
+            (x0, y0), (x1, y1) = clover.DUCTS[d][u - 1], clover.DUCTS[d][u]
+            willow.draw(cc, st, (x0 + x1) / 2, (y0 + y1) / 2, 0.36, ang=math.atan2(y1 - y0, x1 - x0), grown=1.0,
+                        phase=t + k, face=False)
+    clover.draw(c, st, 240, 500, 0.66, tail=t, xray=lambda cc: clover.draw_liver(cc, st, t, flukes), xray_alpha=1.0)
+
+
 CELLS = {
     "mochi": [("Mochi", cell_mochi), ("Mochi (napping)", cell_mochi_sleep)],
     "pip": [("Pip", cell_pip), ("Pip (larva)", cell_pip_larva)],
-    "peanut": [("Peanut", cell_peanut)],
+    "peanut": [("Peanut", cell_peanut), ("Peanut clamped on a grass tip", cell_peanut_clamp),
+               ("Peanut x-ray: Willow + her sisters", cell_peanut_xray)],
     "noodle": [("Noodle", cell_noodle)],
     "plum": [("Plum", cell_plum)],
     "pickle": [("Pickle", cell_pickle), ("Pickle (x-ray: Doodle coiled)", cell_pickle_xray)],
@@ -254,6 +359,12 @@ CELLS = {
     "sprinkle": [("Sprinkle from above (tiny face)", cell_sprinkle),
                  ("From above: no eyes (true to life)", cell_sprinkle_true),
                  ("Side: running · tucked in · eggs", cell_sprinkle_side)],
+    "button": [("Button", cell_button), ("Slime balls come out of her side", cell_button_slime)],
+    "clover": [("Clover", cell_clover), ("Clover grazing", cell_clover_graze),
+               ("Clover close up, tongue out", cell_clover_head),
+               ("Clover x-ray: liver, bile ducts, flukes", cell_clover_xray)],
+    "willow": [("Willow: young (in the ant) · adult", cell_willow),
+               ("Slime ball, swimmers, cysts, eggs", cell_willow_stages)],
 }
 
 

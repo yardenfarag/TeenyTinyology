@@ -31,6 +31,7 @@ and plant the mistake in a tiny timeline to prove the check catches it.
 | A camera must never show past its background | layout · black edge |
 | Black frames; frozen > 2 s (captions + badge masked; the still end card is exempt) | layout / mp4 · black frame, frozen |
 | Judge a scene against the episode's own baseline | layout · still scene |
+| Don't hold a still frame > 5 s, even inside a lively scene | layout · still stretch (sliding 4 s window, added after e007 pass 1) |
 | Loudness, true peak, sample peak, silence | mp4 · loudness, true peak, clipping, silence |
 | Format (1080×1920, 30 fps, H.264 + AAC); an MP4 older than the code | mp4 · format, stale |
 
@@ -49,7 +50,7 @@ The per-episode `verify.py` scripts in e002/e004 are superseded by `engine.check
   it is *Paragordius varius*). The judge missed this, so check it explicitly.
 - **Hedge open science honestly.** "Scientists think so… but how is still a mystery" is fine. Never state a
   hypothesis as settled (e001 pass 1: an overstated claim had to be reworded).
-- **Every narrated beat needs a visual payoff** **(repeat ×7: e001 pass 2, l001 pass 1, e003 pass 1 twice, e004 pass 1, e005 pass 1 three times, e006 pass 1)**. e006: "may even help mites leap aboard" showed sparks and then a mite simply appearing on the petal; the leap (the episode's newest fact) never happened on screen. **A "how it happened" line that comes after the event needs its own actor**: Sprinkle was already in the nostril, so the lens silently rewound. Use a second individual (the line said "mites") and put the verb on its word. e005: "holds on with a crown of hooks" over a head floating in open gut (now sunk among villi drawn IN FRONT of the crown, with a tug on "hooks"/"suckers"); "the oldest ones break off" while the tail was off frame (now the body ends inside the frame and the last two segments pop free on "break"); "swallows Pip" with no swallow (now eyes shut, chin dip on the gulp, a lip lick). Verbs of action (holds, breaks, swallows, hatches) are the ones that go missing: list every verb in the script and name the frame that shows it.
+- **Every narrated beat needs a visual payoff** **(repeat ×8: e001 pass 2, l001 pass 1, e003 pass 1 twice, e004 pass 1, e005 pass 1 three times, e006 pass 1, e007 pass 1 three times)**. e007: "She can't let go" over a frozen ant (now she tugs twice, legs scrabbling, in a head close-up); a `gulp` over a cow whose chew was a 10 px jaw twitch at wide-shot scale (an action must be sized for the shot it is seen in: `clover` now grinds sideways and a bump travels down her throat); "goes back to work" over an ant standing still (now she picks up a crumb and walks off with the line). A NEGATIVE verb ("can't", "won't", "isn't") still needs the attempt on screen. e006: "may even help mites leap aboard" showed sparks and then a mite simply appearing on the petal; the leap (the episode's newest fact) never happened on screen. **A "how it happened" line that comes after the event needs its own actor**: Sprinkle was already in the nostril, so the lens silently rewound. Use a second individual (the line said "mites") and put the verb on its word. e005: "holds on with a crown of hooks" over a head floating in open gut (now sunk among villi drawn IN FRONT of the crown, with a tug on "hooks"/"suckers"); "the oldest ones break off" while the tail was off frame (now the body ends inside the frame and the last two segments pop free on "break"); "swallows Pip" with no swallow (now eyes shut, chin dip on the gulp, a lip lick). Verbs of action (holds, breaks, swallows, hatches) are the ones that go missing: list every verb in the script and name the frame that shows it.
   e004: the "a sac" tag was placed *at* the sac's own coordinates, so the sac grew out behind its own name tag.
   A tag's pointer tip goes at the thing; the bubble must not sit on it. When the thing is the beat, use
   `pointer=False` and put the bubble beside it, and make the sub-line add a fact the caption does not say.
@@ -172,6 +173,15 @@ The per-episode `verify.py` scripts in e002/e004 are superseded by `engine.check
   the uncovered part hung outside her head as a dark smear (e002). It read as a shadow, and two rounds of
   hunting `st.shadow` went nowhere. Build the shape **from** the live parameter instead — the cavity is now
   the wedge between the two biting edges at the current jaw angle, so it cannot leak at any value.
+- **Decorative motion inside a body must not look like a character** (e007 pass 2, fix-introduced). To give the
+  inside-the-head shot more motion I slid a "mouthful" along the food pipe: a separately outlined capsule, twice the
+  tube's width, in the worm's own beige, passing her head on "This is Willow" with her name tag sitting on it. It
+  read as a second worm, then faded out mid-frame like a glitch. If a tube must bulge, deform the tube's own outline
+  (15-20%, no end caps, no outline, no highlight), and never near the hero or under a tag. Same for a swallow:
+  `clover._neck` now bulges the throat line itself; the first version was a white ellipse with its own outline
+  and read as a button. Prefer motion that cannot be mistaken for a thing: light, specks, the hero's own idle.
+- **A blade drawn in a few long segments shows joints** (e007, own QA). `taper` stroked each flattened segment at
+  its own width, so a nearly straight blade came out as a bamboo cane. Resample to short, even steps first.
 - **Never hide a growing thing with a mask rectangle** (e004 pass 1: the needle "pushed in" by sliding a
   shell-coloured rectangle down over it; once in, the rectangle sat inside the crab as a green pillar for 6 s).
   Draw the thing to its current length from the live parameter instead.
@@ -184,7 +194,8 @@ The per-episode `verify.py` scripts in e002/e004 are superseded by `engine.check
   became a striped wall with eyes at the bottom (e002). Leave margin on all four sides so the silhouette
   still reads.
 - **Ground shadows need ground.** `st.shadow` under a swimming fish is a grey smudge that never connects
-  (owner, e002). Characters in open water or in flight get no contact shadow; characters resting on a
+  (owner, e002) **(repeat: e007 pass 2: Peanut's contact shadow hung on the sky while she was on the grass blade;
+  `peanut.draw(shadow=False)` off the ground)**. Characters in open water or in flight get no contact shadow; characters resting on a
   surface do.
 - **A head drawn as a separate outlined shape reads as a mask.** Roly's cephalon is immersed in her first
   body segment, so the head-on view is one continuous silhouette with a suture line, not a face plate stuck
@@ -192,6 +203,15 @@ The per-episode `verify.py` scripts in e002/e004 are superseded by `engine.check
 - **Foreshorten a body seen end-on.** Drawn at its true length, a head-on isopod is a tall cone; it needs a
   `tilt` that says how far above it the camera sits (e002).
 
+- **Never turn a character by scaling it through zero** **(repeat of the e005 rig lesson: e007 pass 1)**. Peanut
+  "turned round" on the blade and on the ground with `c.scale(sx)` animated 1 -> -1: two frames of a flat sliver, on
+  the hero, on the line that names the action. A side-view rig can only turn by ROTATING. Plan the staging so it
+  never needs the mirror: she walks round the blade to the other side, comes down head-first, steps off still
+  heading the same way, and the "next evening" is a new shot. If a mirrored pose is ever needed, change it in a cut
+  or behind something, never on screen.
+- **A see-through wash needs an opaque underpaint on any character that stands in front of something** (e007 pass 1).
+  The illustrated fill is 88% opaque, so the grass blade showed as a pale stripe through Peanut's body for the whole
+  hero shot, and one ant showed through another. `peanut._solid`, `clover._white`: paint the shape solid first.
 - **Build animals that move on a structure, not out of stacked ovals** (owner, e005 Mochi). A body made of separately
   outlined ellipses (torso, chest, neck stroke, head) looked like "a pile of lumps", and every pose that moved the
   head exposed a bulge or a floating head; three patch rounds failed. Fix: a rig (anchor points for neck root, head,
@@ -218,7 +238,12 @@ The per-episode `verify.py` scripts in e002/e004 are superseded by `engine.check
   she is drawn, including the icons (e001 pass 3: flat-winged mayfly icon).
 - **Effects respect the medium.** Bubbles only under water, splashes at the waterline (e001 pass 3).
 - **Use a cut, not a crossfade, between two shots of the same character at different positions or zoom.** A
-  crossfade shows two copies of her (e001 pass 3).
+  crossfade shows two copies of her (e001 pass 3) **(repeat: e007 pass 2)**. e007's day-to-evening dissolve had
+  Peanut leaving on the right in one shot and standing at the blade in the other: five ghost ants for 8 frames. A
+  dissolve for "time passes" is fine for the LIGHT; keep every character out of the incoming shot until it is over
+  (she now runs in from the edge after the fade).
+- **Two fast things at once cannot be followed** (e007 pass 2). Peanut's 0.33 s turn happened under a 0.4 s whip
+  zoom. Finish the camera move first, then do the action in the settled frame, and give a turn at least 0.5 s.
 - **Lighting stays continuous within a sequence.** A night jump means a moonlit underwater shot (e001 pass 2).
   Use `bg.underwater(night=True)` for that, plus `pickle.draw(..., night=True)` for pale antennae.
 - **A dark wash with a caption on it reads as a rendering glitch**, the same way a grey dim does. e002's
@@ -227,12 +252,16 @@ The per-episode `verify.py` scripts in e002/e004 are superseded by `engine.check
 - **Time-passing effects must read as intentional.** A grey dim looks like a glitch. Use a moon, stars and a blue
   cast, or skip the effect (e001 pass 2). Tint with cairo `OPERATOR_MULTIPLY` (blue), not a semi-transparent
   dark paint (which turns grey).
-- **Don't hold a still frame > 5 s** **(repeat ×3: e001 pass 2, l001 pass 1 and pass 2)**. Add a slow push-in or a
+- **Don't hold a still frame > 5 s** **(repeat ×4: e001 pass 2, l001 pass 1 and pass 2, e007 pass 1)**. e007: once
+  Peanut clamped onto the blade, the hook held 8.5 s of near-still picture inside the first 14 s; a character who
+  is WAITING still needs a world that moves (the blade swaying with her on it, nearer blades moving, a push-in you
+  can see). The per-scene motion check missed it because the scene's climb raised its average: scan with a sliding
+  4 s window, not per scene. Add a slow push-in or a
   small idle motion (e001). On a lesson's final zoom-out, give every recap word and the teaser something new on the
   board: light up each region as it is named, underline, draw the teaser (l001). **Checklist item:** before
   rendering, list the stretches where nothing new appears on the board (board item starts, camera moves, erasers)
   and fix every one over 5 s at the start or end of a lesson.
-- **A fix is checked like new work** **(repeat ×7: e003 pass 2, e004 passes 2 and 3, e005 passes 2 and 3, e006 pass 2)**. e006: a re-targeted flight path for the closing bird ran its bill straight through another flower on the way; **when a fix re-targets a path, check what lies between the start and the new target.** e005 pass 3: lengthening a label window (to reach 2 s) parked it on the worm's tail exactly when the segments broke off. When you extend a label, re-scrub its new END against the camera framing at that moment, not just its start. e005: sinking Noodle's head among villi (to show her grip) put her face behind the caption bubble in every wide shot and gave the new foreground villi flat rectangular bottoms. **Check after moving a character:** scrub the whole setting and make sure its face stays out of the caption band (y 1340–1460 screen) in every frame; foreground props run off the background or fade out, never end in a straight edge. e004: the pass-1 push-in carried a
+- **A fix is checked like new work** **(repeat ×8: e003 pass 2, e004 passes 2 and 3, e005 passes 2 and 3, e006 pass 2, e007 pass 2)**. e007: the motion fixes brought in a capsule that read as a worm, a white swallow "button", a label parked on a newly flicking ear and crossfade ghosts. **Every element added to answer a "too still" note is new art: check what it resembles, what it passes behind and what now moves under existing labels.** e006: a re-targeted flight path for the closing bird ran its bill straight through another flower on the way; **when a fix re-targets a path, check what lies between the start and the new target.** e005 pass 3: lengthening a label window (to reach 2 s) parked it on the worm's tail exactly when the segments broke off. When you extend a label, re-scrub its new END against the camera framing at that moment, not just its start. e005: sinking Noodle's head among villi (to show her grip) put her face behind the caption bubble in every wide shot and gave the new foreground villi flat rectangular bottoms. **Check after moving a character:** scrub the whole setting and make sure its face stays out of the caption band (y 1340–1460 screen) in every frame; foreground props run off the background or fade out, never end in a straight edge. e004: the pass-1 push-in carried a
   label off the frame; the pass-2 parked label then collided with a tag that still drifted with the camera. After a
   fix, re-scrub the whole window the fix lives in, with every other moving element in it, not just the fixed item. e003 moved two labels away from the badge but kept
   their 0.8 s windows, and a new "heart" tag covered the very worm the fix was meant to show. After every fix pass,
@@ -314,6 +343,12 @@ The per-episode `verify.py` scripts in e002/e004 are superseded by `engine.check
   counter running while she rode the bloodstream implied a two-week float, and "day 70" at the heart sat outside
   Wikipedia's 75–120 days. Freeze counters when the action is quick, and show the hedged range ("about 3 months
   after the bite") on arrival.
+- **A label parked near a face whose mouth moves reads as a speech bubble** (e007 passes 2 and 3: three labels in
+  a row ended up on Clover's ear, the last one beside her chewing jaw: "she has no cyst" looked like the cow talking).
+  A label that explains a lens goes beside the lens. Before parking any label, list the heads on screen for its
+  whole window (the camera drifts under parked labels) and keep 150 px clear of them.
+- **Size an idle loop for how long it runs** (e007 pass 3). A chew made big enough to read for 2 s of eating then ran
+  ten more times as "chewing the cud" and became a flapping mouth. `clover`: big jaw travel only while grass shows.
 - **Top labels collide with the watermark** (e003 pass 1: three labels within 2–8 px of the badge). Labels centred
   at x 480 that are wider than ~600 px reach the badge's x range (60–164). Keep top labels at rendered y ≥ 370, or
   centre wide ones at x 540.
