@@ -10,7 +10,7 @@ import cairo
 
 from engine.core import Palette, hexc, set_font, smooth_path, text_center
 from engine import style as styles
-from characters import (biscuit, button, clover, dilly, doodle, kiwi, mango, mochi, noodle, peanut, pickle, pip, pixie, plum, poppy,
+from characters import (biscuit, button, cashew, clover, crumb, dilly, doodle, kiwi, mango, mochi, noodle, peanut, pickle, pip, pixie, plum, poppy,
                         roly, sprinkle, sprout, toffee, willow)
 
 CELL_W, CELL_H = 560, 560
@@ -330,6 +330,35 @@ def cell_clover_xray(c, st, t):
     clover.draw(c, st, 240, 500, 0.66, tail=t, xray=lambda cc: clover.draw_liver(cc, st, t, flukes), xray_alpha=1.0)
 
 
+def cell_crumb(c, st, t):
+    crumb.draw(c, st, 300, 430, 1.25, phase=t * 3, sniff=0.6, tail=t, happy=0.5)
+
+
+def cell_crumb_walk(c, st, t):
+    crumb.draw(c, st, 250, 330, 0.78, phase=t * 3 + 0.6, walking=True, lift=0.25, tail=t, look=(0.6, -0.4))
+    crumb.draw(c, st, 330, 520, 0.78, phase=t, lift=-0.35, tail=t + 1, blink=True)
+
+
+def cell_crumb_xray(c, st, t):
+    def brain(cc):
+        bx, by = crumb.BRAIN
+        for k, (dx, dy, r) in enumerate(((-14, 2, 11.0), (12, -6, 9.0), (16, 12, 6.5))):
+            cashew.draw_cyst(cc, st, bx + dx, by + dy, r, t + k, n=5, face=False, seed=k + 1)
+    crumb.draw(c, st, 270, 440, 1.55, phase=t, sniff=0.3, tail=t, brain=brain, happy=0.4)
+
+
+def cell_cashew(c, st, t):
+    cashew.draw(c, st, 280, 300, 2.6, phase=t * 2, happy=0.6)
+    cashew.draw_pair(c, st, 140, 470, 0.9, t, 0.45)
+    cashew.draw_pair(c, st, 400, 470, 0.9, t, 0.95)
+
+
+def cell_cashew_stages(c, st, t):
+    cashew.draw_cyst(c, st, 190, 300, 150, t)
+    cashew.draw_oocyst(c, st, 430, 220, 70, t, sporulated=1.0)
+    cashew.draw_oocyst(c, st, 440, 420, 55, t, sporulated=0.0)
+
+
 CELLS = {
     "mochi": [("Mochi", cell_mochi), ("Mochi (napping)", cell_mochi_sleep)],
     "pip": [("Pip", cell_pip), ("Pip (larva)", cell_pip_larva)],
@@ -365,6 +394,10 @@ CELLS = {
                ("Clover x-ray: liver, bile ducts, flukes", cell_clover_xray)],
     "willow": [("Willow: young (in the ant) · adult", cell_willow),
                ("Slime ball, swimmers, cysts, eggs", cell_willow_stages)],
+    "crumb": [("Crumb", cell_crumb), ("Crumb walking · sniffing the ground", cell_crumb_walk),
+              ("Crumb x-ray: cysts in her brain", cell_crumb_xray)],
+    "cashew": [("Cashew · making copies", cell_cashew),
+               ("Cyst (brain) · oocyst ready · fresh", cell_cashew_stages)],
 }
 
 

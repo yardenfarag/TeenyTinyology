@@ -70,6 +70,19 @@ def loudnorm(src, dst, target=-14.0, tp=-1.8):  # aim below -1.5 dBTP: AAC encod
     return dst
 
 
+def soft_lowpass(x, f0=15000.0, f1=16500.0):
+    """Roll the top end off smoothly (cosine from f0 to f1 Hz) before AAC. AAC drops everything above ~16 kHz; when
+    the source has sharp near-Nyquist edges (harsh synthetic sibilants), that cut rings and the encoded file
+    overshoots by 2-6 dB of true peak (e008: +3 dBTP from a -3 dBTP WAV). Inaudible on a phone."""
+    x = x if x.ndim == 2 else np.stack([x, x], 1)
+    n = len(x)
+    X = np.fft.rfft(x, axis=0)
+    f = np.fft.rfftfreq(n, 1.0 / SR)
+    g = np.clip((f1 - f) / (f1 - f0), 0.0, 1.0)
+    g = 0.5 - 0.5 * np.cos(np.pi * g)
+    return np.fft.irfft(X * g[:, None], n=n, axis=0)
+
+
 def normalize_linear(x, path, target=-14.0, ceiling_db=-2.6):   # AAC adds ~0.9 dB of true peak
     """Write x to `path` at `target` LUFS with ONE gain for the whole track, so relative levels stay as mixed.
 

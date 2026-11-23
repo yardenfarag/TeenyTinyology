@@ -11,6 +11,7 @@ flower_tube()  inside a firebush flower, magnified; nectar pool at FLOWER_FLOOR;
 bokeh()        soft out-of-focus forest light for big close-ups (e006)
 grassland()    daylight down among the grass blades, soil at GRASS_GROUND (e007; tint the frame for dusk/night)
 ant_head()     inside an ant's head, magnified: amber light, muscle bands (e007)
+brain_tissue() inside a brain, magnified: soft pink-lilac tissue, branching nerve cells, a capillary (e008)
 Animated details (ripples, shimmer, floating motes) are separate functions drawn per frame.
 """
 import math
@@ -1292,3 +1293,85 @@ def ant_head(seed=52):
         return s
 
     return _cached(("ant_head", seed), build)
+
+
+def _dendrite(c, r, x, y, ang, length, w, depth, col):
+    """One branching nerve-cell process: a tapering, slightly wavy line that forks."""
+    n = 6
+    px, py = x, y
+    for i in range(1, n + 1):
+        a = ang + 0.25 * math.sin(i * 1.7 + depth)
+        nx, ny = px + math.cos(a) * length / n, py + math.sin(a) * length / n
+        c.move_to(px, py)
+        c.line_to(nx, ny)
+        c.set_source_rgba(*col)
+        c.set_line_width(max(1.2, w * (1 - i / (n + 2))))
+        c.stroke()
+        px, py = nx, ny
+    if depth > 0:
+        for s in (-1, 1):
+            _dendrite(c, r, px, py, ang + s * r.uniform(0.35, 0.7), length * r.uniform(0.5, 0.7), w * 0.55,
+                      depth - 1, col)
+
+
+BRAIN_CELLS = [(170, 520, 46), (820, 430, 40), (930, 1180, 50), (250, 1540, 44), (640, 1780, 38), (90, 1050, 34)]
+
+
+def brain_tissue(seed=61):
+    """Inside a brain, magnified (e008): soft pink-lilac tissue, a few nerve cells with branching processes, a
+    winding capillary with red cells, out-of-focus depth. The middle (x 300-780, y 700-1500) is kept calm for the
+    actors. Nerve cell bodies at BRAIN_CELLS (x, y, r) so a scene can point a tag at one."""
+    def build():
+        s, c = new_surface(W, HH)
+        r = rng(seed)
+        g = cairo.RadialGradient(540, 1100, 80, 540, 1100, 1300)
+        g.add_color_stop_rgba(0, *hexc("#f8e3e6"))
+        g.add_color_stop_rgba(0.6, *hexc("#eecbd6"))
+        g.add_color_stop_rgba(1, *hexc("#c99bb4"))
+        c.set_source(g)
+        c.paint()
+        for _ in range(26):                       # far, out-of-focus cells
+            x, y = r.uniform(0, W), r.uniform(0, HH)
+            g2 = cairo.RadialGradient(x, y, 0, x, y, r.uniform(60, 140))
+            g2.add_color_stop_rgba(0, 0.93, 0.74, 0.82, 0.35)
+            g2.add_color_stop_rgba(1, 0.93, 0.74, 0.82, 0)
+            c.set_source(g2)
+            c.paint()
+        c.set_line_cap(cairo.LINE_CAP_ROUND)
+        cap = [(-60, 260), (220, 330), (420, 250), (700, 330), (1140, 230)]       # a capillary along the top
+        for w, col in ((70, "#c97a86"), (58, "#e6a4ab"), (14, "#f6cfd2")):
+            c.move_to(*cap[0])
+            for (x0, y0), (x1, y1) in zip(cap, cap[1:]):
+                c.curve_to(x0 + (x1 - x0) * 0.5, y0, x0 + (x1 - x0) * 0.5, y1, x1, y1)
+            c.set_source_rgba(*hexc(col))
+            c.set_line_width(w)
+            c.stroke()
+        for x in (60, 300, 560, 830, 1010):       # red cells in it
+            y = 290 + 30 * math.sin(x * 0.01)
+            ellipse(c, x, y, 22, 14, 0.2)
+            c.set_source_rgba(*hexc("#c9505e"))
+            c.fill()
+            ellipse(c, x, y, 9, 5, 0.2)
+            c.set_source_rgba(*hexc("#a83a4a"))
+            c.fill()
+        for x, y, rr in BRAIN_CELLS:              # nerve cells and their branches
+            for k in range(6):
+                a = k / 6 * TAU + r.uniform(-0.3, 0.3)
+                _dendrite(c, r, x + math.cos(a) * rr * 0.8, y + math.sin(a) * rr * 0.8, a, r.uniform(160, 260),
+                          rr * 0.34, 2, (0.86, 0.6, 0.7, 0.55))
+            g3 = cairo.RadialGradient(x - rr * 0.3, y - rr * 0.3, 0, x, y, rr)
+            g3.add_color_stop_rgba(0, *hexc("#fff1f3"))
+            g3.add_color_stop_rgba(1, *hexc("#e6b2c3"))
+            ellipse(c, x, y, rr, rr * 0.86, 0.3)
+            c.set_source(g3)
+            c.fill()
+            ellipse(c, x + 3, y + 2, rr * 0.36, rr * 0.32)
+            c.set_source_rgba(*hexc("#b4789a"))
+            c.fill()
+        for _ in range(140):                      # small specks (support cells)
+            ellipse(c, r.uniform(0, W), r.uniform(0, HH), r.uniform(3, 8), r.uniform(2, 6), r.uniform(0, 3))
+            c.set_source_rgba(0.72, 0.45, 0.58, r.uniform(0.15, 0.35))
+            c.fill()
+        return s
+
+    return _cached(("brain_tissue", seed), build)

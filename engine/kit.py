@@ -199,7 +199,7 @@ def episode_audio(dur, cues, script, sfx_list, voice, moods, music_gain=0.5, hea
 
     Theme shaped by `moods` [(t, mood), ...], every word-anchored effect in `sfx_list`, every silent beat's
     `Line.sfx` (exactly as in the approved narration preview), music ducked under the voice, a faded tail,
-    loudness-normalised to -14 LUFS. The theme is sliced from a longer score so there is music on frame 0
+    normalised to -14 LUFS with one linear gain (`mix.normalize_linear`). The theme is sliced from a longer score so there is music on frame 0
     and no digital silence under the end card (e002 judge pass 2).
     """
     from .audio import mix, music, sfx
@@ -220,10 +220,9 @@ def episode_audio(dur, cues, script, sfx_list, voice, moods, music_gain=0.5, hea
         out = mix.mixdown(n, music=bed, sfx=fx.buf, voice=voice, music_gain=music_gain)
         k = int(tail * SR)                   # ride the theme out under the end card instead of cutting
         out[-k:] *= np.linspace(1.0, 0.0, k)[:, None] ** 1.5
-        raw = path.replace(".wav", "_raw.wav")
-        mix.write_wav(raw, out)
-        mix.loudnorm(raw, path)
-        os.remove(raw)
+        # One gain + a soft limiter on the few peaks (e008: ffmpeg loudnorm went non-linear on one transient and the
+        # AAC file came out at +1.2 to +2.3 dBTP; the Lessons have used normalize_linear since l001).
+        mix.normalize_linear(mix.soft_lowpass(out), path)   # e008: roll off >15 kHz so AAC doesn't overshoot
         return path
 
     return make_audio

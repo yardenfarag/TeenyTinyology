@@ -120,10 +120,10 @@ UI_HILITE = (1.0, 0.84, 0.72)          # soft peach behind the word being spoken
 UI_ACCENT = (0.80, 0.42, 0.24)
 
 # Safe zones for TikTok / YouTube Shorts (1080x1920): keep text + key action inside x 60..900, y 200..1460.
-CAP_X = 480               # caption bubble centre x = middle of the safe zone (x 60..900; the app buttons sit right)
+CAP_X = 540               # caption bubble centre x = frame centre (owner, e008: centre everything; no lean left)
 CAP_Y = 1400              # caption bubble centre (clear of the app description area that starts ~y 1520)
 CAP_SIZE = 46
-CAP_MAX_W = 840           # one line only (= safe-zone width x 60..900); voice.chunk_captions splits by this width
+CAP_MAX_W = 770           # bubble width (text + 64 padding), one line; centred at 540 it ends at x 925, clear of the app rail (x > 930)
 
 
 # ---- series wordmark ----------------------------------------------------

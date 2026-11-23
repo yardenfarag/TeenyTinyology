@@ -49,6 +49,8 @@ in `lessons/`, `engine/board.py`), has its own rules: read `docs/lessons.md` bef
 | **Willow** | lancet liver fluke (*Dicrocoelium dendriticum*; "she", both male and female like Roly; + cyst, tailed swimmer, slime ball, egg) | blush-peach, see-through flatworm shaped like a willow leaf, pointed at both ends, a small sucker at the front tip; `draw(grown=0)` young (short, plump: the one beside the ant's brain) .. `grown=1` adult (long lancet, leaf-vein lines in the back half); her face reads upright when she is posed head-up | calm, patient, quietly in charge | `characters/willow.py` |
 | **Clover** | cow (female, Hereford-type) | chestnut-red coat, white face, chest, belly, socks and tail tuft, pink muzzle, small cream horns, ears held out sideways, yellow ear tag; `draw` standing (`graze` 0 head up .. 1 muzzle at the grass, `mouth`, `tongue`), `draw_head` close-up, `draw_liver` x-ray (liver, bile ducts `DUCTS`, gall bladder) | peaceful, slow, thinks mostly about grass | `characters/clover.py` |
 | **Button** | land snail (a white banded heath snail) | chalk-white round shell with cocoa bands that follow the coil, oat-grey body, eyes on the tips of the two long tentacles; breathing hole on her side under the shell's edge (`pore`, `out` callback, `PORE`): slime balls squeeze out THERE, never near the face (owner, e007: it read as coming from the mouth) | slow, mild, never in a hurry | `characters/button.py` |
+| **Crumb** | house mouse (*Mus musculus*, female) | soft grey-brown back, cream belly and chin, big round pink-lined ears at the back of the head, black bead eyes, twitchy pink nose + whiskers, pink hands and long hind feet, long thin pink tail; `draw` side view (`walking`, `sniff`, `lift` nose up/down, `ear`, `tail`), x-ray head (`brain` callback, `BRAIN` sits behind the eye; the near ear ghosts out), `to_world` | brave, nosy, a bit too relaxed | `characters/crumb.py` |
+| **Cashew** | *Toxoplasma gondii* (single-celled parasite, "she"; + tissue cyst, oocyst, dividing pair) | pale lilac crescent like a cashew nut: rounded back, pointed front with a small darker cap, round nucleus behind the middle, tiny face near the front; `draw_cyst` (round sac packed with small crescents, Cashew in the middle), `draw_oocyst` (hard shell; ready = two sacs of four), `draw_pair` (two daughters form inside, then part). Owner rejected the name "Bean" (e008) | curious, quiet, unhurried | `characters/cashew.py` |
 
 New characters get a short, cute name in the same spirit (Biscuit, Toffee, Bean, Poppy, Button, Kiwi…) and are
 added with the `new-character` skill. Every character draws through a `Style` (`engine/style.py`) so it works in all
@@ -61,8 +63,10 @@ same character becomes the larger female. She is an **isopod, not a louse** — 
 
 ## Narration rules
 - Write for the ear: short sentences, one idea each, ~140–150 words per minute.
-- Avoid monotony: vary sentence length, use a hook, a turn ("There's just one problem."), questions, and
+- Avoid monotony: vary sentence length, use a hook, a turn ("There's just one problem.") and
   short beats ("Waiting."). Calm documentary tone — never childish ("grew and grew", "secret passenger").
+- **No questions in the narration** (owner, e008): no rhetorical questions ("So why…?", "And people?"), no closing
+  that turns to the viewer ("was that really you?"). Open science becomes a statement ("…is still a mystery").
 - Never have the narrator *say* a sound (splash, crunch, gulp, pop, buzz, boing…) — the sound effect does it.
   Silent beat: `Line(id, "", pause, sfx="splash")`.
 - Every sound effect lives in the script module's `SFX` list, anchored to a word
@@ -76,8 +80,11 @@ same character becomes the larger female. She is an **isopod, not a louse** — 
 - Captions come from the ElevenLabs word timestamps automatically — never hand-time them.
 
 ## UI / UX rules (always — every frame is viewed on a phone, sound often off)
-- Safe zones (1080×1920): keep text and key action inside **x 60–900, y 200–1460**. The TikTok/Shorts app covers the
-  right rail (x > 930, y 700–1520), the bottom (y > 1520: username, description, progress bar) and the top bar (y < 170).
+- **Centre the composition** (owner, e008): the main subject, labels and captions sit on the frame's centre line
+  (x 540), not leaning to the top-left. Don't shift things away from the app icons "to be safe".
+- Safe zones (1080×1920): keep text and key action inside **x 60–1020, y 200–1460**, and never under the app's
+  real UI: the right rail (x > 930, y 700–1520), the bottom (y > 1520: username, description, progress bar) and the
+  top bar (y < 170). Captions are centred at x 540 (`scene.CAP_X`), bubble at most 770 px wide (`scene.CAP_MAX_W`) so it ends before the rail.
 - Scenes are drawn with `scene.STAGE_LIFT` (170 px up) so characters stand above the captions; backgrounds are taller
   than the frame (`backgrounds.HH`) so nothing runs out at the bottom. Full-screen cards (diagrams) undo the lift.
 - Captions: one line, never overlapping each other or a label; they carry the story with the sound off.

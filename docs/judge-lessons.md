@@ -42,15 +42,17 @@ The per-episode `verify.py` scripts in e002/e004 are superseded by `engine.check
 ## Story & script
 - **Hook in the first 2 s.** Open on a teaser frame with the episode's big question on screen before the narrator
   starts (e001 pass 1).
-- **Narration about mystery should be a question, not a flat statement.** "How the worm pulls this off… scientists
-  are still figuring out" was flat. A question with a hedged answer works better (owner, e001).
+- **Narration about mystery: a hedged statement, never a question** (owner, e008, replacing an e001 note that asked
+  for questions: "i prefer we not ask stuff"). "How the worm pulls this off… scientists are still figuring out" was
+  flat because it was vague, not because it was a statement: name the open question plainly ("Whether she does it on
+  purpose, or it's a side effect, is still a mystery.").
 - **Name the exact species when a story follows one life cycle.** A group name ("horsehair worm", "flea",
   "tapeworm") covers many species with different hosts and cycles. Put the scientific name (italic) on the end
   card, and record in `facts.md` which species the story follows (owner, e001: the end card said "horsehair worm";
   it is *Paragordius varius*). The judge missed this, so check it explicitly.
 - **Hedge open science honestly.** "Scientists think so… but how is still a mystery" is fine. Never state a
   hypothesis as settled (e001 pass 1: an overstated claim had to be reworded).
-- **Every narrated beat needs a visual payoff** **(repeat ×8: e001 pass 2, l001 pass 1, e003 pass 1 twice, e004 pass 1, e005 pass 1 three times, e006 pass 1, e007 pass 1 three times)**. e007: "She can't let go" over a frozen ant (now she tugs twice, legs scrabbling, in a head close-up); a `gulp` over a cow whose chew was a 10 px jaw twitch at wide-shot scale (an action must be sized for the shot it is seen in: `clover` now grinds sideways and a bump travels down her throat); "goes back to work" over an ant standing still (now she picks up a crumb and walks off with the line). A NEGATIVE verb ("can't", "won't", "isn't") still needs the attempt on screen. e006: "may even help mites leap aboard" showed sparks and then a mite simply appearing on the petal; the leap (the episode's newest fact) never happened on screen. **A "how it happened" line that comes after the event needs its own actor**: Sprinkle was already in the nostril, so the lens silently rewound. Use a second individual (the line said "mites") and put the verb on its word. e005: "holds on with a crown of hooks" over a head floating in open gut (now sunk among villi drawn IN FRONT of the crown, with a tug on "hooks"/"suckers"); "the oldest ones break off" while the tail was off frame (now the body ends inside the frame and the last two segments pop free on "break"); "swallows Pip" with no swallow (now eyes shut, chin dip on the gulp, a lip lick). Verbs of action (holds, breaks, swallows, hatches) are the ones that go missing: list every verb in the script and name the frame that shows it.
+- **Every narrated beat needs a visual payoff** **(repeat ×9: e008 pass 1 ("drawn to", "catch", "carry"), e001 pass 2, l001 pass 1, e003 pass 1 twice, e004 pass 1, e005 pass 1 three times, e006 pass 1, e007 pass 1 three times)**. e007: "She can't let go" over a frozen ant (now she tugs twice, legs scrabbling, in a head close-up); a `gulp` over a cow whose chew was a 10 px jaw twitch at wide-shot scale (an action must be sized for the shot it is seen in: `clover` now grinds sideways and a bump travels down her throat); "goes back to work" over an ant standing still (now she picks up a crumb and walks off with the line). A NEGATIVE verb ("can't", "won't", "isn't") still needs the attempt on screen. e006: "may even help mites leap aboard" showed sparks and then a mite simply appearing on the petal; the leap (the episode's newest fact) never happened on screen. **A "how it happened" line that comes after the event needs its own actor**: Sprinkle was already in the nostril, so the lens silently rewound. Use a second individual (the line said "mites") and put the verb on its word. e005: "holds on with a crown of hooks" over a head floating in open gut (now sunk among villi drawn IN FRONT of the crown, with a tug on "hooks"/"suckers"); "the oldest ones break off" while the tail was off frame (now the body ends inside the frame and the last two segments pop free on "break"); "swallows Pip" with no swallow (now eyes shut, chin dip on the gulp, a lip lick). Verbs of action (holds, breaks, swallows, hatches) are the ones that go missing: list every verb in the script and name the frame that shows it.
   e004: the "a sac" tag was placed *at* the sac's own coordinates, so the sac grew out behind its own name tag.
   A tag's pointer tip goes at the thing; the bubble must not sit on it. When the thing is the beat, use
   `pointer=False` and put the bubble beside it, and make the sub-line add a fact the caption does not say.
@@ -96,9 +98,19 @@ The per-episode `verify.py` scripts in e002/e004 are superseded by `engine.check
   ("A vibrio is a curved rod"), write the label first. Otherwise the label waits behind the drawing and lands
   seconds late (l001: up to 10 s) **(repeat ×3: l001 passes 1–3)**. Check with the lag test: board item start minus
   its cue word, and run it over the whole lesson, not just the start and end (mid-lesson stills of 6–10 s, pass 3).
-- **On-screen tags must add information, not repeat the caption** (e001 pass 2: the tag "like Pixie once was"
+- **On-screen tags must add information, not repeat the caption** (e008 pass 1: "still being studied" under "is still a mystery") (e001 pass 2: the tag "like Pixie once was"
   repeated the caption) **(repeat: e004 pass 2, ~15 labels)**. A label written as "the key words of the line" is an
   echo by construction; write each label as the one fact the line did *not* say, or leave the line alone.
+
+- **A tag with no pointer must sit ON its subject, or it names whatever is nearest** (e008 pass 1). "a nerve cell"
+  was parked (pointer=False) in empty tissue because the neuron it meant sat under the app rail, so on a phone it
+  named Cashew. Bring the subject into the safe zone instead of moving the tag away from it, and point at it.
+- **An episode's own SFX can break the loudness limit** (e008 render 1): a 3 s `purr` at gain 0.05 under the voice
+  pushed the AAC file to +3.6 dBFS (true peak +2.3). Long low-frequency effects (purr, hum) stay at gain <= 0.02 under
+  speech. To test a fix fast, run the episode's `make_audio` alone and encode it to AAC (192k) before a full render.
+- **A cause the story relies on must be on screen once** (e008 pass 1). "A brave mouse is easier to catch" assumed
+  the viewer knew a cat eating the mouse moves the parasite; nothing showed or said it. When a step of a cycle is
+  implied, give it a label ("if a cat eats her, Cashew gets inside").
 
 ## Narration audio
 - **ElevenLabs clips carry stray sound at their edges** (l001 preview, owner: "cut midway", "missed heartbeats", "a
@@ -108,12 +120,18 @@ The per-episode `verify.py` scripts in e002/e004 are superseded by `engine.check
   and writes lines that still sound wrong to `voice_cache/qa.json`. Re-take those before the owner listens.
 - **ffmpeg `loudnorm` silently stops being linear** when the gain would push peaks past its true-peak limit. It then
   compresses dynamically, lifting quiet parts: the l001 jingle came out at the voice's level, whatever gain it was
-  given (l001 pass 1). Lessons now use `mix.normalize_linear`: one gain plus a soft limiter on the few peaks. The
-  Shorts still go through `mix.loudnorm`, so check their quiet passages after the next render.
+  given (l001 pass 1). Lessons use `mix.normalize_linear`: one gain plus a soft limiter on the few peaks. **(repeat: e008
+  renders 1 and 3: the Shorts' loudnorm overshot to +2.3 / +1.2 dBTP on one transient.)** Since e008 the Shorts
+  (`kit.episode_audio`) use it too.
 - **Long narrations go to the owner in batches** (`engine.preview ... --batches`), one per section, with a
   timestamped line list. Nobody can review six minutes in one pass.
 
 ## Audio (engine defaults and checks)
+- **Harsh synthetic sibilants make AAC overshoot** (e008 renders 1-3). The voice had near-Nyquist sample jumps
+  (0.7 per sample on "changed", "This is"); AAC cuts above ~16 kHz and the cut rang, so a -3 dBTP WAV came out at
+  +3 dBTP. Neither lowering the purr nor a lower limiter ceiling fixed it. Engine default now: `kit.episode_audio`
+  rolls the mix off above 15 kHz (`mix.soft_lowpass`) and normalises with `mix.normalize_linear`; AAC then adds
+  ~0.4 dB. To test, run the episode's `make_audio` alone and encode to AAC 192k before a full render.
 - **`mix.mixdown` padded the ducking curve with zeros.** The music is multiplied by a curve derived from
   the voice; `fit()` pads with 0.0, so any stretch where the picture outlasts the narration — i.e. every
   end card — had its music multiplied by zero. e002 shipped 2.0 s of *absolute digital silence* under its
@@ -150,7 +168,7 @@ The per-episode `verify.py` scripts in e002/e004 are superseded by `engine.check
   mite that jumps; these mites can't jump either (2025 press). Use a reach that goes nowhere instead.
 - **Check each insect's resting posture, not just its anatomy.** Mayflies rest with their wings *upright*, pressed
   together over the back (e001 pass 2). Look up a photo of the resting pose for every new character.
-- **Exits and entrances happen where they really do** **(repeat: e006 pass 1)**. The worm leaves through the tip of the abdomen,
+- **Exits and entrances happen where they really do** **(repeat: e006 pass 1; e008 pass 1: oocysts drawn at the cat's face on "have babies" — now they leave from behind the tail)**. The worm leaves through the tip of the abdomen,
   underwater, not out of the back (e001 pass 1). e006: mite eggs appeared at the mouthparts and rode on a front leg;
   mesostigmatid mites lay from an opening on the underside between the leg bases. Look up the opening before
   animating "lays eggs" (or births, droppings); slide the egg out from under the body and step away from it.
@@ -326,7 +344,7 @@ The per-episode `verify.py` scripts in e002/e004 are superseded by `engine.check
   Scrub the full path; move the sample point off dark edges and shadows.
 - **"Into an opening": paint the hole, then the thing going in, then the lip in front** (e006 pass 2: the flower's
   mouth was painted over the bill, so the bill stopped at the petals). `flower(part="body"|"lobes")` in e006.
-- **Characters' heads stay out of the badge corner too, not just labels** (e006 pass 1: a beak close-up put the
+- **Characters' heads stay out of the badge corner too, not just labels** **(repeat: e008 pass 1: a push-in onto Crumb put Mochi's eye on the badge; aim the push at the subject of the line and check the corner at its end key)** (e006 pass 1: a beak close-up put the
   badge on Sprout's crown). Check every close-up whose subject sits at x < 200, y < 480 (scene coords).
 
 ## Labels and tags (they outlive their qualifiers)
@@ -364,11 +382,13 @@ The per-episode `verify.py` scripts in e002/e004 are superseded by `engine.check
   breaks by cost, preferring punctuation and avoiding weak endings and orphans. Where it still splits a phrase
   badly, put `|` in the script text to force a break there. The `|` is never spoken.
 - **Centre captions in the safe zone, not the frame.** A line that fits the frame can still run under the app's
-  right rail (e001 pass 3). `CAP_X = 480` is the middle of x 60–900.
+  right rail (e001 pass 3). Since e008 captions are centred at `CAP_X = 540` (owner: centre everything) with
+  `CAP_MAX_W = 770` (bubble width incl. padding), so the widest bubble still ends at x 925, before the rail.
 - **No caption shorter than ~0.9 s on screen.** A 0.4 s bubble reads as a flicker with the sound off (e001 pass 3).
   If you force a break with `|`, check the timing of the piece it creates.
 - **Read the full caption list before the look frames.** Print it with `narrate(...)` and check every line.
-- **Safe zones:** content in x 60–900, y 200–1460; captions centred at y=1400 (e001 pass 1).
+- **Safe zones:** content in x 60–1020, y 200–1460, never under the app rail/top/bottom; compose on the centre
+  line x 540 (owner, e008: "you tend to put stuff leaning to the top left… it's not necessary"); captions at y=1400.
 - **End card:** arrows must not touch labels, and the card stays fully readable for at least 4 s (e001 pass 2)
   **(repeat: e003 pass 1, 2.5 s)**. When the card follows the last line, `DUR = end + ~4.9` and bring the plate
   in within 0.7 s of the card.

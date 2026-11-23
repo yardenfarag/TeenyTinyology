@@ -29,7 +29,7 @@ from dataclasses import asdict, dataclass
 
 import numpy as np
 
-SAFE = (60, 200, 900, 1460)          # x0, y0, x1, y1 (CLAUDE.md UI rules) — outside it: WARN
+SAFE = (60, 200, 1020, 1460)         # x0, y0, x1, y1 (CLAUDE.md UI rules, centred frame since e008) — outside it: WARN
 APP_UI = [(0, 0, 1080, 170, "app top bar"), (930, 700, 1080, 1520, "app button rail"),
           (0, 1520, 1080, 1920, "app description area")]     # covered by TikTok / Shorts UI: ERROR
 CAP_BAND = (1300, 1500)              # caption rows, masked when measuring motion
