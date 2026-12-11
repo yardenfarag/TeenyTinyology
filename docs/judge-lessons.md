@@ -52,7 +52,7 @@ The per-episode `verify.py` scripts in e002/e004 are superseded by `engine.check
   it is *Paragordius varius*). The judge missed this, so check it explicitly.
 - **Hedge open science honestly.** "Scientists think so… but how is still a mystery" is fine. Never state a
   hypothesis as settled (e001 pass 1: an overstated claim had to be reworded).
-- **Every narrated beat needs a visual payoff** **(repeat ×9: e008 pass 1 ("drawn to", "catch", "carry"), e001 pass 2, l001 pass 1, e003 pass 1 twice, e004 pass 1, e005 pass 1 three times, e006 pass 1, e007 pass 1 three times)**. e007: "She can't let go" over a frozen ant (now she tugs twice, legs scrabbling, in a head close-up); a `gulp` over a cow whose chew was a 10 px jaw twitch at wide-shot scale (an action must be sized for the shot it is seen in: `clover` now grinds sideways and a bump travels down her throat); "goes back to work" over an ant standing still (now she picks up a crumb and walks off with the line). A NEGATIVE verb ("can't", "won't", "isn't") still needs the attempt on screen. e006: "may even help mites leap aboard" showed sparks and then a mite simply appearing on the petal; the leap (the episode's newest fact) never happened on screen. **A "how it happened" line that comes after the event needs its own actor**: Sprinkle was already in the nostril, so the lens silently rewound. Use a second individual (the line said "mites") and put the verb on its word. e005: "holds on with a crown of hooks" over a head floating in open gut (now sunk among villi drawn IN FRONT of the crown, with a tug on "hooks"/"suckers"); "the oldest ones break off" while the tail was off frame (now the body ends inside the frame and the last two segments pop free on "break"); "swallows Pip" with no swallow (now eyes shut, chin dip on the gulp, a lip lick). Verbs of action (holds, breaks, swallows, hatches) are the ones that go missing: list every verb in the script and name the frame that shows it.
+- **Every narrated beat needs a visual payoff** **(repeat ×10: e009 pass 1 ("rains" with no rain, "leaves her body" with invisible 6 px drops, "easy to hurt" with nothing hurting), e008 pass 1 ("drawn to", "catch", "carry"), e001 pass 2, l001 pass 1, e003 pass 1 twice, e004 pass 1, e005 pass 1 three times, e006 pass 1, e007 pass 1 three times)**. e007: "She can't let go" over a frozen ant (now she tugs twice, legs scrabbling, in a head close-up); a `gulp` over a cow whose chew was a 10 px jaw twitch at wide-shot scale (an action must be sized for the shot it is seen in: `clover` now grinds sideways and a bump travels down her throat); "goes back to work" over an ant standing still (now she picks up a crumb and walks off with the line). A NEGATIVE verb ("can't", "won't", "isn't") still needs the attempt on screen. e006: "may even help mites leap aboard" showed sparks and then a mite simply appearing on the petal; the leap (the episode's newest fact) never happened on screen. **A "how it happened" line that comes after the event needs its own actor**: Sprinkle was already in the nostril, so the lens silently rewound. Use a second individual (the line said "mites") and put the verb on its word. e005: "holds on with a crown of hooks" over a head floating in open gut (now sunk among villi drawn IN FRONT of the crown, with a tug on "hooks"/"suckers"); "the oldest ones break off" while the tail was off frame (now the body ends inside the frame and the last two segments pop free on "break"); "swallows Pip" with no swallow (now eyes shut, chin dip on the gulp, a lip lick). Verbs of action (holds, breaks, swallows, hatches) are the ones that go missing: list every verb in the script and name the frame that shows it.
   e004: the "a sac" tag was placed *at* the sac's own coordinates, so the sac grew out behind its own name tag.
   A tag's pointer tip goes at the thing; the bubble must not sit on it. When the thing is the beat, use
   `pointer=False` and put the bubble beside it, and make the sub-line add a fact the caption does not say.
@@ -168,6 +168,7 @@ The per-episode `verify.py` scripts in e002/e004 are superseded by `engine.check
   mite that jumps; these mites can't jump either (2025 press). Use a reach that goes nowhere instead.
 - **Check each insect's resting posture, not just its anatomy.** Mayflies rest with their wings *upright*, pressed
   together over the back (e001 pass 2). Look up a photo of the resting pose for every new character.
+- **Events happen where and when they really did** **(repeat: e009 pass 3: a parachute opening in black space, with the whole craft under it — only the descent capsule returns, and a chute needs air; now the module drifts off, a re-entry glow, the sky turns blue, then the chute pops)** (e009 pass 1: a dried tardigrade woke inside the lens while the capsule was still in orbit, but they were revived with water back on Earth; the lens now fills with water first).
 - **Exits and entrances happen where they really do** **(repeat: e006 pass 1; e008 pass 1: oocysts drawn at the cat's face on "have babies" — now they leave from behind the tail)**. The worm leaves through the tip of the abdomen,
   underwater, not out of the back (e001 pass 1). e006: mite eggs appeared at the mouthparts and rode on a front leg;
   mesostigmatid mites lay from an opening on the underside between the leg bases. Look up the opening before
@@ -254,8 +255,8 @@ The per-episode `verify.py` scripts in e002/e004 are superseded by `engine.check
   against the action's start and end. Pickle now has `kick=` (take-off pose).
 - **End-card icons are held to the same standard as scenes.** A fix in a character's pose must reach every place
   she is drawn, including the icons (e001 pass 3: flat-winged mayfly icon).
-- **Effects respect the medium.** Bubbles only under water, splashes at the waterline (e001 pass 3).
-- **Use a cut, not a crossfade, between two shots of the same character at different positions or zoom.** A
+- **Effects respect the medium.** Bubbles only under water, splashes at the waterline (e001 pass 3). **(repeat: e009 pass 1: big clear spheres floating in the air over the moss read as soap bubbles; water droplets cling to leaf tips.)**
+- **Use a cut, not a crossfade, between two shots of the same character at different positions or zoom.** **(repeat: e009 pass 1: four fades ghosted Teddy — a giant half-faded Teddy across the wall shot, a tun over the capsule, a tun over the Earth, two Teddys under the end-card title. Default to `transition="cut"` whenever the same character is in both shots. Pass 2 found three more: list every `tl.add` and ask "is she in both shots?" for each.)** A
   crossfade shows two copies of her (e001 pass 3) **(repeat: e007 pass 2)**. e007's day-to-evening dissolve had
   Peanut leaving on the right in one shot and standing at the blade in the other: five ghost ants for 8 frames. A
   dissolve for "time passes" is fine for the LIGHT; keep every character out of the incoming shot until it is over
@@ -267,7 +268,7 @@ The per-episode `verify.py` scripts in e002/e004 are superseded by `engine.check
 - **A dark wash with a caption on it reads as a rendering glitch**, the same way a grey dim does. e002's
   sex-change beat darkened the frame and wrote "forward, into the mouth" over it; it looked like a fault.
   Move the character instead and let a normal label carry the words.
-- **Time-passing effects must read as intentional.** A grey dim looks like a glitch. Use a moon, stars and a blue
+- **Time-passing effects must read as intentional.** **(repeat: e009 pass 1: three day/night tint dips in 2 s read as a strobe; now one slow night with a moon crossing.)** A grey dim looks like a glitch. Use a moon, stars and a blue
   cast, or skip the effect (e001 pass 2). Tint with cairo `OPERATOR_MULTIPLY` (blue), not a semi-transparent
   dark paint (which turns grey).
 - **Don't hold a still frame > 5 s** **(repeat ×4: e001 pass 2, l001 pass 1 and pass 2, e007 pass 1)**. e007: once
@@ -279,7 +280,7 @@ The per-episode `verify.py` scripts in e002/e004 are superseded by `engine.check
   board: light up each region as it is named, underline, draw the teaser (l001). **Checklist item:** before
   rendering, list the stretches where nothing new appears on the board (board item starts, camera moves, erasers)
   and fix every one over 5 s at the start or end of a lesson.
-- **A fix is checked like new work** **(repeat ×8: e003 pass 2, e004 passes 2 and 3, e005 passes 2 and 3, e006 pass 2, e007 pass 2)**. e007: the motion fixes brought in a capsule that read as a worm, a white swallow "button", a label parked on a newly flicking ear and crossfade ghosts. **Every element added to answer a "too still" note is new art: check what it resembles, what it passes behind and what now moves under existing labels.** e006: a re-targeted flight path for the closing bird ran its bill straight through another flower on the way; **when a fix re-targets a path, check what lies between the start and the new target.** e005 pass 3: lengthening a label window (to reach 2 s) parked it on the worm's tail exactly when the segments broke off. When you extend a label, re-scrub its new END against the camera framing at that moment, not just its start. e005: sinking Noodle's head among villi (to show her grip) put her face behind the caption bubble in every wide shot and gave the new foreground villi flat rectangular bottoms. **Check after moving a character:** scrub the whole setting and make sure its face stays out of the caption band (y 1340–1460 screen) in every frame; foreground props run off the background or fade out, never end in a straight edge. e004: the pass-1 push-in carried a
+- **A fix is checked like new work** **(repeat ×9: e009 pass 2 (the fix for "woke in orbit" filled the lens with water in orbit — water in space, same error; and only 4 of 7 ghosting fades were switched to cuts: check EVERY boundary, not the ones the judge named), e003 pass 2, e004 passes 2 and 3, e005 passes 2 and 3, e006 pass 2, e007 pass 2)**. e007: the motion fixes brought in a capsule that read as a worm, a white swallow "button", a label parked on a newly flicking ear and crossfade ghosts. **Every element added to answer a "too still" note is new art: check what it resembles, what it passes behind and what now moves under existing labels.** e006: a re-targeted flight path for the closing bird ran its bill straight through another flower on the way; **when a fix re-targets a path, check what lies between the start and the new target.** e005 pass 3: lengthening a label window (to reach 2 s) parked it on the worm's tail exactly when the segments broke off. When you extend a label, re-scrub its new END against the camera framing at that moment, not just its start. e005: sinking Noodle's head among villi (to show her grip) put her face behind the caption bubble in every wide shot and gave the new foreground villi flat rectangular bottoms. **Check after moving a character:** scrub the whole setting and make sure its face stays out of the caption band (y 1340–1460 screen) in every frame; foreground props run off the background or fade out, never end in a straight edge. e004: the pass-1 push-in carried a
   label off the frame; the pass-2 parked label then collided with a tag that still drifted with the camera. After a
   fix, re-scrub the whole window the fix lives in, with every other moving element in it, not just the fixed item. e003 moved two labels away from the badge but kept
   their 0.8 s windows, and a new "heart" tag covered the very worm the fix was meant to show. After every fix pass,
@@ -348,7 +349,7 @@ The per-episode `verify.py` scripts in e002/e004 are superseded by `engine.check
   badge on Sprout's crown). Check every close-up whose subject sits at x < 200, y < 480 (scene coords).
 
 ## Labels and tags (they outlive their qualifiers)
-- **A label must not state what the episode's own `facts.md` forbids.** e002's `facts.md` says in writing
+- **A label must not state what the episode's own `facts.md` forbids** **(repeat: e009 pass 1: three suns + "strong radiation" in orbit when facts.md says sunlight's UV killed most; a "dried: almost nothing harms her" card with a radiation icon). Fill facts.md's on-screen labels table at the look stage, one row per label with its fact row, so every label is checked before it is drawn.** e002's `facts.md` says in writing
   that "back on the gills" is safe but "he never left the gills" is not, because males are recorded in the
   mouth in copula — and the episode then shipped the label **"he never moves in"** (judge pass 2). Before
   writing a label, re-read the hedge section, not just the fact rows.
@@ -370,7 +371,7 @@ The per-episode `verify.py` scripts in e002/e004 are superseded by `engine.check
 - **Top labels collide with the watermark** (e003 pass 1: three labels within 2–8 px of the badge). Labels centred
   at x 480 that are wider than ~600 px reach the badge's x range (60–164). Keep top labels at rendered y ≥ 370, or
   centre wide ones at x 540.
-- **If a line asks the viewer to count, the pose must let them.** "Fourteen hooked feet / seven pairs" over
+- **If a line asks the viewer to count, the pose must let them** **(repeat: e009 pass 1: "eight short legs" over a side view showing four; the far-side legs now sit well back and a tone darker)**. "Fourteen hooked feet / seven pairs" over
   a head-on pose where only four legs a side cleared the silhouette (e002). Rear pereopods are the longest,
   so they should reach past the body even foreshortened.
 
@@ -401,3 +402,13 @@ The per-episode `verify.py` scripts in e002/e004 are superseded by `engine.check
 - **Slow drifts on a cached bitmap tick.** A very slow zoom or push (e.g. 0.94→1.12 over 5 s) on a cached background
   surface steps visibly at 30 fps ("moving in ticks", owner, E004). Either hold the camera still, or move fast enough
   that the step per frame is well over a pixel. Never drift a static card.
+
+## Simplified narration (e009)
+- **Visuals must not amplify an approved simplification; they carry the honest version** (e009 pass 1). The approved
+  line "only this tough when they're dried up" is true for heat, drying and vacuum, not for radiation or cold. The card
+  first showed cold and radiation as dried-only tricks. When a line simplifies, write the limits into facts.md's hedges
+  and pick on-screen examples that are true without the simplification.
+- **A closed eye drawn as a soft U curve reads as happy or sleepy** (e009 pass 3). For pain or discomfort keep the eyes
+  open (or squeezed into a ">"), add a short shiver, a lean away from the cause and a flush where it hits.
+- **Food labels need the species' main diet, not an "omnivore" listing** (e009 pass 1: "algae: her breakfast" for a
+  *Milnesium*, which mainly hunts rotifers and nematodes). Check what the animal is usually seen eating.

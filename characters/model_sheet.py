@@ -11,7 +11,7 @@ import cairo
 from engine.core import Palette, hexc, set_font, smooth_path, text_center
 from engine import style as styles
 from characters import (biscuit, button, cashew, clover, crumb, dilly, doodle, kiwi, mango, mochi, noodle, peanut, pickle, pip, pixie, plum, poppy,
-                        roly, sprinkle, sprout, toffee, willow)
+                        roly, sprinkle, sprout, teddy, toffee, willow)
 
 CELL_W, CELL_H = 560, 560
 
@@ -359,6 +359,25 @@ def cell_cashew_stages(c, st, t):
     cashew.draw_oocyst(c, st, 440, 420, 55, t, sporulated=0.0)
 
 
+def cell_teddy(c, st, t):
+    teddy.draw(c, st, 270, 400, 1.25, phase=t * 2)
+
+
+def cell_teddy_walk(c, st, t):
+    teddy.draw(c, st, 220, 300, 0.8, phase=t * 3, walking=True, look=(0.6, 0.0))
+    teddy.draw(c, st, 330, 500, 0.8, phase=t * 3 + 1.4, walking=True, blink=True)
+
+
+def cell_teddy_tun(c, st, t):
+    for k, (x, y, tn) in enumerate(((150, 270, 0.35), (410, 270, 0.7), (280, 470, 1.0))):
+        teddy.draw(c, st, x, y, 0.8, phase=t, tun=tn)
+
+
+def cell_teddy_eggs(c, st, t):
+    teddy.draw_eggs(c, st, 270, 300, 1.75, t)
+    teddy.draw(c, st, 280, 500, 0.7, phase=t * 2)
+
+
 CELLS = {
     "mochi": [("Mochi", cell_mochi), ("Mochi (napping)", cell_mochi_sleep)],
     "pip": [("Pip", cell_pip), ("Pip (larva)", cell_pip_larva)],
@@ -398,6 +417,9 @@ CELLS = {
               ("Crumb x-ray: cysts in her brain", cell_crumb_xray)],
     "cashew": [("Cashew · making copies", cell_cashew),
                ("Cyst (brain) · oocyst ready · fresh", cell_cashew_stages)],
+    "teddy": [("Teddy", cell_teddy), ("Teddy walking (slow, rolling)", cell_teddy_walk),
+              ("Drying up: curling into a tun", cell_teddy_tun),
+              ("Eggs in her shed skin", cell_teddy_eggs)],
 }
 
 

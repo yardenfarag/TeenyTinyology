@@ -12,6 +12,10 @@ bokeh()        soft out-of-focus forest light for big close-ups (e006)
 grassland()    daylight down among the grass blades, soil at GRASS_GROUND (e007; tint the frame for dusk/night)
 ant_head()     inside an ant's head, magnified: amber light, muscle bands (e007)
 brain_tissue() inside a brain, magnified: soft pink-lilac tissue, branching nerve cells, a capillary (e008)
+moss(dry)      down among moss leaves, magnified ~600 px per mm: see-through leaves with visible cells, a leaf
+               floor at MOSS_FLOOR; dry=True is the same place dried out: browner, leaves curled in (e009)
+stone_wall()   an old garden wall with moss cushions in its cracks, human scale; the hero cushion at WALL_MOSS (e009)
+space()        low Earth orbit: navy sky with stars, the curve of the Earth below, sunlight from the left (e009)
 Animated details (ripples, shimmer, floating motes) are separate functions drawn per frame.
 """
 import math
@@ -1375,3 +1379,231 @@ def brain_tissue(seed=61):
         return s
 
     return _cached(("brain_tissue", seed), build)
+
+
+# ================================================================ e009: moss, wall, space
+MOSS_FLOOR = 1330     # moss(): the top of the leaf the tardigrade walks on (world)
+WALL_MOSS = (540, 1010)   # stone_wall(): centre of the hero moss cushion (world)
+
+
+def _moss_leaf(c, x, y, L, w, ang, col, a, cells=True, curl=0.0):
+    """One moss leaf: a narrow pointed blade with a midrib and a faint grid of cells (moss leaves are one cell
+    thick, so the cells show). curl 0..1 folds it narrower, as moss leaves do when they dry."""
+    w = w * (1 - 0.55 * curl)
+    c.save()
+    c.translate(x, y)
+    c.rotate(ang)
+    c.move_to(0, 0)
+    c.curve_to(L * 0.25, -w, L * 0.7, -w * 0.8, L, -w * 0.05 * (1 + 3 * curl))
+    c.curve_to(L * 0.7, w * 0.8, L * 0.25, w, 0, 0)
+    c.close_path()
+    c.set_source_rgba(col[0], col[1], col[2], a)
+    c.fill_preserve()
+    c.save()
+    c.clip()
+    if cells:
+        c.set_line_width(1.2)
+        c.set_source_rgba(1, 1, 1, 0.16 * a)
+        step = max(10.0, w * 0.22)
+        yy = -w
+        while yy < w:
+            c.move_to(0, yy)
+            c.line_to(L, yy)
+            yy += step
+        xx = step * 0.5
+        k = 0
+        while xx < L:
+            off = step * 0.5 if k % 2 else 0.0
+            c.move_to(xx, -w + off)
+            c.line_to(xx, w)
+            xx += step * 1.8
+            k += 1
+        c.stroke()
+    c.restore()
+    c.set_source_rgba(col[0] * 0.7, col[1] * 0.75, col[2] * 0.6, 0.55 * a)
+    c.set_line_width(2.5)
+    c.stroke()
+    c.move_to(0, 0)                                   # midrib
+    c.curve_to(L * 0.3, -w * 0.06, L * 0.6, -w * 0.06, L * 0.95, -w * 0.05 * (1 + 3 * curl))
+    c.set_source_rgba(col[0] * 0.75, col[1] * 0.8, col[2] * 0.6, 0.6 * a)
+    c.set_line_width(max(2.0, w * 0.08))
+    c.stroke()
+    c.restore()
+
+
+def moss(seed=71, dry=False):
+    """Down among moss leaves, magnified about 600 px per mm (a moss leaf here is ~1-2 mm long). Soft light from
+    the upper left, out-of-focus leaves behind, crisper leaves at the sides, a broad leaf floor whose top is at
+    MOSS_FLOOR across the middle. The water (film, drops) is drawn per frame so it can dry and come back.
+    dry=True: the same place dried out: olive-brown, leaves curled in, light harsher."""
+    def build():
+        s, c = new_surface(W, HH)
+        r = rng(seed)
+        if dry:
+            _grad(c, 0, HH, [(0, "#f4e6bf"), (0.5, "#dcc996"), (1, "#a8955e")])
+        else:
+            _grad(c, 0, HH, [(0, "#eef3cf"), (0.5, "#cfe3a8"), (1, "#86ad62")])
+        c.paint()
+        g = cairo.RadialGradient(240, 300, 0, 240, 300, 900)
+        g.add_color_stop_rgba(0, 1, 0.98, 0.85, 0.9 if dry else 0.75)
+        g.add_color_stop_rgba(1, 1, 0.98, 0.85, 0)
+        c.set_source(g)
+        c.paint()
+        green = [hexc(h) for h in (("#a99c5e", "#94874c", "#b6a868") if dry else ("#8fc06a", "#79ad58", "#a6cf7c"))]
+        for _ in range(30):                               # far leaves, soft and pale
+            col = r.choice(green)
+            _moss_leaf(c, r.uniform(-200, W), r.uniform(150, 1250), r.uniform(500, 900), r.uniform(90, 150),
+                       r.uniform(-1.2, 0.2), col, 0.18, cells=False, curl=0.7 if dry else 0.0)
+        for _ in range(16):                               # middle leaves on stems at the sides (centre kept open)
+            side = r.choice((-1, 1))
+            x = 540 + side * r.uniform(330, 620)
+            col = r.choice(green)
+            ang = (-1.9 if side < 0 else -1.25) + r.uniform(-0.35, 0.35) + (0.0 if side < 0 else 0.0)
+            _moss_leaf(c, x, r.uniform(600, 1500), r.uniform(380, 620), r.uniform(70, 110), ang, col, 0.5,
+                       curl=0.7 if dry else 0.0)
+        # the leaf floor: two broad leaves meeting under the middle
+        floor = hexc("#b5a565") if dry else hexc("#86b85c")
+        _moss_leaf(c, -260, MOSS_FLOOR + 200, 1500, 260, -0.12, floor, 0.95, curl=0.25 if dry else 0.0)
+        _moss_leaf(c, 1300, MOSS_FLOOR + 260, 1400, 240, math.pi + 0.1, mix(floor, hexc("#5f8f42"), 0.25), 0.9,
+                   curl=0.25 if dry else 0.0)
+        _grad(c, MOSS_FLOOR + 120, HH, [(0, (0, 0, 0, 0)), (1, (0.15, 0.2, 0.08, 0.45))])
+        c.rectangle(0, MOSS_FLOOR + 120, W, HH - MOSS_FLOOR - 120)
+        c.fill()
+        for _ in range(12):                               # near leaves in the bottom corners, blurred dark
+            side = r.choice((-1, 1))
+            x = 540 + side * r.uniform(420, 700)
+            _moss_leaf(c, x, r.uniform(1500, HH), r.uniform(500, 800), r.uniform(110, 170),
+                       (-1.4 if side < 0 else -1.75) + r.uniform(-0.3, 0.3),
+                       mix(r.choice(green), hexc("#3e5a28"), 0.45), 0.8, cells=False, curl=0.6 if dry else 0.0)
+        for _ in range(60):                               # specks of dust / algae cells floating in the light
+            ellipse(c, r.uniform(0, W), r.uniform(0, HH), r.uniform(3, 7), r.uniform(3, 7), 0)
+            c.set_source_rgba(1, 1, 0.9, r.uniform(0.15, 0.4))
+            c.fill()
+        return s
+
+    return _cached(("moss", seed, dry), build)
+
+
+def stone_wall(seed=72):
+    """An old garden wall at human scale: soft sky, a hedge behind, a wall of rounded weathered stones with moss
+    cushions in its cracks and along the top; the hero cushion at WALL_MOSS (centre of the frame)."""
+    def build():
+        s, c = new_surface(W, HH)
+        r = rng(seed)
+        _grad(c, 0, 700, [(0, "#fbf0d6"), (1, "#e4ecc6")])
+        c.paint()
+        _blob_trees(c, r, 640, ("#a9c88a", "#93b878"), 28, (90, 170))
+        _grad(c, 560, HH, [(0, "#c9bca4"), (1, "#a89a82")])                  # mortar behind the stones
+        c.rectangle(0, 560, W, HH - 560)
+        c.fill()
+        y = 580
+        row = 0
+        while y < HH:
+            h = r.uniform(120, 170)
+            x = -r.uniform(0, 120) - (60 if row % 2 else 0)
+            while x < W + 40:
+                w = r.uniform(160, 260)
+                tone = mix(hexc("#d8cdb8"), hexc("#b9ab94"), r.random())
+                c.save()
+                c.translate(x + w / 2, y + h / 2)
+                c.scale(w / 2 - 6, h / 2 - 6)
+                c.arc(0, 0, 1, 0, TAU)
+                c.restore()
+                c.set_source_rgba(*tone)
+                c.fill_preserve()
+                c.set_source_rgba(0.45, 0.38, 0.3, 0.35)
+                c.set_line_width(3)
+                c.stroke()
+                ellipse(c, x + w * 0.4, y + h * 0.32, w * 0.28, h * 0.14, -0.1)   # light on top
+                c.set_source_rgba(1, 1, 0.95, 0.18)
+                c.fill()
+                for _ in range(4):                                               # lichen dots
+                    ellipse(c, x + r.uniform(20, w - 20), y + r.uniform(20, h - 20), r.uniform(4, 12),
+                            r.uniform(3, 9), 0)
+                    c.set_source_rgba(*hexc(r.choice(("#c9c08a", "#a9b58a", "#e0d39a")), 0.5))
+                    c.fill()
+                x += w
+            y += h
+            row += 1
+
+        def cushion(cx, cy, rw, rh, n):
+            for _ in range(n):
+                a = r.uniform(math.pi, TAU)
+                d = r.random() ** 0.5
+                px, py = cx + math.cos(a) * rw * d, cy + math.sin(a) * rh * d * 0.9
+                col = mix(hexc("#6f9e48"), hexc("#a6cf72"), r.random())
+                c.arc(px, py, r.uniform(8, 18), 0, TAU)
+                c.set_source_rgba(*col)
+                c.fill()
+            ellipse(c, cx, cy + 4, rw, rh * 0.22)
+            c.set_source_rgba(0.3, 0.38, 0.18, 0.35)
+            c.fill()
+        for k in range(9):                                                       # moss along the top of the wall
+            cushion(60 + k * 125 + r.uniform(-30, 30), 600, r.uniform(60, 90), r.uniform(40, 60), 90)
+        for _ in range(6):                                                       # small cushions in the cracks
+            cushion(r.choice((r.uniform(60, 300), r.uniform(780, 1020))), r.uniform(900, 1900), r.uniform(40, 70),
+                    r.uniform(26, 40), 60)
+        cushion(WALL_MOSS[0], WALL_MOSS[1] + 40, 200, 150, 520)                    # the hero cushion
+        for _ in range(140):                                                     # its tips catch the light
+            a = r.uniform(math.pi * 1.05, math.pi * 1.95)
+            d = r.random() ** 0.5
+            ellipse(c, WALL_MOSS[0] + math.cos(a) * 190 * d, WALL_MOSS[1] + 40 + math.sin(a) * 140 * d, 5, 3, 0)
+            c.set_source_rgba(0.85, 0.95, 0.6, 0.7)
+            c.fill()
+        return s
+
+    return _cached(("stone_wall", seed), build)
+
+
+EARTH_TOP = 1500      # space(): the top of the Earth's curve at x 540 (world)
+
+
+def space(seed=73):
+    """Low Earth orbit: deep navy sky with stars, the sun's glow at the upper left, the curved blue Earth below
+    (top of the curve at EARTH_TOP) with clouds and a thin bright rim of air."""
+    def build():
+        s, c = new_surface(W, HH)
+        r = rng(seed)
+        _grad(c, 0, HH, [(0, "#0d1426"), (0.6, "#16213b"), (1, "#22345a")])
+        c.paint()
+        g = cairo.RadialGradient(120, 260, 0, 120, 260, 700)
+        g.add_color_stop_rgba(0, 1, 0.95, 0.8, 0.55)
+        g.add_color_stop_rgba(1, 1, 0.95, 0.8, 0)
+        c.set_source(g)
+        c.paint()
+        for _ in range(260):
+            x, y = r.uniform(0, W), r.uniform(0, EARTH_TOP)
+            c.arc(x, y, r.choice((1.0, 1.4, 2.0, 2.6)), 0, TAU)
+            c.set_source_rgba(1, 1, 0.95, r.uniform(0.35, 0.95))
+            c.fill()
+        R = 2600
+        ex, ey = 540, EARTH_TOP + R
+        for w, a in ((60, 0.10), (34, 0.18), (14, 0.5)):                       # the air's glow
+            c.arc(ex, ey, R + w * 0.5, 0, TAU)
+            c.set_source_rgba(0.55, 0.8, 1.0, a)
+            c.set_line_width(w)
+            c.stroke()
+        g = cairo.RadialGradient(ex - 600, ey - R, 100, ex, ey, R)
+        g.add_color_stop_rgba(0, *hexc("#6fb4e6"))
+        g.add_color_stop_rgba(0.9, *hexc("#2f6fae"))
+        g.add_color_stop_rgba(1, *hexc("#1e4f88"))
+        c.arc(ex, ey, R, 0, TAU)
+        c.set_source(g)
+        c.fill()
+        c.save()
+        c.arc(ex, ey, R, 0, TAU)
+        c.clip()
+        for _ in range(26):                                                      # land and cloud swirls
+            x, y = r.uniform(-100, W + 100), r.uniform(EARTH_TOP + 20, HH)
+            ellipse(c, x, y, r.uniform(80, 220), r.uniform(18, 50), r.uniform(-0.2, 0.2))
+            c.set_source_rgba(*hexc(r.choice(("#7fae6a", "#c9b27a")), 0.45))
+            c.fill()
+        for _ in range(40):
+            x, y = r.uniform(-100, W + 100), r.uniform(EARTH_TOP + 10, HH)
+            ellipse(c, x, y, r.uniform(60, 200), r.uniform(10, 30), r.uniform(-0.15, 0.15))
+            c.set_source_rgba(1, 1, 1, r.uniform(0.35, 0.7))
+            c.fill()
+        c.restore()
+        return s
+
+    return _cached(("space", seed), build)
