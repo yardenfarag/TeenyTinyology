@@ -162,6 +162,25 @@ The per-episode `verify.py` scripts in e002/e004 are superseded by `engine.check
   point is "they don't count heads". Read the thumbnail text against the misconception step.
 - **Re-check the cue order after inserting an item** (l002 pass 1 fixes). A new underline cued to a later line was
   queued before two earlier labels and held them back 10 s. Run the lag test after every fix pass.
+- **The camera must not leave a region until its last label has had about 0.8 s on screen** (l003 pass 1). The pan
+  started 1.0 s before the next line, which is exactly when the previous line ended: the new term "= eukaryotes" was
+  readable for 0.3 s and a punchline's visual ("2 out of 3") left during its own pause. The pause after a region's
+  last line belongs to that region. Start the pan about 0.45 s before the next line (the title then writes under
+  its first words) and re-run the lag test, since the next region's first items shift.
+- **The lag test only sees items that have a cue** (l003 pass 1). "after 12 years of trying" was chained on
+  `pen.free` behind "2020: grown in the lab", so it showed zero lag while landing 2.3 s after "twelve years" was
+  said, on a still board. Any label that answers a spoken phrase gets its own cue word; chain only what the
+  narrator does not name.
+- **A mark's shape is part of the colour code** (l003 pass 1, repeat of the l002 colour lesson). Red rod + gold loop
+  meant "bacterium" and red rod with folds meant "mitochondrion" everywhere, except one drawing labelled "a human
+  mitochondrion" that used the plain rod, under the words "no longer a bacterium".
+- **Letter strings on the board: no G in Gochi Hand** (l003 pass 1). Its capital G reads as 6 ("AU6CCA6U"). And a
+  ring drawn round a letter runs through it; underline the letter instead. Its digit 5 reads like "S" (l003 pass 2:
+  "5 clues", the step-5 number): keep a 5 next to a word that settles it.
+- **A later pan pushes the next region's first drawings back** (l003 pass 2). Fixing the early camera exit cost
+  region 5's opening pictogram 0.5 s (it finished after its own sentence). When the pan moves, re-time the first
+  two items of the next region too: a faster title (higher `cps`), or the pan offset tuned per region to the slack
+  the last label has.
 
 ## Science in the pictures
 - **A gesture for "can't" must not show a different ability** (e006 pass 2). A big hop for "a mite can't fly" showed a
