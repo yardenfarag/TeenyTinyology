@@ -108,6 +108,29 @@ def poly_len(poly):
     return sum(math.dist(p, q) for p, q in zip(poly, poly[1:]))
 
 
+# ================================================================ parchment cards (diagrams)
+def card(c):
+    """Start a full-screen parchment card: undoes the stage lift, so the caller draws in SCREEN coordinates.
+    The caller restores once when the card is done."""
+    from . import backgrounds as bg
+    c.save()
+    c.translate(0, 170)
+    paint(c, bg.parchment())
+
+
+def float_in(c, t, ox=540, oy=900, amp=2.2, span=None, push=(0.95, 1.3)):
+    """Card actors drift, breathe and push in over the scene `span` (judge lessons: a flat card needs a big
+    push-in, not a polite one). Labels stay still: draw them after the caller's restore."""
+    c.save()
+    c.translate(ox + 14 * amp * math.sin(t * 0.7), oy + 10 * amp * math.sin(t * 0.9 + 1.0))
+    c.rotate(0.025 * amp * math.sin(t * 0.5))
+    k = 1 + 0.03 * amp * math.sin(t * 0.8)
+    if span:
+        k *= lerp(push[0], push[1], ease(prog(t, span[0], span[1])))
+    c.scale(k, k)
+    c.translate(-ox, -oy)
+
+
 # ================================================================ series props
 def lens(c, x, y, r, inner, a=1.0, t=0.0):
     """The channel's magnifying glass: a round window onto something tiny. inner(c) draws in world coords,

@@ -1,0 +1,107 @@
+{
+ "uk7wwhXdWYHKKZ8KTCVw:hook": {
+  "text": "This shrimp is red because of a worm.",
+  "take": 0,
+  "hash": "711fb3edf09d49af"
+ },
+ "uk7wwhXdWYHKKZ8KTCVw:wait": {
+  "text": "And the worm is waiting for a flamingo.",
+  "take": 0,
+  "hash": "a4b5a1325ee04ced"
+ },
+ "uk7wwhXdWYHKKZ8KTCVw:pepper": {
+  "text": "This is Pepper. She's a brine shrimp.",
+  "take": 0,
+  "hash": "a92b83e654faccb7"
+ },
+ "uk7wwhXdWYHKKZ8KTCVw:lake": {
+  "text": "She lives in a salty lake, and she's almost see-through.",
+  "take": 0,
+  "hash": "114e87249bdf3ba6"
+ },
+ "uk7wwhXdWYHKKZ8KTCVw:eats": {
+  "text": "One day, along with her lunch, she swallows an egg.",
+  "take": 0,
+  "hash": "dc2bb81474fc0713"
+ },
+ "uk7wwhXdWYHKKZ8KTCVw:egg": {
+  "text": "It came from a flamingo's droppings.",
+  "take": 0,
+  "hash": "d7970e6d67c5fe96"
+ },
+ "uk7wwhXdWYHKKZ8KTCVw:tilly": {
+  "text": "This is Tilly. She's a tapeworm.",
+  "take": 0,
+  "hash": "7a00f5de1015b1aa"
+ },
+ "uk7wwhXdWYHKKZ8KTCVw:settle": {
+  "text": "She hatches, settles down inside Pepper... and Pepper starts to change.",
+  "take": 0,
+  "hash": "c14784eb0b7dcc65"
+ },
+ "uk7wwhXdWYHKKZ8KTCVw:red": {
+  "text": "Her body fills with tiny orange drops of fat, and she turns red.",
+  "take": 0,
+  "hash": "9ca4ffb753e74864"
+ },
+ "uk7wwhXdWYHKKZ8KTCVw:stops": {
+  "text": "She stops making eggs, but she can live longer.",
+  "take": 0,
+  "hash": "55cfff29bdb823f5"
+ },
+ "uk7wwhXdWYHKKZ8KTCVw:alive": {
+  "text": "Tilly needs her alive. For now.",
+  "take": 0,
+  "hash": "2cd54871592e327b"
+ },
+ "uk7wwhXdWYHKKZ8KTCVw:grow": {
+  "text": "To grow up, Tilly has to get inside a flamingo.",
+  "take": 0,
+  "hash": "3cfdfb057e4e346b"
+ },
+ "uk7wwhXdWYHKKZ8KTCVw:lychee": {
+  "text": "This is Leechee. He's a flamingo.",
+  "take": 0,
+  "hash": "1c259b0fb53ac64d"
+ },
+ "uk7wwhXdWYHKKZ8KTCVw:feeds": {
+  "text": "He eats with his head upside down, pumping water through his beak.",
+  "take": 0,
+  "hash": "5d784e4a6f4eb358"
+ },
+ "uk7wwhXdWYHKKZ8KTCVw:stands": {
+  "text": "A red shrimp stands out. Scientists think that makes her easier to find.",
+  "take": 1,
+  "hash": "80120e06032ebbf8"
+ },
+ "uk7wwhXdWYHKKZ8KTCVw:scoop": {
+  "text": "Leechee scoops up Pepper... and Tilly has made it.",
+  "take": 0,
+  "hash": "3693c91a40907af3"
+ },
+ "uk7wwhXdWYHKKZ8KTCVw:pink": {
+  "text": "Leechee's pink comes from his food.",
+  "take": 0,
+  "hash": "0e5a72ee68a15219"
+ },
+ "uk7wwhXdWYHKKZ8KTCVw:same": {
+  "text": "It's the same kind of colour that helped turn Pepper red.",
+  "take": 0,
+  "hash": "f548c66eeac84853"
+ },
+ "uk7wwhXdWYHKKZ8KTCVw:eggs": {
+  "text": "Inside him, Tilly grows up, and makes eggs of her own.",
+  "take": 0,
+  "hash": "c4dddd000aed618d"
+ },
+ "uk7wwhXdWYHKKZ8KTCVw:drop": {
+  "text": "His droppings carry them back to the lake...",
+  "take": 0,
+  "hash": "a7aa0113e2a33f3e"
+ },
+ "uk7wwhXdWYHKKZ8KTCVw:end": {
+  "text": "where a clear little shrimp is looking for lunch.",
+  "take": 0,
+  "hash": "d525c60f847a23eb"
+ }
+}

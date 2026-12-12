@@ -22,6 +22,9 @@ from .scene import Caption
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 VOICE_ID = "uk7wwhXdWYHKKZ8KTCVw"  # Miles (series narrator since ep. 001 v2; Remi was 4quIIyCzGDA8dBVvcXKl)
 MODEL = "eleven_multilingual_v2"
+# Names the voice says wrong -> a one-word respelling that only ElevenLabs sees. Scripts, captions and cue.word()
+# keep the real spelling. Changing an entry re-voices every line that has the name.
+SAY = {"Lychee": "Leechee"}          # owner, e010: LEE-chee, not LIE-chee
 SETTINGS = {"stability": 0.55, "similarity_boost": 0.8, "style": 0.15, "use_speaker_boost": True, "speed": 1.0}
 
 
@@ -52,6 +55,14 @@ class Cue:
 def spoken_text(text):
     """Script text may contain "|" to force a caption line break; it is never sent to the voice."""
     return re.sub(r"\s*\|\s*", " ", text).strip()
+
+
+def voiced(text):
+    """What ElevenLabs is asked to say: spoken_text with the SAY respellings."""
+    text = spoken_text(text)
+    for name, say in SAY.items():
+        text = re.sub(rf"\b{re.escape(name)}\b", say, text)
+    return text
 
 
 def forced_breaks(text):
@@ -204,7 +215,7 @@ def narrate(lines, cache_dir, t0=0.8):
     """Returns (voice_track, cues: dict id->Cue, captions: list[Caption], end_time)."""
     clips, t = [], t0
     cues = {}
-    texts = [spoken_text(ln.text) for ln in lines]
+    texts = [voiced(ln.text) for ln in lines]
     # Approved takes stay locked: once a line has audio, editing a neighbour (which changes the context sent to
     # ElevenLabs) must not silently re-voice it. Change the line's text or `take` to get a new read.
     lock_path = os.path.join(cache_dir, "takes.lock.json")
@@ -216,14 +227,17 @@ def narrate(lines, cache_dir, t0=0.8):
             t += ln.pause
             continue
         spoken = [x for x in texts if x]
-        j = spoken.index(spoken_text(ln.text))
+        j = spoken.index(voiced(ln.text))
         prev = " ".join(spoken[max(0, j - 2):j])
         nxt = " ".join(spoken[j + 1:j + 2])
         hit = lock.get(VOICE_ID + ":" + ln.id)
-        said = spoken_text(ln.text)
+        said = voiced(ln.text)
         hit = hit["hash"] if hit and hit["text"] == said and hit.get("take", 0) == ln.take and             os.path.exists(os.path.join(cache_dir, hit["hash"] + ".json")) else None
         audio, words, h = _synth(said, prev, nxt, cache_dir, ln.take, hit)
         lock[VOICE_ID + ":" + ln.id] = {"text": said, "take": ln.take, "hash": h}
+        shown = spoken_text(ln.text).split()
+        if said != spoken_text(ln.text) and len(shown) == len(words):      # back to the real spelling for captions
+            words = [(w, s, e) for w, (_, s, e) in zip(shown, words)]
         audio, words, problems = clean(audio, words)
         if problems:
             qa[ln.id] = problems

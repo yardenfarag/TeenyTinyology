@@ -9,11 +9,12 @@ import os
 import cairo
 
 from engine.core import Palette, hexc, set_font, smooth_path, text_center
-from engine import style as styles
-from characters import (biscuit, button, cashew, clover, crumb, dilly, doodle, kiwi, mango, mochi, noodle, peanut, pickle, pip, pixie, plum, poppy,
-                        roly, sprinkle, sprout, teddy, toffee, willow)
+from engine import kit, style as styles
+from characters import (biscuit, button, cashew, clover, crumb, dilly, doodle, kiwi, lychee, mango, mochi, noodle, peanut, pepper, pickle, pip, pixie, plum, poppy,
+                        roly, sprinkle, sprout, teddy, tilly, toffee, willow)
 
 CELL_W, CELL_H = 560, 560
+PAGE = 40      # cells per image
 
 
 def _bg(c, st):
@@ -378,7 +379,97 @@ def cell_teddy_eggs(c, st, t):
     teddy.draw(c, st, 280, 500, 0.7, phase=t * 2)
 
 
+def _water(c, y=0):
+    c.rectangle(0, y, CELL_W, CELL_H)
+    c.set_source_rgba(*hexc("#8fc7cf")[:3], 0.75)
+    c.fill()
+
+
+def cell_pepper(c, st, t):
+    _water(c)
+    pepper.draw(c, st, 300, 200, 1.2, red=0.0, phase=t, eggs=0.8, happy=0.5)
+    pepper.draw(c, st, 300, 430, 1.2, red=1.0, phase=t + 0.7, happy=0.5)
+
+
+def cell_pepper_tilly(c, st, t):
+    _water(c)
+    x, y, k = 250, 470, 1.25
+
+    def inside(cc):
+        tilly.draw_young(cc, st, *pepper.INSIDE, tilly.IN_PEPPER, phase=t)
+    for i, r in enumerate((0.0, 0.35, 0.7, 1.0)):
+        pepper.draw(c, st, 90 + 132 * i, 110, 0.36, red=r, phase=t + i)
+    pepper.draw(c, st, x, y, k, red=0.6, phase=t, inside=inside)
+    tx, ty = pepper.to_world(x, y, k, 0.0, *pepper.INSIDE)
+    _pointer(c, (tx, ty), (400, 330))
+    kit.lens(c, 400, 265, 92, lambda cc: (_water(cc), tilly.draw_young(cc, st, 410, 265, 1.25, phase=t)))
+
+
+def _pointer(c, a, b):
+    c.move_to(*a)
+    c.line_to(*b)
+    c.set_source_rgba(*hexc("#1e2a3a")[:3], 0.7)
+    c.set_line_width(3)
+    c.stroke()
+
+
+def cell_tilly(c, st, t):
+    pts = _smooth([(120, 130), (126, 230), (90, 340), (130, 450), (215, 440), (235, 330), (225, 200), (290, 120),
+                   (360, 190), (345, 320), (360, 450), (440, 480), (480, 390), (470, 270), (500, 180)])
+    tilly.draw(c, st, pts, 1.0, happy=0.6)
+
+
+def cell_tilly_head(c, st, t):
+    tilly.draw(c, st, _smooth([(280, 215), (286, 330), (262, 450), (290, 620), (330, 900), (200, 1200)]), 4.2, happy=0.6)
+
+
+def cell_tilly_stages(c, st, t):
+    tilly.draw_egg(c, st, 110, 190, 2.4)
+    tilly.draw_egg(c, st, 280, 190, 2.4, crack=0.8)
+    tilly.draw_larva(c, st, 450, 190, 1.9, phase=t)
+    tilly.draw_young(c, st, 310, 400, 2.5, phase=t)
+
+
+def cell_lychee(c, st, t):
+    lychee.draw(c, st, 240, 535, 0.72, phase=t)
+
+
+def cell_lychee_feed(c, st, t):
+    lychee.draw(c, st, 230, 535, 0.80, phase=t, feed=1.0, mouth=0.35)
+    _water(c, 440)
+
+
+def cell_lychee_mid(c, st, t):
+    lychee.draw(c, st, 90, 530, 0.5, phase=t, feed=0.5, step=0.8)
+    lychee.draw(c, st, 420, 530, 0.5, phase=t, tuck=1.0, blink=True, pink=0.15)
+
+
+def cell_lychee_xray(c, st, t):
+    x, y, k = 250, 890, 1.35
+    # about 6 cm of worm in a 130 cm bird
+    worm = [(16, -372), (14, -362), (11, -352), (8, -343)]
+    lychee.draw(c, st, x, y, k, phase=t, feed=1.0,
+                belly=lambda cc: tilly.draw(cc, st, worm, lychee.TILLY_SIZE))
+    tx, ty = lychee.to_world(x, y, k, 17, -368)
+    _pointer(c, (tx, ty), (400, 250))
+    curl = _smooth([(400, 130), (404, 185), (385, 235), (350, 290), (420, 400), (520, 420)])
+    kit.lens(c, 400, 170, 100, lambda cc: (cc.set_source_rgba(*hexc("#f6c3b8")), cc.paint(),
+                                           tilly.draw(cc, st, curl, 1.35, happy=0.6)))
+
+
+def _smooth(pts):
+    surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, 4, 4)
+    cc = cairo.Context(surf)
+    smooth_path(cc, pts)
+    return [p for _, p in cc.copy_path_flat() if p]
+
+
 CELLS = {
+    "pepper": [("Pepper: see-through, then red", cell_pepper), ("Turning red · Tilly at her true size", cell_pepper_tilly)],
+    "tilly": [("Tilly grown up: a long flat ribbon", cell_tilly), ("Her head, close up", cell_tilly_head),
+              ("Egg · hatching · just hatched · resting", cell_tilly_stages)],
+    "lychee": [("Lychee", cell_lychee), ("Lychee eating, head upside down", cell_lychee_feed),
+               ("Walking · one-leg nap, pale", cell_lychee_mid), ("Tilly at true size in his gut", cell_lychee_xray)],
     "mochi": [("Mochi", cell_mochi), ("Mochi (napping)", cell_mochi_sleep)],
     "pip": [("Pip", cell_pip), ("Pip (larva)", cell_pip_larva)],
     "peanut": [("Peanut", cell_peanut), ("Peanut clamped on a grass tip", cell_peanut_clamp),
@@ -431,6 +522,12 @@ def main():
     a = ap.parse_args()
     keys = [k for k in CELLS if not a.only or k in a.only.split(",")]
     cells = [cell for k in keys for cell in CELLS[k]]
+    for i in range(0, len(cells), PAGE):        # cairo images stop at 32767 px, so a long cast runs over several files
+        root, ext = os.path.splitext(a.out)
+        sheet(cells[i:i + PAGE], a.out if i == 0 else f"{root}_{i // PAGE + 1}{ext}", a.t)
+
+
+def sheet(cells, out, t):
     names = ["cute", "real", "illustrated"]
     head = 70
     surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, CELL_W * len(names), head + CELL_H * len(cells))
@@ -448,7 +545,7 @@ def main():
             c.rectangle(0, 0, CELL_W - 4, CELL_H - 4)
             c.clip()
             _bg(c, st)
-            fn(c, st, a.t)
+            fn(c, st, t)
             if n == "illustrated":
                 c.set_operator(cairo.OPERATOR_MULTIPLY)
                 c.set_source_surface(styles._paper(), 0, 0)
@@ -457,8 +554,8 @@ def main():
             set_font(c, 30, bold=True)
             text_center(c, label, CELL_W / 2, 44, 30, hexc("#3a2a1a"), bold=True)
             c.restore()
-    surf.write_to_png(a.out)
-    print("wrote", os.path.abspath(a.out))
+    surf.write_to_png(out)
+    print("wrote", os.path.abspath(out))
 
 
 if __name__ == "__main__":

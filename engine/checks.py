@@ -151,6 +151,29 @@ def check_script(sc, cues, here):
 
 
 # ================================================================ timeline
+def _cast_in(scene, t, ctx):
+    """Names of the characters a scene draws at time t (it is run once with every characters/*.py draw* counted)."""
+    import cairo
+    seen, undo = set(), []
+    for name, mod in list(sys.modules.items()):
+        if not name.startswith("characters.") or name.endswith("model_sheet") or mod is None:
+            continue
+        for attr, fn in list(vars(mod).items()):
+            if attr.startswith("draw") and callable(fn) and getattr(fn, "__module__", "") == name:
+                def counted(*a, _fn=fn, _who=getattr(mod, "NAME", name.split(".")[-1]), **k):
+                    if k.get("alpha", 1.0) > 0.02:
+                        seen.add(_who)
+                    return _fn(*a, **k)
+                setattr(mod, attr, counted)
+                undo.append((mod, attr, fn))
+    try:
+        scene.fn(cairo.Context(cairo.ImageSurface(cairo.FORMAT_ARGB32, 1080, 1920)), t, ctx)
+    finally:
+        for mod, attr, fn in undo:
+            setattr(mod, attr, fn)
+    return seen
+
+
 def check_timeline(tl, ctx, caps):
     from engine import text
     from engine.scene import CAP_MAX_W, CAP_SIZE
@@ -185,6 +208,13 @@ def check_timeline(tl, ctx, caps):
                 F("WARN", "transition", f"scene {s.fn.__name__}: {s.transition} lasts {s.trans_dur:.2f}s but the "
                   f"previous scene ends {ov:.2f}s in — the transition is cut short", s.start, None,
                   "judge-lessons: a transition needs an overlap or it is a cut")
+            if s.transition == "fade":
+                mid = s.start + min(ov, s.trans_dur) / 2
+                both = _cast_in(s, mid, ctx) & set().union(*(_cast_in(o, mid, ctx) for o in before))
+                if both:
+                    F("WARN", "double character", f"scene {s.fn.__name__} fades in while {', '.join(sorted(both))} is in "
+                      "both shots — the dissolve shows two of them; use transition=\"cut\"", s.start, s.start + s.trans_dur,
+                      "judge-lessons: use a cut, not a crossfade, between two shots of the same character")
 
     if caps:
         hold = tl.duration - caps[-1].end

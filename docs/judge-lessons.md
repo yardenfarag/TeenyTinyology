@@ -18,6 +18,7 @@ and plant the mistake in a tiny timeline to prove the check catches it.
 | Hooks and closing lines must survive the host list | script · absolute claim (WARN: re-read facts.md hedges) |
 | Introduce characters as "This is <Name>." | script · intro |
 | Assert the timeline has no holes | timeline · hole |
+| Cut, not crossfade, when the same character is in both shots | timeline · double character (e010) |
 | A transition needs an overlap or it is a cut | timeline · transition |
 | End card readable for at least 4 s | timeline · end card |
 | Frame 0 must not be black | timeline / layout / mp4 · frame 0 |
@@ -276,7 +277,7 @@ The per-episode `verify.py` scripts in e002/e004 are superseded by `engine.check
   she is drawn, including the icons (e001 pass 3: flat-winged mayfly icon).
 - **Effects respect the medium.** Bubbles only under water, splashes at the waterline (e001 pass 3). **(repeat: e009 pass 1: big clear spheres floating in the air over the moss read as soap bubbles; water droplets cling to leaf tips.)**
 - **Use a cut, not a crossfade, between two shots of the same character at different positions or zoom.** **(repeat: e009 pass 1: four fades ghosted Teddy — a giant half-faded Teddy across the wall shot, a tun over the capsule, a tun over the Earth, two Teddys under the end-card title. Default to `transition="cut"` whenever the same character is in both shots. Pass 2 found three more: list every `tl.add` and ask "is she in both shots?" for each.)** A
-  crossfade shows two copies of her (e001 pass 3) **(repeat: e007 pass 2)**. e007's day-to-evening dissolve had
+  crossfade shows two copies of her (e001 pass 3) **(repeat: e007 pass 2, e010 pass 1: two Lychees, twice; now an automatic check)**. e007's day-to-evening dissolve had
   Peanut leaving on the right in one shot and standing at the blade in the other: five ghost ants for 8 frames. A
   dissolve for "time passes" is fine for the LIGHT; keep every character out of the incoming shot until it is over
   (she now runs in from the edge after the fade).
@@ -421,6 +422,19 @@ The per-episode `verify.py` scripts in e002/e004 are superseded by `engine.check
 - **Slow drifts on a cached bitmap tick.** A very slow zoom or push (e.g. 0.94→1.12 over 5 s) on a cached background
   surface steps visibly at 30 fps ("moving in ticks", owner, E004). Either hold the camera still, or move fast enough
   that the step per frame is well over a pixel. Never drift a static card.
+
+## Labels that claim something about the science (e010)
+- **"Not tested yet" is an absolute claim** (e010 pass 1). The label said it about flamingos choosing red shrimp, but
+  the idea had been tested with sandpipers, which strongly preferred the red ones. Search for the test itself,
+  including with other animals, before printing it; a journalist's remark about one experiment is not the whole idea.
+- **A falling dropping must not be one neat pale oval** (e010 pass 1): right after "she swallows an egg" it reads as a
+  flamingo laying an egg. Draw a few uneven white and olive blobs.
+- **One face at a time when a character changes stage** (e010 pass 1). Cross-fading the hatchling into the young worm
+  stacked two faces (four eyes). Swap them in one frame at equal size, then let the new one grow.
+- **Water effects go behind the animal that makes them** (e010 pass 1): white specks over the black beak read as dust.
+- **A reworded tag is a new tag** (e010 pass 2, again "a fix is checked like new work"). "her real size" became "the
+  shrimp, to scale" and its longer box slid under the app buttons. Run `engine.ep check <ep> --only timeline,layout`
+  after the fixes and before the render, not after it.
 
 ## Simplified narration (e009)
 - **Visuals must not amplify an approved simplification; they carry the honest version** (e009 pass 1). The approved

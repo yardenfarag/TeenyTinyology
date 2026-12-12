@@ -16,6 +16,10 @@ moss(dry)      down among moss leaves, magnified ~600 px per mm: see-through lea
                floor at MOSS_FLOOR; dry=True is the same place dried out: browner, leaves curled in (e009)
 stone_wall()   an old garden wall with moss cushions in its cracks, human scale; the hero cushion at WALL_MOSS (e009)
 space()        low Earth orbit: navy sky with stars, the curve of the Earth below, sunlight from the left (e009)
+salt_lake()    a shallow salt lake cut open at the water line: sky, far shore and a far flock above; the water
+               (LAKE_WATER .. LAKE_BED) and the pale bed below (e010)
+brine()        open salt-lake water magnified ~44 px per mm: a brine shrimp's world, no surface, no bottom (e010)
+shallows()     the same water at ~4.5 px per mm, bed at SHALLOW_BED: where a flamingo's head feeds (e010)
 Animated details (ripples, shimmer, floating motes) are separate functions drawn per frame.
 """
 import math
@@ -1607,3 +1611,190 @@ def space(seed=73):
         return s
 
     return _cached(("space", seed), build)
+
+
+# ================================================================ the salt lake (episode 010)
+LAKE_WATER = 1240     # salt_lake(): the water line (world)
+LAKE_BED = 1470       # salt_lake(): the lake bed the flamingos stand on
+SHALLOW_BED = 1600    # shallows(): the bed
+
+
+def _far_flamingo(c, x, y, h, col, flip):
+    """A far-away flamingo: a blob on two legs with an S of a neck, and its reflection."""
+    d = -1 if flip else 1
+    for refl in (0, 1):
+        c.save()
+        c.translate(x, y)
+        if refl:
+            c.scale(1, -0.55)
+        a = 0.28 if refl else 0.9
+        c.set_line_cap(cairo.LINE_CAP_ROUND)
+        for lx in (-0.04, 0.05):
+            c.move_to(lx * h, -h * 0.5)
+            c.line_to(lx * h, 0)
+        c.set_source_rgba(*col[:3], a * 0.8)
+        c.set_line_width(max(1.2, h * 0.035))
+        c.stroke()
+        ellipse(c, 0, -h * 0.58, h * 0.2, h * 0.115, -0.15 * d)
+        c.set_source_rgba(*col[:3], a)
+        c.fill()
+        c.move_to(d * h * 0.15, -h * 0.6)
+        c.curve_to(d * h * 0.34, -h * 0.62, d * h * 0.1, -h * 0.82, d * h * 0.24, -h * 0.96)
+        c.set_line_width(max(1.5, h * 0.05))
+        c.stroke()
+        c.arc(d * h * 0.26, -h * 0.97, h * 0.045, 0, TAU)
+        c.fill()
+        c.restore()
+
+
+def salt_lake(seed=81):
+    """A shallow salt lake on a hazy warm day, cut open at the water line like an aquarium: sky, low hills, a white
+    salt shore and a far flock; the far water runs back to the shore; below LAKE_WATER we look into the water
+    from the side, down to the pale bed at LAKE_BED. Leave the middle free for the birds."""
+    def build():
+        s, c = new_surface(W, HH)
+        r = rng(seed)
+        _grad(c, 0, 900, [(0, "#bfdfee"), (0.6, "#e3eef0"), (1, "#f8e8da")])
+        c.rectangle(0, 0, W, 900)
+        c.fill()
+        for _ in range(7):                                   # thin high cloud
+            ellipse(c, r.uniform(0, W), r.uniform(120, 620), r.uniform(160, 380), r.uniform(14, 34), r.uniform(-0.05, 0.05))
+            c.set_source_rgba(1, 1, 1, r.uniform(0.25, 0.5))
+            c.fill()
+        c.move_to(0, 878)                                    # low hills in the haze
+        for x in range(0, W + 40, 40):
+            c.line_to(x, 866 - 22 * math.sin(x / 190 + 1) - 12 * math.sin(x / 71))
+        c.line_to(W, 900)
+        c.line_to(0, 900)
+        c.close_path()
+        c.set_source_rgba(*hexc("#c3b7c9"))
+        c.fill()
+        c.rectangle(0, 884, W, 22)                           # the white salt shore
+        c.set_source_rgba(*hexc("#fbf6ee"))
+        c.fill()
+        _grad(c, 900, LAKE_WATER, [(0, "#f3d3cd"), (0.35, "#d6dcd6"), (1, "#a8d6d0")])
+        c.rectangle(0, 900, W, LAKE_WATER - 900)             # the far water: rosy with haze, aqua close by
+        c.fill()
+        for _ in range(60):                                  # soft streaks on the surface
+            y = r.uniform(906, LAKE_WATER - 6)
+            w = r.uniform(30, 160) * (0.4 + (y - 900) / 340)
+            x = r.uniform(-50, W)
+            c.move_to(x, y)
+            c.line_to(x + w, y)
+            c.set_source_rgba(1, 1, 1, r.uniform(0.12, 0.3))
+            c.set_line_width(r.uniform(1.5, 3.5))
+            c.stroke()
+        for i in range(17):                                  # the far flock, mostly at the sides
+            x = r.choice((r.uniform(20, 330), r.uniform(760, 1060), r.uniform(20, 1060)))
+            y = r.uniform(908, 960)
+            h = 26 + (y - 905) * 0.5
+            _far_flamingo(c, x, y, h, mix(hexc("#f3a7ad"), hexc("#f7c9c6"), r.random()), r.random() < 0.5)
+        _grad(c, LAKE_WATER, LAKE_BED, [(0, "#c6e8df"), (1, "#93ccc1")])
+        c.rectangle(0, LAKE_WATER, W, LAKE_BED - LAKE_WATER + 20)  # into the water, from the side
+        c.fill()
+        _grad(c, LAKE_BED - 10, HH, [(0, "#efe3cd"), (0.25, "#dccaa9"), (1, "#bfa67f")])
+        c.move_to(0, LAKE_BED)                               # the bed: pale salty mud
+        for x in range(0, W + 30, 30):
+            c.line_to(x, LAKE_BED + 5 * math.sin(x / 90) + 3 * math.sin(x / 37))
+        c.line_to(W, HH)
+        c.line_to(0, HH)
+        c.close_path()
+        c.fill()
+        for _ in range(90):
+            ellipse(c, r.uniform(0, W), r.uniform(LAKE_BED + 14, HH), r.uniform(6, 30), r.uniform(3, 9), r.uniform(-0.2, 0.2))
+            c.set_source_rgba(*mix(hexc("#fbf3e2"), hexc("#b79a70"), r.random())[:3], 0.35)
+            c.fill()
+        return s
+
+    return _cached(("salt_lake", seed), build)
+
+
+def lake_water(c, t, a=1.0):
+    """Drawn over the birds in salt_lake(): the water in front of their legs and the bright water line."""
+    c.rectangle(-400, LAKE_WATER, W + 800, LAKE_BED - LAKE_WATER + 4)
+    c.set_source_rgba(0.62, 0.84, 0.8, 0.36 * a)
+    c.fill()
+    c.move_to(-400, LAKE_WATER)
+    for x in range(-400, W + 420, 20):
+        c.line_to(x, LAKE_WATER + 2.5 * math.sin(x / 46 + t * 1.6) + 1.5 * math.sin(x / 19 - t * 2.3))
+    c.set_source_rgba(1, 1, 1, 0.85 * a)
+    c.set_line_width(4)
+    c.stroke()
+
+
+def lake_glints(c, t, a=1.0):
+    """Glints on the far water of salt_lake(): drawn BEHIND the birds (their bodies are above the water)."""
+    r = rng(4)
+    for i in range(26):
+        x, y = r.uniform(0, W), r.uniform(915, LAKE_WATER - 12)
+        k = 0.5 + 0.5 * math.sin(t * 1.7 + i * 2.1)
+        w = (12 + 30 * (y - 900) / 340) * k
+        c.move_to(x - w, y)
+        c.line_to(x + w, y)
+        c.set_source_rgba(1, 1, 1, 0.5 * k * a)
+        c.set_line_width(2.5)
+        c.stroke()
+
+
+def _open_water(c, r, stops, rays=7, specks=900):
+    _grad(c, 0, HH, stops)
+    c.paint()
+    for _ in range(rays):                                    # soft light from above
+        x0, w = r.uniform(-200, W), r.uniform(90, 260)
+        c.move_to(x0, 0)
+        c.line_to(x0 + w, 0)
+        c.line_to(x0 + w + 420, HH)
+        c.line_to(x0 + 300, HH)
+        c.close_path()
+        g = cairo.LinearGradient(0, 0, 0, HH)
+        g.add_color_stop_rgba(0, 1, 1, 0.95, 0.16)
+        g.add_color_stop_rgba(1, 1, 1, 0.95, 0)
+        c.set_source(g)
+        c.fill()
+    for _ in range(22):                                      # out-of-focus blobs
+        x, y, rad = r.uniform(0, W), r.uniform(0, HH), r.uniform(40, 150)
+        g = cairo.RadialGradient(x, y, 0, x, y, rad)
+        g.add_color_stop_rgba(0, 1, 1, 1, 0.10)
+        g.add_color_stop_rgba(1, 1, 1, 1, 0)
+        c.arc(x, y, rad, 0, TAU)
+        c.set_source(g)
+        c.fill()
+    for _ in range(specks):                                  # the green haze: algae far too small to draw one by one
+        c.arc(r.uniform(0, W), r.uniform(0, HH), r.uniform(0.8, 2.2), 0, TAU)
+        c.set_source_rgba(0.36, 0.6, 0.28, r.uniform(0.1, 0.32))
+        c.fill()
+
+
+def brine(seed=82):
+    """Open water of the salt lake, magnified about 44 px per mm: a brine shrimp (1 cm) is ~440 px long. Pale
+    aqua, light from above, a green haze of algae. At this size there is no surface and no bottom in view."""
+    def build():
+        s, c = new_surface(W, HH)
+        _open_water(c, rng(seed), [(0, "#e4f5ee"), (0.35, "#b9e0d6"), (0.75, "#90ccc1"), (1, "#78b9b0")])
+        return s
+
+    return _cached(("brine", seed), build)
+
+
+def shallows(seed=83):
+    """The same water at about 4.5 px per mm (a flamingo's head is ~450 px, a brine shrimp ~50 px), near the bed
+    (SHALLOW_BED): where the flamingo's bill works."""
+    def build():
+        s, c = new_surface(W, HH)
+        r = rng(seed)
+        _open_water(c, r, [(0, "#d4eee6"), (0.4, "#a9d8ce"), (1, "#86c4ba")], rays=6, specks=500)
+        _grad(c, SHALLOW_BED - 10, HH, [(0, "#efe3cd"), (0.3, "#dccaa9"), (1, "#bfa67f")])
+        c.move_to(0, SHALLOW_BED)
+        for x in range(0, W + 30, 30):
+            c.line_to(x, SHALLOW_BED + 10 * math.sin(x / 130) + 5 * math.sin(x / 47))
+        c.line_to(W, HH)
+        c.line_to(0, HH)
+        c.close_path()
+        c.fill()
+        for _ in range(60):
+            ellipse(c, r.uniform(0, W), r.uniform(SHALLOW_BED + 20, HH), r.uniform(10, 60), r.uniform(4, 12), r.uniform(-0.15, 0.15))
+            c.set_source_rgba(*mix(hexc("#fbf3e2"), hexc("#b79a70"), r.random())[:3], 0.35)
+            c.fill()
+        return s
+
+    return _cached(("shallows", seed), build)
