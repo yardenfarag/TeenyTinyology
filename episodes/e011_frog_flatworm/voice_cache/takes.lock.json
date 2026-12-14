@@ -1,0 +1,107 @@
+{
+ "uk7wwhXdWYHKKZ8KTCVw:hook": {
+  "text": "This frog has six legs.",
+  "take": 0,
+  "hash": "bb7a7e7dbd174336"
+ },
+ "uk7wwhXdWYHKKZ8KTCVw:did": {
+  "text": "Tiny worms did that.",
+  "take": 0,
+  "hash": "9af7d0709c33e883"
+ },
+ "uk7wwhXdWYHKKZ8KTCVw:basil": {
+  "text": "This is Basil. He's a tadpole, and his legs are just starting to grow.",
+  "take": 0,
+  "hash": "0129d91cf7cb8916"
+ },
+ "uk7wwhXdWYHKKZ8KTCVw:fig": {
+  "text": "This is Fig. She's a flatworm, less than a millimetre long.",
+  "take": 0,
+  "hash": "4c611b340a59e0fd"
+ },
+ "uk7wwhXdWYHKKZ8KTCVw:snail": {
+  "text": "She has just left a pond snail, and now she needs a tadpole.",
+  "take": 0,
+  "hash": "f8eb137191552ffe"
+ },
+ "uk7wwhXdWYHKKZ8KTCVw:burrow": {
+  "text": "She finds Basil, and burrows in beside his growing legs.",
+  "take": 1,
+  "hash": "9c7520e9cd8fffb6"
+ },
+ "uk7wwhXdWYHKKZ8KTCVw:others": {
+  "text": "So do many others.",
+  "take": 0,
+  "hash": "64843b71351be2cb"
+ },
+ "uk7wwhXdWYHKKZ8KTCVw:rest": {
+  "text": "Fig wraps herself in a thin coat, and rests.",
+  "take": 0,
+  "hash": "92382b0d99025d9d"
+ },
+ "uk7wwhXdWYHKKZ8KTCVw:wrong": {
+  "text": "But now, his legs start to grow wrong.",
+  "take": 0,
+  "hash": "dea9fc89f6c993d9"
+ },
+ "uk7wwhXdWYHKKZ8KTCVw:mystery": {
+  "text": "How the worms do this is still a mystery.",
+  "take": 0,
+  "hash": "253c559bc8014362"
+ },
+ "uk7wwhXdWYHKKZ8KTCVw:extra": {
+  "text": "Some frogs end up missing a leg. Basil gets two extra.",
+  "take": 0,
+  "hash": "40f642a1490b6bbd"
+ },
+ "uk7wwhXdWYHKKZ8KTCVw:jump": {
+  "text": "Now he can't jump as far, and he swims more slowly.",
+  "take": 0,
+  "hash": "9af460bd9efe441d"
+ },
+ "uk7wwhXdWYHKKZ8KTCVw:good": {
+  "text": "That's bad for Basil. But it may be good for Fig.",
+  "take": 0,
+  "hash": "9f6711aa33f80889"
+ },
+ "uk7wwhXdWYHKKZ8KTCVw:needs": {
+  "text": "To grow up, she has to get inside an animal that eats frogs.",
+  "take": 0,
+  "hash": "62cfa04f17dd5a5a"
+ },
+ "uk7wwhXdWYHKKZ8KTCVw:hazel": {
+  "text": "This is Hazel. She's a heron.",
+  "take": 0,
+  "hash": "adc1b64574efe4da"
+ },
+ "uk7wwhXdWYHKKZ8KTCVw:easier": {
+  "text": "Scientists think the extra legs make a frog easier to catch.",
+  "take": 0,
+  "hash": "e1b66b1624752ceb"
+ },
+ "uk7wwhXdWYHKKZ8KTCVw:strike": {
+  "text": "Hazel strikes... and Fig has a new home.",
+  "take": 0,
+  "hash": "5ad2278155cad51b"
+ },
+ "uk7wwhXdWYHKKZ8KTCVw:eggs": {
+  "text": "There, she grows up, and makes eggs of her own.",
+  "take": 0,
+  "hash": "e3a6865f50399c93"
+ },
+ "uk7wwhXdWYHKKZ8KTCVw:drop": {
+  "text": "Hazel's droppings carry them back to the pond...",
+  "take": 0,
+  "hash": "09fa631270c37b41"
+ },
+ "uk7wwhXdWYHKKZ8KTCVw:hatch": {
+  "text": "where the young worms hatch, and look for a snail.",
+  "take": 0,
+  "hash": "e8d0beee79fef9c1"
+ },
+ "uk7wwhXdWYHKKZ8KTCVw:end": {
+  "text": "Nearby, a new tadpole is starting to grow his legs.",
+  "take": 0,
+  "hash": "f352ceaa3c629315"
+ }
+}

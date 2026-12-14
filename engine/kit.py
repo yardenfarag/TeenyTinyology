@@ -12,7 +12,7 @@ import os
 import cairo
 import numpy as np
 
-from .core import TAU, back_out, clamp, ease, hexc, lerp, prog, rounded_rect
+from .core import TAU, back_out, clamp, ease, ellipse, hexc, lerp, prog, rng, rounded_rect
 from .scene import wordmark
 
 
@@ -180,6 +180,84 @@ def lens(c, x, y, r, inner, a=1.0, t=0.0):
     c.restore()
     from . import scene
     scene._record("lens", "", c, x - r, y - r, 2 * r, 2 * r, a)
+
+
+LENS_INK = (0.12, 0.16, 0.23)
+
+
+def thread(c, x0, y0, x1, y1, a):
+    """The dashed thread from a tiny thing to the magnifying glass that shows it."""
+    if a <= 0:
+        return
+    c.save()
+    c.move_to(x0, y0)
+    c.line_to(x1, y1)
+    c.set_source_rgba(*LENS_INK, 0.55 * a)
+    c.set_line_width(3)
+    c.set_dash([8, 8])
+    c.stroke()
+    c.set_dash([])
+    c.arc(x0, y0, 11, 0, TAU)
+    c.set_source_rgba(*LENS_INK, 0.7 * a)
+    c.set_line_width(3)
+    c.stroke()
+    c.restore()
+
+
+def lens_on(c, t, L, target, inner, a):
+    """The magnifying glass at L = (x, y, r) in scene coords, tied by a thread to the thing it shows."""
+    if a <= 0:
+        return
+    LX, LY, LR = L
+    dx, dy = target[0] - LX, target[1] - LY
+    d = math.hypot(dx, dy)
+    if d > LR + 16:
+        thread(c, target[0], target[1], LX + dx / d * LR, LY + dy / d * LR, a)
+    lens(c, LX, LY, LR, inner, a, t)
+
+
+def dropping(c, t, hit, x, y0, water, bed):
+    """A bird's dropping falls from (x, y0) and lands in the water (line `water`, bed `bed`) at time `hit`; the worm eggs it carries spread
+    out under water as a faint amber haze (far too small to see one by one at this scale)."""
+    k = prog(t, hit - 0.42, hit)
+    if 0 < k < 1:                                            # a loose, runny splat: never one neat oval (reads as an egg)
+        y = lerp(y0, water, k * k)
+        for dx, dy, rx, ry, col in ((0, 0, 7, 10, "#f2eee0"), (5, -17, 4, 11, "#e9e4d2"), (-5, 13, 4, 6, "#8d8452"),
+                                    (3, -36, 2.6, 8, "#f2eee0"), (-3, -7, 3, 5, "#7c7446"), (-7, -27, 2.2, 4, "#8d8452")):
+            ellipse(c, x + dx, y + dy * (0.6 + k), rx, ry, 0.12 * dx / 5)
+            c.set_source_rgba(*hexc(col)[:3], 0.95)
+            c.fill()
+    if t < hit:
+        return
+    s = t - hit
+    for j in range(2):                                       # rings on the surface
+        kk = prog(s, j * 0.15, 0.7 + j * 0.15)
+        if 0 < kk < 1:
+            ellipse(c, x, water, 14 + 70 * kk, 3 + 9 * kk, 0)
+            c.set_source_rgba(1, 1, 1, 0.9 * (1 - kk))
+            c.set_line_width(3)
+            c.stroke()
+    kk = prog(s, 0, 0.45)
+    if 0 < kk < 1:                                           # a few drops jump up
+        for j in range(5):
+            a = -math.pi * (0.2 + 0.6 * j / 4)
+            c.arc(x + math.cos(a) * 60 * kk, water + math.sin(a) * 60 * kk + 90 * kk * kk, 4.5 * (1 - kk), 0, TAU)
+            c.set_source_rgba(1, 1, 1, 0.9)
+            c.fill()
+    cl = 1 - prog(s, 0.0, 1.6)
+    if cl > 0:                                               # the dropping itself, dissolving
+        ellipse(c, x, water + 20 + 22 * s, 20 + 30 * s, 11 + 14 * s, 0)
+        c.set_source_rgba(0.98, 0.97, 0.9, 0.5 * cl)
+        c.fill()
+    r = rng(5)
+    grow = ease(prog(s, 0.0, 2.4))
+    for i in range(50):                                      # the eggs: an amber haze, sinking and spreading
+        a, d = r.uniform(0, TAU), r.uniform(0.12, 1.0)
+        px = x + math.cos(a) * d * 170 * grow + 6 * math.sin(t * 0.9 + i)
+        py = min(bed - 8, water + 18 + abs(math.sin(a)) * d * 130 * grow + 14 * s)
+        c.arc(px, py, 2.1, 0, TAU)
+        c.set_source_rgba(0.79, 0.56, 0.29, 0.8 * min(1.0, s * 3))
+        c.fill()
 
 
 def brand_plate(c, x, y, a, max_w=640):

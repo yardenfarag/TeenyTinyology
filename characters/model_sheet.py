@@ -8,9 +8,9 @@ import os
 
 import cairo
 
-from engine.core import Palette, hexc, set_font, smooth_path, text_center
+from engine.core import Palette, ellipse, hexc, set_font, smooth_path, text_center
 from engine import kit, style as styles
-from characters import (biscuit, button, cashew, clover, crumb, dilly, doodle, kiwi, lychee, mango, mochi, noodle, peanut, pepper, pickle, pip, pixie, plum, poppy,
+from characters import (basil, biscuit, button, cashew, clover, crumb, dilly, doodle, fig, hazel, kiwi, lychee, mango, mochi, noodle, peanut, pepper, pickle, pip, pixie, plum, poppy,
                         roly, sprinkle, sprout, teddy, tilly, toffee, willow)
 
 CELL_W, CELL_H = 560, 560
@@ -464,7 +464,105 @@ def _smooth(pts):
     return [p for _, p in cc.copy_path_flat() if p]
 
 
+def cell_basil_top(c, st, t):
+    basil.draw_top(c, st, 280, 250, 1.28, phase=t)
+
+
+def cell_basil(c, st, t):
+    basil.draw(c, st, 300, 270, 1.1, phase=t)
+    basil.draw(c, st, 335, 470, 0.95, phase=t, leap=1.0)
+
+
+def cell_basil_normal(c, st, t):
+    basil.draw(c, st, 290, 270, 1.1, phase=t, extra=0.0)
+    basil.draw_top(c, st, 150, 420, 0.55, phase=t, extra=0.0)
+    basil.draw_top(c, st, 400, 400, 0.55, phase=t, kick=1.0)
+
+
+def cell_basil_tadpole(c, st, t):
+    _water(c)
+    basil.draw_tadpole(c, st, 330, 170, 1.15, phase=t, legs=0.28)
+    basil.draw_tadpole(c, st, 330, 410, 1.15, phase=t + 0.8, legs=1.0, extra=1.0, green=0.6)
+
+
+def cell_fig(c, st, t):
+    _water(c)
+    fig.draw(c, st, 280, 200, 2.05, phase=t)
+
+
+def cell_fig_stages(c, st, t):
+    fig.draw_cyst(c, st, 160, 310, 108, t)
+    fig.draw(c, st, 410, 310, 2.7, phase=t, tail=0.0, grown=1.0)
+
+
+def cell_fig_snail(c, st, t):
+    for k in range(3):
+        fig.draw_egg(c, st, 200 + 80 * k, 130 - 14 * (k % 2), 2.4, ang=0.4 * k)
+    fig.draw_snail(c, st, 260, 480, 1.9, phase=t)
+
+
+def cell_fig_in_basil(c, st, t):
+    _water(c)
+    x, y, k = 330, 420, 1.3
+    bx, by = basil.BUD
+
+    def inside(cc):
+        for i, (dx, dy) in enumerate(((2, -10), (14, -2), (-9, -3), (8, 6), (24, -12))):
+            fig.draw_cyst(cc, st, bx + dx, by + dy, 1.6, t + i, face=False)
+    basil.draw_tadpole(c, st, x, y, k, phase=t, legs=0.35, inside=inside)
+    _pointer(c, basil.to_world(x, y, k, 0, bx + 2, by - 10), (330, 270))
+
+    def glass(cc):
+        cc.set_source_rgba(*hexc("#e6cfae"))
+        cc.paint()
+        fig.draw_cyst(cc, st, 275, 250, 50, t + 1, face=False)
+        fig.draw_cyst(cc, st, 452, 244, 50, t + 2, face=False)
+        fig.draw_cyst(cc, st, 360, 190, 62, t)
+    kit.lens(c, 360, 190, 105, glass)
+
+
+def cell_hazel(c, st, t):
+    hazel.draw(c, st, 230, 540, 0.74, phase=t)
+
+
+def cell_hazel_hunt(c, st, t):
+    hazel.draw(c, st, 130, 535, 0.5, phase=t, coil=1.0)
+    hazel.draw(c, st, 370, 535, 0.5, phase=t, coil=1.0, strike=1.0, mouth=0.5)
+    _water(c, 500)
+
+
+def cell_hazel_catch(c, st, t):
+    hazel.draw(c, st, 160, 780, 1.2, phase=t, coil=1.0, mouth=0.5,
+               hold=lambda cc: basil.draw(cc, st, 0, 4, basil.IN_HAZEL, phase=t, ang=0.5, leap=0.4))
+
+
+def cell_hazel_xray(c, st, t):
+    x, y, k = 280, 850, 1.25
+    sx, sy = hazel.STOMACH
+
+    def inside(cc):
+        ellipse(cc, sx, sy, 1.6, 1.0)
+        cc.set_source_rgba(*fig.SKIN.line)
+        cc.fill()
+    hazel.draw(c, st, x, y, k, phase=t, belly=inside)
+    _pointer(c, hazel.to_world(x, y, k, sx, sy), (190, 270))
+
+    def glass(cc):
+        cc.set_source_rgba(*hexc("#fbdcc9"))
+        cc.paint()
+        fig.draw(cc, st, 170, 185, 1.35, phase=t, tail=0.0, grown=1.0)
+    kit.lens(c, 170, 180, 100, glass)
+
+
 CELLS = {
+    "basil": [("Basil: six legs, seen from above", cell_basil_top), ("Sitting · jumping", cell_basil),
+              ("Normal legs · swimming with six", cell_basil_normal),
+              ("Tadpole: back legs start · then four", cell_basil_tadpole)],
+    "fig": [("Fig, the swimmer", cell_fig), ("Resting in her coat · grown up", cell_fig_stages),
+            ("Her eggs · the pond snail (no name)", cell_fig_snail),
+            ("Beside Basil's leg (size is a guess)", cell_fig_in_basil)],
+    "hazel": [("Hazel", cell_hazel), ("Waiting · striking", cell_hazel_hunt), ("The catch, at true size", cell_hazel_catch),
+              ("Fig is a speck inside her", cell_hazel_xray)],
     "pepper": [("Pepper: see-through, then red", cell_pepper), ("Turning red · Tilly at her true size", cell_pepper_tilly)],
     "tilly": [("Tilly grown up: a long flat ribbon", cell_tilly), ("Her head, close up", cell_tilly_head),
               ("Egg · hatching · just hatched · resting", cell_tilly_stages)],

@@ -445,3 +445,22 @@ The per-episode `verify.py` scripts in e002/e004 are superseded by `engine.check
   open (or squeezed into a ">"), add a short shiver, a lean away from the cause and a flush where it hits.
 - **Food labels need the species' main diet, not an "omnivore" listing** (e009 pass 1: "algae: her breakfast" for a
   *Milnesium*, which mainly hunts rotifers and nematodes). Check what the animal is usually seen eating.
+
+## Motion between the look frames (e011)
+- **Look frames hide the arrivals** (e011 pass 1). 28 approved stills were fine; the faults were in between: heron feet
+  falling like pillars, a face leaving the frame during a push-in, the catch sliding under the caption. After the look
+  gate, render a 6-10 fps strip of every entrance, exit, push-in and swap before the first full render.
+- **A big foot needs an air pose and a water pose** (e011 pass 1). Toes drawn "seen through water" were already
+  see-through in the sky. Draw it solid above the water line and dim below, toes hanging in the air and spreading on
+  contact, on a slanted swing with a tilt, never straight down.
+- **When the camera pushes in, follow the face, not a fixed point** (e011 pass 1). Tie the focus to a helper such as
+  `hazel.head_world(...)` when the head moves during the push; keep faces at x <= 920.
+- **Things leave an animal where they really do, and never near the face** **(repeat: e007 Button; e011 pass 1: worms
+  from the snail's feelers, a dropping from the tail tip)**. Check the exit point at full size; route small things over
+  the body rather than past the face.
+- **A comparison needs its other half named on screen** (e011 pass 1). "41% shorter" beside an untagged second frog
+  left out "than what". Tag the other animal ("normal legs").
+- **Let the caption finish before the camera leaves its subject** (e011 pass 1: "missing a leg." sat on six-legged Basil).
+- **"happy = 0" was still a smile** (e011 pass 1). For a bad moment use a really flat or turned-down mouth
+  (`basil`: happy < 0).
+- **Anything held in a beak goes behind both halves of it**, across its middle; drawn on top it looks like it is riding.

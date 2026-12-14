@@ -340,13 +340,14 @@ def badge(c, x, y, ok, k, r=58):
     c.restore()
 
 
-def sparkles(c, x, y, t, t0, n=7, r=90, col=(1, 0.95, 0.6)):
+def sparkles(c, x, y, t, t0, n=7, r=90, col=(1, 0.95, 0.6), r0=0.0):
+    """r0 = where they start, as a share of r: use ~0.6 around a lens so they never cross a face."""
     k = prog(t, t0, t0 + 0.7)
     if k <= 0 or k >= 1:
         return
     for i in range(n):
         a = i * TAU / n + 0.3
-        d = r * ease(k)
+        d = r * (r0 + (1 - r0) * ease(k))
         s = 10 * (1 - k)
         px, py = x + math.cos(a) * d, y + math.sin(a) * d
         c.move_to(px - s, py)

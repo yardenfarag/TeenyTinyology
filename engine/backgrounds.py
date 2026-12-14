@@ -20,6 +20,9 @@ salt_lake()    a shallow salt lake cut open at the water line: sky, far shore an
                (LAKE_WATER .. LAKE_BED) and the pale bed below (e010)
 brine()        open salt-lake water magnified ~44 px per mm: a brine shrimp's world, no surface, no bottom (e010)
 shallows()     the same water at ~4.5 px per mm, bed at SHALLOW_BED: where a flamingo's head feeds (e010)
+water_top()    pond water from straight above; lily_pads() = the same with lily pads at PADS (e011)
+pond_bank()    the edge of a pond at a frog's eye level, mossy ledge at BANK_GROUND (e011)
+pond_section() a reedy pond at heron scale, cut open at POND_WATER, bed at POND_BED (e011)
 Animated details (ripples, shimmer, floating motes) are separate functions drawn per frame.
 """
 import math
@@ -1798,3 +1801,281 @@ def shallows(seed=83):
         return s
 
     return _cached(("shallows", seed), build)
+
+
+# ================================================================ the frog pond (episode 011)
+PADS = [(540, 1190, 420, 2.2), (292, 560, 215, 0.4), (905, 560, 150, 4.0), (70, 1780, 190, 5.3), (1010, 1800, 230, 3.4)]
+BANK_GROUND = 1370    # pond_bank(): where a frog sits
+POND_WATER = 1270     # pond_section(): the water line
+POND_BED = 1450       # pond_section(): the bed a heron stands on
+
+
+def _water_top(c, r):
+    """Dark, clear pond water seen from straight above."""
+    g = cairo.RadialGradient(540, 1000, 100, 540, 1000, 1300)
+    g.add_color_stop_rgba(0, *hexc("#8cc4bd"))
+    g.add_color_stop_rgba(0.55, *hexc("#5f9f9f"))
+    g.add_color_stop_rgba(1, *hexc("#3c7478"))
+    c.set_source(g)
+    c.paint()
+    for _ in range(70):                                      # weeds and stones showing through, very soft
+        ellipse(c, r.uniform(0, W), r.uniform(0, HH), r.uniform(30, 130), r.uniform(16, 60), r.uniform(0, 3))
+        c.set_source_rgba(*mix(hexc("#2c6468"), hexc("#a9d6c6"), r.random())[:3], 0.10)
+        c.fill()
+    for _ in range(46):                                      # sky caught on small ripples
+        x, y, w = r.uniform(-40, W), r.uniform(0, HH), r.uniform(40, 150)
+        c.move_to(x, y)
+        c.curve_to(x + w * 0.3, y - 9, x + w * 0.7, y + 9, x + w, y)
+        c.set_source_rgba(1, 1, 1, r.uniform(0.08, 0.22))
+        c.set_line_width(r.uniform(2, 5))
+        c.set_line_cap(cairo.LINE_CAP_ROUND)
+        c.stroke()
+
+
+def _pad(c, r, x, y, rad, notch):
+    """A lily pad from above: a disc with one narrow cut, veins running out from the middle."""
+    def shape(dx=0.0, dy=0.0, k=1.0):
+        c.new_path()
+        n = 60
+        for i in range(n + 1):
+            a = notch + 0.13 + (TAU - 0.26) * i / n
+            rr = rad * k * (1 + 0.012 * math.sin(a * 7 + notch) + 0.008 * math.sin(a * 13))
+            c.line_to(x + dx + math.cos(a) * rr, y + dy + math.sin(a) * rr)
+        c.line_to(x + dx + math.cos(notch) * rad * 0.10, y + dy + math.sin(notch) * rad * 0.10)
+        c.close_path()
+    for d, a in ((26, 0.10), (16, 0.12), (8, 0.14)):         # shadow on the water
+        shape(d * 0.5, d)
+        c.set_source_rgba(0.05, 0.18, 0.2, a)
+        c.fill()
+    shape()
+    g = cairo.RadialGradient(x - rad * 0.3, y - rad * 0.35, rad * 0.1, x, y, rad * 1.05)
+    g.add_color_stop_rgba(0, *hexc("#5d9c74"))
+    g.add_color_stop_rgba(0.7, *hexc("#3f7f62"))
+    g.add_color_stop_rgba(1, *hexc("#316a55"))
+    c.set_source(g)
+    c.fill()
+    c.save()
+    shape()
+    c.clip()
+    for i in range(17):
+        a = notch + TAU * (i + 0.5) / 17
+        ex, ey = x + math.cos(a) * rad * 0.94, y + math.sin(a) * rad * 0.94
+        c.move_to(x, y)
+        c.curve_to(x + math.cos(a + 0.06) * rad * 0.4, y + math.sin(a + 0.06) * rad * 0.4,
+                   x + math.cos(a) * rad * 0.7, y + math.sin(a) * rad * 0.7, ex, ey)
+        c.set_source_rgba(*hexc("#a6d3a4")[:3], 0.34)
+        c.set_line_width(max(2.0, rad * 0.011))
+        c.stroke()
+        for sd in (-1, 1):                                   # each vein forks near the rim
+            mx, my = x + math.cos(a) * rad * 0.66, y + math.sin(a) * rad * 0.66
+            c.move_to(mx, my)
+            c.line_to(x + math.cos(a + sd * 0.1) * rad * 0.93, y + math.sin(a + sd * 0.1) * rad * 0.93)
+            c.set_source_rgba(*hexc("#a6d3a4")[:3], 0.24)
+            c.set_line_width(max(1.5, rad * 0.007))
+            c.stroke()
+    for _ in range(int(rad / 8)):                            # blotches
+        a, d = r.uniform(0, TAU), rad * math.sqrt(r.random())
+        ellipse(c, x + math.cos(a) * d, y + math.sin(a) * d, r.uniform(8, 34), r.uniform(6, 22), r.uniform(0, 3))
+        c.set_source_rgba(*mix(hexc("#2d6350"), hexc("#7fb583"), r.random())[:3], 0.14)
+        c.fill()
+    c.restore()
+    shape(k=0.985)
+    c.set_source_rgba(*hexc("#b5d9a2")[:3], 0.5)             # the thin pale rim
+    c.set_line_width(max(3.0, rad * 0.016))
+    c.stroke()
+
+
+def water_top(seed=91):
+    """Pond water from straight above, nothing floating on it (a frog swimming, seen from above)."""
+    def build():
+        s, c = new_surface(W, HH)
+        _water_top(c, rng(seed))
+        return s
+
+    return _cached(("water_top", seed), build)
+
+
+def lily_pads(seed=91):
+    """The same water with lily pads (PADS = (x, y, radius, notch angle)); the hero pad is PADS[0], in the middle."""
+    def build():
+        s, c = new_surface(W, HH)
+        r = rng(seed)
+        _water_top(c, r)
+        for x, y, rad, notch in PADS[::-1]:
+            _pad(c, r, x, y, rad, notch)
+        return s
+
+    return _cached(("lily_pads", seed), build)
+
+
+def pond_bank(seed=92):
+    """The edge of a pond at a frog's eye level: soft far bank, bright water, and a mossy ledge (BANK_GROUND)
+    running right across for a frog to sit on and jump along."""
+    def build():
+        s, c = new_surface(W, HH)
+        r = rng(seed)
+        _grad(c, 0, 900, [(0, "#f9eed3"), (0.6, "#e4efd3"), (1, "#cbe1c4")])
+        c.paint()
+        _blob_trees(c, r, 800, ("#bcd6a6", "#a3c590"), 30, (90, 190))
+        for _ in range(26):                                  # out-of-focus reeds on the far bank
+            x, hh = r.uniform(-20, W + 20), r.uniform(180, 430)
+            c.move_to(x, 900)
+            c.curve_to(x + 8, 900 - hh * 0.5, x + r.uniform(-25, 25), 900 - hh * 0.8, x + r.uniform(-40, 40), 900 - hh)
+            c.set_source_rgba(*mix(hexc("#9dbf83"), hexc("#7fa968"), r.random())[:3], 0.5)
+            c.set_line_width(r.uniform(9, 20))
+            c.set_line_cap(cairo.LINE_CAP_ROUND)
+            c.stroke()
+        _grad(c, 880, 1400, [(0, "#cfe6dc"), (0.35, "#9fd0cf"), (1, "#68a7ae")])
+        c.rectangle(0, 884, W, 560)
+        c.fill()
+        for _ in range(70):
+            y = r.uniform(895, 1330)
+            w = r.uniform(40, 200) * (0.35 + (y - 890) / 440)
+            x = r.uniform(-80, W)
+            c.move_to(x, y)
+            c.line_to(x + w, y)
+            c.set_source_rgba(1, 1, 1, r.uniform(0.12, 0.34))
+            c.set_line_width(r.uniform(2, 5))
+            c.stroke()
+        for x, y, rx in ((160, 1010, 90), (830, 980, 70), (950, 1120, 120), (380, 1090, 110)):   # pads on the water
+            ellipse(c, x, y, rx, rx * 0.2)
+            c.set_source_rgba(*hexc("#5b9a6c")[:3], 0.85)
+            c.fill()
+            ellipse(c, x - rx * 0.1, y - rx * 0.03, rx * 0.8, rx * 0.13)
+            c.set_source_rgba(*hexc("#8cc08a")[:3], 0.6)
+            c.fill()
+
+        def ledge(dy=0.0):
+            c.move_to(-20, BANK_GROUND - 18 + dy)
+            for x in range(0, W + 40, 30):
+                c.line_to(x, BANK_GROUND - 26 + dy + 6 * math.sin(x / 120) + 4 * math.sin(x / 43))
+            c.line_to(W + 20, HH)
+            c.line_to(-20, HH)
+            c.close_path()
+        ledge(-8)
+        c.set_source_rgba(1, 1, 1, 0.35)                     # wet edge
+        c.fill()
+        ledge()
+        _grad(c, BANK_GROUND - 30, HH, [(0, "#a9b86a"), (0.12, "#8a8a52"), (0.4, "#7d6647"), (1, "#584632")])
+        c.fill()
+        for _ in range(420):                                 # moss
+            x, y = r.uniform(-10, W + 10), BANK_GROUND + r.uniform(-30, 40)
+            ellipse(c, x, y, r.uniform(8, 24), r.uniform(5, 12), r.uniform(-0.3, 0.3))
+            c.set_source_rgba(*mix(hexc("#7f9f4c"), hexc("#b7c976"), r.random())[:3], 0.55)
+            c.fill()
+        for _ in range(90):                                  # pebbles and roots in the mud below
+            ellipse(c, r.uniform(0, W), r.uniform(BANK_GROUND + 80, HH), r.uniform(8, 34), r.uniform(5, 18), r.uniform(0, 3))
+            c.set_source_rgba(*mix(hexc("#4c3b29"), hexc("#b09a72"), r.random())[:3], 0.4)
+            c.fill()
+        return s
+
+    return _cached(("pond_bank", seed), build)
+
+
+def pond_section(seed=93):
+    """A reedy pond at heron scale, cut open at the water line (POND_WATER) like salt_lake(): soft trees, the far
+    bank, reeds at both sides; below we look into green water down to the muddy bed (POND_BED)."""
+    def build():
+        s, c = new_surface(W, HH)
+        r = rng(seed)
+        _grad(c, 0, 960, [(0, "#cfe5ea"), (0.5, "#eef1de"), (1, "#f7ead0")])
+        c.paint()
+        _blob_trees(c, r, 800, ("#c3d8b4", "#aecb9e"), 34, (90, 180))
+        _blob_trees(c, r, 900, ("#a2c38a", "#8bb174"), 34, (60, 120))
+        _grad(c, 950, POND_WATER, [(0, "#d7e7cf"), (0.4, "#b0d5cb"), (1, "#7fb9b4")])
+        c.rectangle(0, 955, W, POND_WATER - 955)
+        c.fill()
+        c.rectangle(0, 948, W, 14)
+        c.set_source_rgba(*hexc("#7f9c5c")[:3], 0.8)
+        c.fill()
+        for _ in range(60):                                  # tree reflections and streaks
+            y = r.uniform(965, POND_WATER - 8)
+            w = r.uniform(30, 170) * (0.4 + (y - 955) / 320)
+            x = r.uniform(-50, W)
+            c.move_to(x, y)
+            c.line_to(x + w, y)
+            c.set_source_rgba(*r.choice(((1, 1, 1), hexc("#6f9d78")[:3])), r.uniform(0.12, 0.3))
+            c.set_line_width(r.uniform(1.5, 4))
+            c.set_line_cap(cairo.LINE_CAP_ROUND)
+            c.stroke()
+        for _ in range(9):                                   # far lily pads
+            x, y = r.uniform(40, 1040), r.uniform(1000, 1170)
+            rr = 12 + (y - 980) * 0.11
+            ellipse(c, x, y, rr, rr * 0.28)
+            c.set_source_rgba(*mix(hexc("#5f9a62"), hexc("#86b673"), r.random())[:3], 0.9)
+            c.fill()
+        _grad(c, POND_WATER, POND_BED, [(0, "#a9d3bf"), (1, "#6ea592")])
+        c.rectangle(0, POND_WATER, W, POND_BED - POND_WATER + 20)
+        c.fill()
+        _grad(c, POND_BED - 10, HH, [(0, "#a08e62"), (0.25, "#836f4c"), (1, "#574835")])
+        c.move_to(0, POND_BED)
+        for x in range(0, W + 30, 30):
+            c.line_to(x, POND_BED + 6 * math.sin(x / 100) + 4 * math.sin(x / 41))
+        c.line_to(W, HH)
+        c.line_to(0, HH)
+        c.close_path()
+        c.fill()
+        for _ in range(90):
+            ellipse(c, r.uniform(0, W), r.uniform(POND_BED + 14, HH), r.uniform(6, 26), r.uniform(4, 12), r.uniform(-0.3, 0.3))
+            c.set_source_rgba(*mix(hexc("#5b4a34"), hexc("#c2b084"), r.random())[:3], 0.38)
+            c.fill()
+        for x0, n in ((14, 13), (1062, 15)):                 # reeds at the sides, rooted in the bed
+            for _ in range(n):
+                x, hh = x0 + r.uniform(-60, 60), r.uniform(430, 800)
+                lean = r.uniform(-34, 34)
+                c.move_to(x, POND_BED + 8)
+                c.curve_to(x + 4, POND_BED - hh * 0.4, x + lean * 0.5, POND_BED - hh * 0.75, x + lean, POND_BED - hh)
+                c.set_source_rgba(*mix(hexc("#86a85a"), hexc("#557f3d"), r.random()))
+                c.set_line_width(r.uniform(5, 10))
+                c.stroke()
+                if r.random() < 0.35:                        # a brown cattail head
+                    c.move_to(x + lean, POND_BED - hh)
+                    c.line_to(x + lean * 1.04, POND_BED - hh - 62)
+                    c.set_source_rgba(*hexc("#7a5233"))
+                    c.set_line_width(17)
+                    c.stroke()
+        return s
+
+    return _cached(("pond_section", seed), build)
+
+
+def pond_water(c, t, a=1.0):
+    """Drawn over the animals in pond_section(): green water in front of their legs and the bright water line."""
+    c.rectangle(-400, POND_WATER, W + 800, POND_BED - POND_WATER + 6)
+    c.set_source_rgba(0.50, 0.74, 0.62, 0.36 * a)
+    c.fill()
+    c.move_to(-400, POND_WATER)
+    for x in range(-400, W + 420, 20):
+        c.line_to(x, POND_WATER + 2.5 * math.sin(x / 46 + t * 1.6) + 1.5 * math.sin(x / 19 - t * 2.3))
+    c.set_source_rgba(1, 1, 1, 0.8 * a)
+    c.set_line_width(4)
+    c.stroke()
+
+
+def pond_glints(c, t, a=1.0):
+    """Glints on the far water of pond_section(), drawn behind the animals."""
+    r = rng(4)
+    for i in range(24):
+        x, y = r.uniform(0, W), r.uniform(970, POND_WATER - 12)
+        k = 0.5 + 0.5 * math.sin(t * 1.7 + i * 2.1)
+        w = (10 + 30 * (y - 955) / 315) * k
+        c.move_to(x - w, y)
+        c.line_to(x + w, y)
+        c.set_source_rgba(1, 1, 1, 0.5 * k * a)
+        c.set_line_width(2.5)
+        c.stroke()
+
+
+def ripples_top(c, t, n=16, seed=6, a=0.35):
+    """Slow glints sliding over the water in water_top() / lily_pads()."""
+    r = rng(seed)
+    c.set_line_cap(cairo.LINE_CAP_ROUND)
+    for i in range(n):
+        x, y, w = r.uniform(0, W), r.uniform(150, HH - 100), r.uniform(50, 130)
+        x += 26 * math.sin(t * 0.5 + i)
+        k = 0.5 + 0.5 * math.sin(t * 1.1 + i * 1.9)
+        c.move_to(x - w / 2, y)
+        c.curve_to(x - w * 0.2, y - 8, x + w * 0.2, y + 8, x + w / 2, y)
+        c.set_source_rgba(1, 1, 1, a * k)
+        c.set_line_width(4)
+        c.stroke()
