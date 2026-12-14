@@ -3,7 +3,7 @@
 draw(c, st, x, y, s, **pose) — lying "sphinx" pose facing right, (x, y) = ground under the middle of the belly.
 pose: eyes (0 closed..1 open), turn (0 looking forward .. 0.5 looking at the camera .. 1 looking back over her
       shoulder), lick (0..1 head dips to the fur), tongue (0..1), tail (phase), ear (twitch -1..1),
-      breathe (-1..1), happy (0..1 smile)
+      breathe (-1..1), happy (0..1 smile), rest (0 head up .. 1 head down on her front paws, asleep)
 
 Built as a rig (v2, e005 — owner: "she looks like a pile of lumps"): torso, haunch, neck and head anchors; the torso,
 haunch and neck are drawn as ONE silhouette (`Style.silhouette`), so the neck bends without seams. The head turns
@@ -29,6 +29,7 @@ MOUTH = hexc("#6a4030")
 NECK_ROOT = (150, -150)
 BACK_SPOT = (-30, -168)   # a point on Mochi's back (local) — where her mouth lands at turn=1, lick=1
 BELLY = (-20, -90)
+REST_HEAD, REST_TILT = (226, -92), 0.10   # head centre and tilt when she sleeps with her chin on her paws
 
 
 # ------------------------------------------------------------------ geometry helpers
@@ -303,7 +304,8 @@ def _erase(c, parts):
     c.restore()
 
 
-def draw(c, st, x, y, s, eyes=0.0, turn=0.0, lick=0.0, tongue=0.0, tail=0.0, ear=0.0, breathe=0.0, happy=0.0):
+def draw(c, st, x, y, s, eyes=0.0, turn=0.0, lick=0.0, tongue=0.0, tail=0.0, ear=0.0, breathe=0.0, happy=0.0,
+         rest=0.0):
     c.save()
     c.translate(x, y)
     c.scale(s, s)
@@ -311,6 +313,7 @@ def draw(c, st, x, y, s, eyes=0.0, turn=0.0, lick=0.0, tongue=0.0, tail=0.0, ear
     st.shadow(c, 10, 6, 290, 24, 0.18)
     br = 1.0 + 0.018 * breathe
     hx, hy, yaw = head_pose(turn, lick)
+    hx, hy = lerp(hx, REST_HEAD[0], rest), lerp(hy, REST_HEAD[1] - 2.5 * breathe, rest)
 
     c.push_group()  # the whole cat in one group: parts in front erase what they cover (watercolour is translucent)
 
@@ -326,13 +329,13 @@ def draw(c, st, x, y, s, eyes=0.0, turn=0.0, lick=0.0, tongue=0.0, tail=0.0, ear
     def haunch(cc):
         ellipse(cc, -142, -88 * br, 94, 80 * br, -0.08)
 
-    nr = (NECK_ROOT[0], NECK_ROOT[1] * br)
+    nr = (NECK_ROOT[0], lerp(NECK_ROOT[1], -136, rest) * br)
 
     def neck(cc):
-        capsule(cc, nr, 66, (hx, hy + 24), 50)
+        capsule(cc, nr, lerp(66, 50, rest), (hx, hy + 24), 50)
 
     def nape(cc):  # blends the back line into the neck (no step where they meet)
-        capsule(cc, (30, -160 * br), 10, (hx, hy + 24), 46)
+        capsule(cc, (30, lerp(-160, -150, rest) * br), 10, (hx, hy + 24), 46)
 
     body = [torso, haunch, neck, nape]
     _erase(c, body)
@@ -350,7 +353,8 @@ def draw(c, st, x, y, s, eyes=0.0, turn=0.0, lick=0.0, tongue=0.0, tail=0.0, ear
     g.add_color_stop_rgba(1, *CREAM[:3], 0.0)
     c.set_source(g)
     ellipse(c, 192, -104, 70, 90)
-    c.fill()
+    c.clip()
+    c.paint_with_alpha(1 - min(1.0, 2 * rest))   # hidden as her head comes down over it
     c.restore()
     # thigh crease (interior line, lighter than the outline)
     ink = getattr(st, "ink", FUR.line)
@@ -395,9 +399,10 @@ def draw(c, st, x, y, s, eyes=0.0, turn=0.0, lick=0.0, tongue=0.0, tail=0.0, ear
     hp = head_path_fn(yaw)
     c.save()
     c.translate(hx, hy)
+    c.rotate(REST_TILT * rest)
     _erase(c, [hp])
+    draw_head(c, st, 0, 0, 1.0, yaw, eyes, tongue, ear, happy)
     c.restore()
-    draw_head(c, st, hx, hy, 1.0, yaw, eyes, tongue, ear, happy)
 
     c.pop_group_to_source()
     c.paint()
