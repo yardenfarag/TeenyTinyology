@@ -407,3 +407,165 @@ def draw(c, st, x, y, s, eyes=0.0, turn=0.0, lick=0.0, tongue=0.0, tail=0.0, ear
     c.pop_group_to_source()
     c.paint()
     c.restore()
+
+
+# ------------------------------------------------------------------ sitting up, facing the camera (e014)
+SIT_HEAD = (-6, -300)     # head centre when she sits
+SIT_K = 1.22              # head scale there
+
+
+def sit_head(x, y, s, p=(0, 0), tilt=0.0):
+    """World point of a head-local point p in the sitting pose (tilt = head roll in radians, + to the viewer's right)."""
+    px, py = p[0] * SIT_K, p[1] * SIT_K
+    ca, sa = math.cos(tilt), math.sin(tilt)
+    return x + s * (SIT_HEAD[0] + 70 * tilt + px * ca - py * sa), y + s * (SIT_HEAD[1] + 26 * abs(tilt) + px * sa + py * ca)
+
+
+EAR_IN = (52, -66)        # head-local: the opening of the ear on the viewer's right
+
+
+def draw_sit(c, st, x, y, s, scratch=0.0, rake=0.0, eyes=1.0, happy=0.0, ear=0.0, breathe=0.0, tail=0.0, tilt=None, yaw=0.0,
+             shake=0.0):
+    """Sitting, facing the camera; (x, y) = ground under her. scratch 0..1 lifts the hind leg on the viewer's right to
+    her ear and tips her head towards it; rake -1..1 = where the paw is in its stroke (drive it with a fast sine)."""
+    k = ease(scratch)
+    if tilt is None:
+        tilt = 0.26 * k
+    tilt = tilt + 0.035 * rake * k + shake
+    br = 1 + 0.016 * breathe
+    c.save()
+    c.translate(x, y)
+    c.scale(s, s)
+    c.set_line_cap(cairo.LINE_CAP_ROUND)
+    st.shadow(c, 8, 4, 190, 20, 0.18)
+    c.push_group()
+    ink = getattr(st, "ink", FUR.line)
+
+    # tail, from behind her on the left, its tip resting in front
+    wob = 8 * math.sin(tail)
+    ks = [(-70, -30), (-128, -24), (-176, -40), (-188, -84 - wob * 0.5), (-160, -118 - wob)]
+    tp, rad = [], []
+    for i in range(17):                                      # a smooth curl (Bezier through five control points)
+        u = i / 16
+        q = list(ks)
+        while len(q) > 1:
+            q = [(lerp(a[0], b[0], u), lerp(a[1], b[1], u)) for a, b in zip(q, q[1:])]
+        tp.append((q[0][0] - 24 * math.sin(math.pi * u), q[0][1] - 4 * u))
+        rad.append(lerp(21, 13, u))
+    parts = [(lambda cc, i=i: capsule(cc, tp[i], rad[i], tp[i + 1], rad[i + 1])) for i in range(len(tp) - 1)]
+    st.silhouette(c, parts, PATCH, -140, -50, 100, seed=61)
+
+    lean = -16 * k                                           # her weight goes over the other side
+
+    def torso(cc):
+        cc.move_to(-104, -6)
+        cc.curve_to(-140, -50, -118, -130, (-76 + lean), -196 * br)
+        cc.curve_to(-58 + lean, -240, 58 + lean, -240, 74 + lean, -196 * br)
+        cc.curve_to(114, -130, 132, -50, 100, -6)
+        cc.curve_to(50, 6, -50, 6, -104, -6)
+        cc.close_path()
+
+    def haunch_l(cc):
+        ellipse(cc, -92, -56, 52, 58, 0.15)
+
+    def haunch_r(cc):
+        ellipse(cc, 92 + 8 * k, -56 - 22 * k, 52 + 6 * k, 58, -0.15 - 0.5 * k)
+
+    def neck(cc):
+        capsule(cc, (lean * 0.8, -180), 62, (SIT_HEAD[0] + 40 * tilt, SIT_HEAD[1] + 40), 56)
+    th = SIT_HEAD[0] + 70 * tilt, SIT_HEAD[1] + 26 * abs(tilt)
+    ear_x = th[0] + SIT_K * (70 * math.cos(tilt) + 52 * math.sin(tilt))
+    ear_y = th[1] + SIT_K * (70 * math.sin(tilt) - 52 * math.cos(tilt))
+    paw = (lerp(104, ear_x + 14 + 8 * rake, k), lerp(-14, ear_y + 12 + 22 * rake, k))
+    hock = (lerp(120, 196 + 4 * rake, k), lerp(-24, -168 + 9 * rake, k))
+    knee = (lerp(96, 112, k), lerp(-60, -84, k))
+
+    def thigh(cc):
+        capsule(cc, knee, lerp(22, 56, min(1.0, k / 0.6)), hock, 20)
+    body = [torso, haunch_l, haunch_r, neck] + ([thigh] if k > 0.02 else [])
+    _erase(c, body)
+    st.silhouette(c, body, FUR, 0, -130, 210, seed=62)
+    c.save()                                                 # caramel sides, cream chest
+    c.new_path()
+    torso(c)
+    c.clip()
+    st.fill_only(c, lambda cc: ellipse(cc, -118, -120, 44, 84, 0.1), PATCH, -110, -120, 70, seed=63)
+    st.fill_only(c, lambda cc: ellipse(cc, 118, -120, 44, 84, -0.1), PATCH, 110, -120, 70, seed=64)
+    g = cairo.RadialGradient(lean, -150, 0, lean, -140, 92)
+    g.add_color_stop_rgba(0, 1, 1, 1, 0.95)
+    g.add_color_stop_rgba(0.6, *CREAM[:3], 0.75)
+    g.add_color_stop_rgba(1, *CREAM[:3], 0.0)
+    c.set_source(g)
+    c.paint()
+    c.restore()
+
+    # hind feet on the ground, then the straight front legs
+    feet = [(-104, -14, 1.0)] + ([(104, -14, 1.0)] if k < 0.02 else [])
+    for fx, fy, _ in feet:
+        p = [lambda cc, fx=fx, fy=fy: ellipse(cc, fx, fy, 36, 17)]
+        _erase(c, p)
+        st.silhouette(c, p, FUR, fx, fy, 34, seed=65)
+        for dx in (-10, 8):
+            st.line(c, [(fx + dx, fy - 6), (fx + dx, fy + 10)], 2.2, shade(FUR.dark, -0.1), alpha=0.8)
+    for sgn in (-1, 1):
+        lx = sgn * 32
+        leg = [lambda cc, lx=lx, sgn=sgn: capsule(cc, (lx * 1.05 + lean * 0.5, -120), 27, (lx - 4 * k, -24), 21),
+               lambda cc, lx=lx: ellipse(cc, lx - 4 * k, -13, 29, 17)]
+        _erase(c, leg)
+        st.silhouette(c, leg, FUR, lx, -60, 60, seed=66 + sgn)
+        for dx in (-9, 8):
+            st.line(c, [(lx - 4 * k + dx, -20), (lx - 4 * k + dx, -2)], 2.2, shade(FUR.dark, -0.1), alpha=0.8)
+    c.save()                                                 # the leg tops melt into the chest
+    g = cairo.LinearGradient(0, -168, 0, -104)
+    g.add_color_stop_rgba(0, *CREAM[:3], 1)
+    g.add_color_stop_rgba(0.45, *CREAM[:3], 0.95)
+    g.add_color_stop_rgba(1, *CREAM[:3], 0)
+    for sgn in (-1, 1):
+        ellipse(c, sgn * 33 + lean * 0.5, -126, 31, 40)
+        c.set_source(g)
+        c.fill()
+    c.restore()
+    for sgn in (-1, 1):                                      # thigh lines
+        if sgn > 0 and k > 0.02:
+            continue
+        st.line(c, [(sgn * (92 + 52 * math.cos(a)), -56 + 58 * math.sin(a)) for a in
+                    [math.radians(v) for v in range(188, 262, 8)]], 2.4, ink, alpha=0.4, seed=5)
+
+    # head
+    hx, hy = SIT_HEAD[0] + 70 * tilt, SIT_HEAD[1] + 26 * abs(tilt)
+    c.save()
+    c.translate(hx, hy)
+    c.rotate(tilt)
+    c.scale(SIT_K, SIT_K)
+    _erase(c, [head_path_fn(yaw)])
+    draw_head(c, st, 0, 0, 1.0, yaw, eyes, 0.0, ear, happy)
+    c.restore()
+
+    # the raised hind leg, in front of everything: thigh low on her side, hock out, the paw behind her ear
+    if k > 0.02:
+        parts = [thigh, lambda cc: capsule(cc, hock, 20, paw, 15), lambda cc: ellipse(cc, paw[0] - 4, paw[1], 25, 18, -0.9)]
+        c.push_group()
+        st.silhouette(c, parts, FUR, 120, -150, 150, seed=69)
+        c.set_operator(cairo.OPERATOR_DEST_OUT)              # its root melts into the body (one animal, not a stuck-on limb)
+        g = cairo.LinearGradient(knee[0], knee[1], hock[0], hock[1])
+        up = max(0.0, min(1.0, (k - 0.08) / 0.35))           # only once it is raised: folded, nothing may fade
+        for u, al in ((0.0, 1), (0.30, 1), (0.75, 0), (1.0, 0)):
+            g.add_color_stop_rgba(u, 0, 0, 0, al * up)
+        c.set_source(g)
+        c.paint()
+        c.set_operator(cairo.OPERATOR_OVER)
+        leg = c.pop_group()
+        c.set_operator(cairo.OPERATOR_DEST_OUT)              # cut out exactly what the leg will cover, no more (no holes)
+        c.set_source(leg)
+        c.paint()
+        c.set_operator(cairo.OPERATOR_OVER)
+        c.set_source(leg)
+        c.paint()
+        pa = math.atan2(paw[1] - hock[1], paw[0] - hock[0])
+        for d in (-8, 1, 10):                                # toes, pointing into the fur
+            ox, oy = paw[0] - 4 + math.cos(pa) * 10 - math.sin(pa) * d, paw[1] + math.sin(pa) * 12 + math.cos(pa) * d
+            st.line(c, [(ox - math.cos(pa) * 10, oy - math.sin(pa) * 10), (ox + math.cos(pa) * 8, oy + math.sin(pa) * 8)], 2.2,
+                    shade(FUR.dark, -0.1), alpha=0.8)
+    c.pop_group_to_source()
+    c.paint()
+    c.restore()

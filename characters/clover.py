@@ -6,7 +6,7 @@ pose: graze (0 head up .. 1 muzzle down at the grass), mouth (0 shut .. 1 open),
       gather grass), chew (phase: the lower jaw drops and slides sideways, as cows grind), grass (0..1: how much
       grass still sticks out of her mouth), gulp (0..1: a swallow travelling down the throat as a bulge of the
       throat line itself; 0 and 1 = none), tail (swish phase), ear (flick -1..1), blink, happy, breathe,
-      xray (callable(c) in local coords, clipped to the trunk), xray_alpha
+      xray (callable(c) in local coords, clipped to the trunk), xray_alpha, eartag (bool), curl (bool: Muffin grown up)
 draw_head(c, st, x, y, s, ang, ...) — the head alone for close-ups; (x, y) = middle of the skull, ang = direction
       the muzzle points (0 = right, pi/2 = straight down)
 draw_liver(c, st, t, flukes) — the liver cutaway for the x-ray: liver, bile ducts (DUCTS, where the flukes
@@ -130,7 +130,7 @@ def _snout(cc):
 
 
 def draw_head(c, st, x, y, s=1.0, ang=0.55, mouth=0.0, tongue=0.0, chew=0.0, ear=0.0, blink=False, happy=0.0,
-              look=(0.0, 0.0), alpha=1.0, grass=0.0):
+              look=(0.0, 0.0), alpha=1.0, grass=0.0, eartag=True, curl=False):
     real = st.realistic
     c.save()
     c.translate(x, y)
@@ -232,8 +232,18 @@ def draw_head(c, st, x, y, s=1.0, ang=0.55, mouth=0.0, tongue=0.0, chew=0.0, ear
     ellipse(c, 44, 1, 28, 11, 0.0)
     c.set_source_rgba(*hexc("#f2b8ac")[:3], 0.75)
     c.fill()
-    st.part(c, lambda cc: _tag(cc), TAGC, 48, 2, 12, seed=706)
+    if eartag:
+        st.part(c, lambda cc: _tag(cc), TAGC, 48, 2, 12, seed=706)
     c.restore()
+    if curl:                                                 # Muffin grown up keeps the curl between her ears
+        for dx, h_ in ((-14, 20), (0, 26), (14, 18)):
+            c.move_to(dx - 10, -50)
+            c.curve_to(dx - 13, -50 - h_, dx + 9, -56 - h_, dx + 15, -47 - h_ * 0.4)
+            for col, w in ((COAT.line, 12), (COAT.light, 7)):
+                c.set_source_rgba(*col)
+                c.set_line_width(w)
+                c.stroke_preserve()
+            c.new_path()
     c.pop_group_to_source()
     c.paint_with_alpha(alpha)
     c.restore()
@@ -305,7 +315,7 @@ def draw_liver(c, st, t=0.0, flukes=None):
 
 # ---------------------------------------------------------------- whole cow
 def draw(c, st, x, y, s, graze=0.0, mouth=0.0, tongue=0.0, chew=0.0, tail=0.0, ear=0.0, blink=False, happy=0.0,
-         breathe=0.0, look=(0.0, 0.0), xray=None, xray_alpha=0.0, alpha=1.0, gulp=0.0, grass=0.0):
+         breathe=0.0, look=(0.0, 0.0), xray=None, xray_alpha=0.0, alpha=1.0, gulp=0.0, grass=0.0, eartag=True, curl=False):
     real = st.realistic
     hx, hy, ha = head_pose(graze)
     c.save()
@@ -382,7 +392,63 @@ def draw(c, st, x, y, s, graze=0.0, mouth=0.0, tongue=0.0, chew=0.0, tail=0.0, e
     _sock(c, _hind_leg, -86, real)
     _hoof(c, st, 136, 188, HOOF, 721)
     _hoof(c, st, -226, -172, HOOF, 722)
-    draw_head(c, st, hx, hy, 1.0, ha, mouth, tongue, chew, ear, blink, happy, look, grass=grass)
+    draw_head(c, st, hx, hy, 1.0, ha, mouth, tongue, chew, ear, blink, happy, look, grass=grass, eartag=eartag, curl=curl)
     c.pop_group_to_source()
     c.paint_with_alpha(alpha)
     c.restore()
+
+
+# ---------------------------------------------------------------- rumen cutaway (trunk-local coords, e016)
+# The rumen fills nearly the whole LEFT side of the belly: draw Clover mirrored (facing the viewer's left) with this x-ray.
+RUMEN_WALL = [(-196, -316), (-110, -352), (10, -350), (104, -338), (136, -286), (112, -214), (30, -178), (-90, -172), (-186, -206),
+              (-222, -262)]
+RUMEN = (-40, -262)
+RUMEN_PAL = Palette("#c98a6a", "#eab898", "#94583c", "#5a2f1c")
+
+
+def draw_rumen(c, st, t=0.0, glow=0.0, full=1.0):
+    """The rumen with its gas on top, the floating mat of grass and the soup below; the small honeycomb chamber in front of it.
+    glow 0..1: the warm light of the microbes at work; full 0..1: how much grass is in there."""
+    st.line(c, [(250, -360), (196, -338), (130, -322)], 22, RUMEN_PAL.line, 0.9)         # the gullet
+    st.line(c, [(250, -360), (196, -338), (130, -322)], 16, RUMEN_PAL.base)
+    st.part(c, lambda cc: ellipse(cc, 150, -218, 46, 40, 0.2), RUMEN_PAL, 150, -218, 46, seed=741)
+    wall = lambda cc: smooth_path(cc, RUMEN_WALL, closed=True)
+    wall(c)
+    c.set_source_rgba(*RUMEN_PAL.base)
+    c.fill()
+    c.save()
+    wall(c)
+    c.clip()
+    c.set_source_rgba(*hexc("#f3dcae"))
+    c.paint()
+    top = -322 + 40 * (1 - full)
+    for dy, col in ((0, "#8fa24a"), (52, "#a88f46"), (96, "#846a30")):
+        c.move_to(-300, -100)
+        for i in range(31):
+            x = -240 + i * 14
+            c.line_to(x, top + dy + 5 * math.sin(x * 0.045 + t * 1.6 + dy))
+        c.line_to(300, -100)
+        c.close_path()
+        c.set_source_rgba(*hexc(col))
+        c.fill()
+    for i in range(34):                                      # stalks in the mat
+        x, y = -220 + (i * 61) % 350, top + 8 + (i * 29) % 70
+        st.line(c, [(x, y + 2 * math.sin(t * 1.4 + i)), (x + 24, y - 8 + (i * 7) % 18)], 4.5, hexc(("#cfdc92", "#5f7a2e", "#b7c66c")[i % 3]), 0.9)
+    if glow > 0:
+        g = cairo.RadialGradient(RUMEN[0], RUMEN[1], 10, RUMEN[0], RUMEN[1], 190)
+        g.add_color_stop_rgba(0, 1, 0.86, 0.36, 0.55 * glow)
+        g.add_color_stop_rgba(1, 1, 0.8, 0.3, 0)
+        c.set_source(g)
+        c.paint()
+        for i in range(46):                                  # the crowd, far too small to see one by one
+            x, y = -205 + (i * 83) % 320, -318 + (i * 47) % 140
+            a = glow * (0.45 + 0.55 * math.sin(t * 2.6 + i * 1.9) ** 2)
+            c.arc(x + 4 * math.sin(t + i), y + 4 * math.cos(t * 1.2 + i), 3.6, 0, TAU)
+            c.set_source_rgba(1, 0.93, 0.5, a)
+            c.fill()
+    c.restore()
+    for w, col in ((11, RUMEN_PAL.line), (6.5, RUMEN_PAL.light)):
+        wall(c)
+        c.set_source_rgba(*col)
+        c.set_line_width(w)
+        c.stroke()

@@ -23,13 +23,22 @@ shallows()     the same water at ~4.5 px per mm, bed at SHALLOW_BED: where a fla
 water_top()    pond water from straight above; lily_pads() = the same with lily pads at PADS (e011)
 pond_bank()    the edge of a pond at a frog's eye level, mossy ledge at BANK_GROUND (e011)
 pond_section() a reedy pond at heron scale, cut open at POND_WATER, bed at POND_BED (e011)
+tundra(season) open tundra with low fells, ground at TUNDRA_GROUND: summer | winter | spring; snowfall() per frame (e012)
+soil_section() grass on top at SOIL_TOP, dark earth cut open below (e012)
+toe_gap()      between a dog's toes at a bacterium's scale: amber sweat, hair trunks, skin plates below (e013)
+ear_canal(wax) down a cat's ear canal, hole at EAR_HOLE; ear_wax() adds dark wax (e014)
+ear_skin(wax)  the skin in the ear from above, at a mite's scale; skin_flake() = one flake (e014)
+forest_floor() the foot of the rainforest, ground at FLOOR_Y; tree_trunk() draws one trunk per frame (e015)
+fur_close(green) sloth hair at a moth's scale; litter_close() = fallen leaves round an open hollow (e015)
+rumen()        inside a cow's rumen, magnified: gold-brown soup, fingers of the wall below at RUMEN_FLOOR (e016)
+hay_close()    dry hay at a bacterium's scale, out of focus (e016)
 Animated details (ripples, shimmer, floating motes) are separate functions drawn per frame.
 """
 import math
 
 import cairo
 
-from .core import TAU, H, W, ellipse, hexc, mix, new_surface, rng
+from .core import TAU, H, W, ellipse, hexc, mix, new_surface, rng, smooth_path
 
 _cache = {}
 EXTRA = 240          # backgrounds are taller than the frame so scenes can be lifted (see scene.STAGE_LIFT)
@@ -2079,3 +2088,785 @@ def ripples_top(c, t, n=16, seed=6, a=0.35):
         c.set_source_rgba(1, 1, 1, a * k)
         c.set_line_width(4)
         c.stroke()
+
+
+# ---------------------------------------------------------------- the tundra (e012)
+TUNDRA_GROUND = 1400  # tundra(): where a reindeer stands (world)
+SOIL_TOP = 620        # soil_section(): the surface of the ground, cut open (world)
+
+
+def _fell(c, pts, stops):
+    """A far hill: smooth ridge line through pts, down past the bottom."""
+    c.move_to(-40, HH)
+    c.line_to(-40, pts[0][1])
+    for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+        c.curve_to((x0 + x1) / 2, y0, (x0 + x1) / 2, y1, x1, y1)
+    c.line_to(W + 40, HH)
+    c.close_path()
+    _grad(c, min(p[1] for p in pts), max(p[1] for p in pts) + 260, stops)
+    c.fill()
+
+
+def _birch(c, r, x, y, hh, leaf, snow):
+    """A low, crooked mountain birch."""
+    c.set_line_cap(cairo.LINE_CAP_ROUND)
+    for k in range(4):
+        a = -math.pi / 2 + r.uniform(-0.55, 0.55)
+        px, py = x + r.uniform(-8, 8), y
+        w = hh * 0.055
+        for _ in range(5):
+            a += r.uniform(-0.28, 0.28)
+            qx, qy = px + math.cos(a) * hh * 0.22, py + math.sin(a) * hh * 0.22
+            c.move_to(px, py)
+            c.line_to(qx, qy)
+            c.set_source_rgba(*hexc("#8a7f74" if snow else "#7d6f60")[:3], 0.85)
+            c.set_line_width(max(1.6, w))
+            c.stroke()
+            for _ in range(0 if leaf is None else 5):
+                ellipse(c, qx + r.uniform(-24, 24), qy + r.uniform(-22, 18), r.uniform(9, 19), r.uniform(7, 14), r.uniform(0, 3))
+                c.set_source_rgba(*mix(hexc(leaf[0]), hexc(leaf[1]), r.random())[:3], 0.62)
+                c.fill()
+            if snow:
+                ellipse(c, (px + qx) / 2, (py + qy) / 2 - w, hh * 0.075, w * 0.9, a)
+                c.set_source_rgba(1, 1, 1, 0.85)
+                c.fill()
+            px, py, w = qx, qy, w * 0.74
+
+
+def tundra(season="summer", seed=101):
+    """Open tundra with low fells behind and level ground at TUNDRA_GROUND. season: summer (green, warm light),
+    winter (deep snow, a low pink and blue sky), spring (melting snow over brown grass)."""
+    S = {
+        "summer": dict(sky=("#fbeecb", "#e3eed6", "#c9dfd2"), far=("#a9bfae", "#c2d2b6"), mid=("#8fae86", "#a9c08a"),
+                       near=("#b3bd6c", "#8aa052", "#5f6f3c", "#4a4a2e"), leaf=("#7fa050", "#a9bc62")),
+        "winter": dict(sky=("#b9c8e2", "#e9d6de", "#fbe9d8"), far=("#c3cfe4", "#e3e8f2"), mid=("#d3dcec", "#eef2f8"),
+                       near=("#ffffff", "#eaf0f8", "#cddaeb", "#b3c4dc"), leaf=None),
+        "spring": dict(sky=("#dfe9f0", "#f3ecd9", "#f8efdc"), far=("#bccbd6", "#dfe6e8"), mid=("#b3b99f", "#cfcdb0"),
+                       near=("#b9a876", "#988658", "#6d5e3e", "#51432e"), leaf=None),
+    }[season]
+
+    def build():
+        s, c = new_surface(W, HH)
+        r = rng(seed)
+        _grad(c, 100, 1060, [(0, S["sky"][0]), (0.55, S["sky"][1]), (1, S["sky"][2])])
+        c.paint()
+        sx, sy = (820, 930) if season == "winter" else (270, 420)
+        g = cairo.RadialGradient(sx, sy, 0, sx, sy, 620)
+        g.add_color_stop_rgba(0, 1, 0.95, 0.82, 0.85)
+        g.add_color_stop_rgba(1, 1, 0.95, 0.82, 0)
+        c.set_source(g)
+        c.paint()
+        for _ in range(16):                                  # thin high clouds
+            x, y = r.uniform(-100, W + 100), r.uniform(330, 860)
+            ellipse(c, x, y, r.uniform(90, 260), r.uniform(6, 20))
+            c.set_source_rgba(1, 1, 1, r.uniform(0.12, 0.34))
+            c.fill()
+        _fell(c, [(-40, 1010), (170, 890), (390, 985), (640, 850), (860, 965), (1120, 900)], [(0, S["far"][0]), (1, S["far"][1])])
+        if season != "winter":                               # old snow lying in the gullies
+            for x, y, w, a in ((178, 936, 40, 0.5), (632, 912, 48, -0.4), (690, 948, 42, 0.5), (1066, 950, 42, -0.3)):
+                ellipse(c, x, y, w, 10, a)
+                c.set_source_rgba(1, 1, 1, 0.7)
+                c.fill()
+        else:
+            for x0, y0, x1, y1 in ((632, 886, 570, 965), (652, 890, 735, 962), (162, 922, 108, 982), (182, 922, 240, 972)):
+                c.move_to(x0, y0)
+                c.line_to(x1, y1)
+                c.set_source_rgba(*hexc("#a9b9d6")[:3], 0.35)
+                c.set_line_width(12)
+                c.stroke()
+        _fell(c, [(-40, 1120), (260, 1050), (560, 1110), (880, 1035), (1120, 1090)], [(0, S["mid"][0]), (1, S["mid"][1])])
+        for _ in range(15):
+            x = r.choice((r.uniform(-10, 330), r.uniform(760, W + 10)))
+            _birch(c, r, x, r.uniform(1120, 1190), r.uniform(60, 120), S["leaf"], season == "winter")
+        _fell(c, [(-40, 1215), (300, 1190), (620, 1212), (900, 1186), (1120, 1204)], [(0, S["near"][0]), (0.35, S["near"][1])])
+        _grad(c, TUNDRA_GROUND - 170, HH, [(0, S["near"][0]), (0.16, S["near"][1]), (0.5, S["near"][2]), (1, S["near"][3])])
+        c.rectangle(0, 1240, W, HH - 1240)
+        g = c.get_source()
+        c.new_path()
+        c.push_group()
+        c.set_source(g)
+        c.paint()
+        grp = c.pop_group()
+        m = cairo.LinearGradient(0, 1205, 0, 1290)
+        m.add_color_stop_rgba(0, 0, 0, 0, 0)
+        m.add_color_stop_rgba(1, 0, 0, 0, 1)
+        c.set_source(grp)
+        c.mask(m)
+        if season == "summer":
+            for _ in range(330):                             # cushions of moss, lichen and low leaves
+                x, y = r.uniform(-20, W + 20), r.uniform(1235, HH)
+                k = 0.4 + (y - 1235) / 500
+                ellipse(c, x, y, r.uniform(16, 50) * k, r.uniform(5, 12) * k, r.uniform(-0.15, 0.15))
+                c.set_source_rgba(*hexc(r.choice(("#8ea356", "#6f8a44", "#d9d6b4", "#b7a35c", "#c8834e")))[:3], 0.34)
+                c.fill()
+            _grass_blades(c, r, 1250, 1380, 130, ("#8aa052", "#b4b968"), (18, 46), (3, 5), 0.7)
+            _grass_blades(c, r, 1480, HH + 40, 190, ("#6f8a44", "#4f6634"), (46, 120), (5, 10), 0.8)
+            for _ in range(46):                              # cotton grass
+                x, y = r.uniform(0, W), r.uniform(1480, HH)
+                hh = r.uniform(60, 120)
+                c.move_to(x, y)
+                c.line_to(x + 8, y - hh)
+                c.set_source_rgba(*hexc("#8a8f54")[:3], 0.9)
+                c.set_line_width(3)
+                c.stroke()
+                ellipse(c, x + 8, y - hh - 4, 11, 13)
+                c.set_source_rgba(1, 1, 0.97, 0.92)
+                c.fill()
+        elif season == "winter":
+            for _ in range(60):                              # blue hollows and bright crests
+                x, y = r.uniform(-60, W + 60), r.uniform(1250, HH)
+                k = 0.4 + (y - 1235) / 500
+                ellipse(c, x, y, r.uniform(70, 210) * k, r.uniform(6, 18) * k, r.uniform(-0.06, 0.06))
+                c.set_source_rgba(*(hexc("#b9cae4")[:3] if r.random() < 0.6 else (1, 1, 1)), 0.34)
+                c.fill()
+            for _ in range(26):                              # dry grass poking through
+                x, y = r.uniform(0, W), r.uniform(1440, HH)
+                for q in range(3):
+                    c.move_to(x + q * 5, y)
+                    c.curve_to(x + q * 5, y - 20, x + q * 9 + 4, y - 36, x + q * 12 + 10, y - 44)
+                    c.set_source_rgba(*hexc("#b39a6c")[:3], 0.8)
+                    c.set_line_width(3)
+                    c.stroke()
+            for _ in range(220):
+                c.arc(r.uniform(0, W), r.uniform(1260, HH), r.uniform(1, 2.6), 0, TAU)
+                c.set_source_rgba(1, 1, 1, 0.9)
+                c.fill()
+        else:
+            _grass_blades(c, r, 1250, 1390, 150, ("#a8935e", "#c9b98a"), (16, 42), (3, 5), 0.7)
+            for x, y, w, h_ in ((120, 1268, 190, 15), (700, 1262, 230, 14), (1010, 1330, 150, 18), (60, 1500, 250, 44),
+                                (900, 1560, 290, 54), (380, 1720, 300, 60), (1000, 1850, 260, 60), (100, 1950, 300, 60)):
+                c.save()
+                c.translate(x, y)
+                c.scale(w, h_)
+                pts = [(math.cos(a * TAU / 14) * r.uniform(0.82, 1.08), math.sin(a * TAU / 14) * r.uniform(0.8, 1.1))
+                       for a in range(14)]
+                for dy, col, a in ((0.16, "#7f93ad", 0.5), (0, "#f6f9fc", 1)):
+                    c.save()
+                    c.translate(0, dy)
+                    smooth_path(c, pts, closed=True)
+                    c.set_source_rgba(*hexc(col)[:3], a)
+                    c.fill()
+                    c.restore()
+                c.restore()
+            _grass_blades(c, r, 1500, HH + 40, 170, ("#8f7a4a", "#b5a268"), (40, 100), (5, 9), 0.8)
+            _grass_blades(c, r, 1500, HH + 40, 60, ("#86984e", "#6f8a44"), (26, 60), (5, 9), 0.8)
+        return s
+
+    return _cached(("tundra", season, seed), build)
+
+
+def snowfall(c, t, n=70, seed=21, a=0.9, speed=95, y1=1700):
+    """Soft flakes drifting down."""
+    r = rng(seed)
+    for i in range(n):
+        x0, v, sz = r.uniform(-60, W + 60), r.uniform(0.6, 1.4) * speed, r.uniform(2.5, 7)
+        y = 200 + (r.uniform(0, 1700) + v * t) % (y1 - 200)
+        x = x0 + 26 * math.sin(t * 0.8 + i) + 12 * t % 60
+        c.arc(x, y, sz, 0, TAU)
+        c.set_source_rgba(1, 1, 1, a * 0.75 * min(1, (y1 - y) / 200))
+        c.fill()
+
+
+def soil_section(seed=103):
+    """The ground cut open, close up: grass and moss on top at SOIL_TOP, dark soft earth with roots and stones
+    below."""
+    def build():
+        s, c = new_surface(W, HH)
+        r = rng(seed)
+        _grad(c, 100, SOIL_TOP, [(0, "#f6ecd0"), (1, "#d7e3c2")])
+        c.paint()
+        for _ in range(26):
+            x, hh = r.uniform(-40, W + 40), r.uniform(160, 420)
+            _blade(c, x, SOIL_TOP + 20, hh, r.uniform(-0.3, 0.3), r.uniform(26, 60))
+            c.set_source_rgba(*hexc("#b4c88c")[:3], 0.35)
+            c.fill()
+        c.move_to(-20, SOIL_TOP)
+        for x in range(-20, W + 40, 30):
+            c.line_to(x, SOIL_TOP + 8 * math.sin(x / 130) + 5 * math.sin(x / 47))
+        c.line_to(W + 20, HH)
+        c.line_to(-20, HH)
+        c.close_path()
+        _grad(c, SOIL_TOP, HH, [(0, "#7d6142"), (0.25, "#6b5036"), (1, "#46331f")])
+        c.fill()
+        for _ in range(320):
+            x, y = r.uniform(0, W), r.uniform(SOIL_TOP + 40, HH)
+            ellipse(c, x, y, r.uniform(4, 20), r.uniform(3, 11), r.uniform(0, 3))
+            c.set_source_rgba(*hexc(r.choice(("#8f7350", "#54402a", "#a98e68", "#3d2c1a")))[:3], r.uniform(0.2, 0.5))
+            c.fill()
+        for _ in range(20):                                  # fine roots
+            x, y = r.uniform(0, W), SOIL_TOP + 10
+            c.move_to(x, y)
+            for _ in range(5):
+                nx, ny = x + r.uniform(-50, 50), y + r.uniform(40, 110)
+                c.curve_to(x, y + 30, nx, ny - 30, nx, ny)
+                x, y = nx, ny
+            c.set_source_rgba(*hexc("#c7ad84")[:3], 0.42)
+            c.set_line_width(r.uniform(2, 4.5))
+            c.set_line_cap(cairo.LINE_CAP_ROUND)
+            c.stroke()
+        for _ in range(260):                                 # moss on the top
+            x = r.uniform(-10, W + 10)
+            ellipse(c, x, SOIL_TOP + r.uniform(-12, 24), r.uniform(10, 30), r.uniform(6, 14), r.uniform(-0.3, 0.3))
+            c.set_source_rgba(*mix(hexc("#7c9a4a"), hexc("#b3bf70"), r.random())[:3], 0.7)
+            c.fill()
+        _grass_blades(c, r, SOIL_TOP - 2, SOIL_TOP + 20, 90, ("#8aa855", "#68883f"), (40, 130), (5, 10), 0.9)
+        return s
+
+    return _cached(("soil_section", seed), build)
+
+
+# ==================================================================== inside a cat's ear (e014)
+EAR_HOLE = (540, 620)      # the dark end of the canal
+
+
+def ear_canal(wax=0.0, seed=111):
+    """Looking down into a cat's ear canal: soft pink folds round a dark hole at EAR_HOLE, fine hairs at the edges.
+    wax 0..1 adds dark crumbly wax. About 130 px per mm near the camera, so a mite (half a millimetre) is ~65 px."""
+    def build():
+        s, c = new_surface(W, HH)
+        r = rng(seed)
+        c.set_source_rgba(*hexc("#f6c9bb"))
+        c.paint()
+        hx, hy = EAR_HOLE
+        cols = ["#f6cbbc", "#f2bbad", "#eba99c", "#e0948a", "#cf7d77", "#b5645f", "#8f4a48", "#5f3032", "#351b20"]
+        for k, col in enumerate(cols):                        # folds, each a wobbly ring closer to the hole
+            u = k / (len(cols) - 1)
+            rad = 1420 * (1 - u) ** 1.35 + 120
+            cx, cy = hx + (540 - hx) * (1 - u), hy + (1330 - hy) * (1 - u) * 0.62
+            pts = []
+            ph = r.uniform(0, 6)
+            for i in range(90):
+                a = i * TAU / 90
+                w_ = 1 + 0.035 * math.sin(a * 3 + ph) + 0.022 * math.sin(a * 7 + ph * 2)
+                pts.append((cx + math.cos(a) * rad * w_ * 0.94, cy + math.sin(a) * rad * w_))
+            smooth_path(c, pts)
+            c.close_path()
+            g = cairo.RadialGradient(cx, cy - rad * 0.2, rad * 0.45, cx, cy, rad * 1.05)
+            nxt = cols[min(k + 1, len(cols) - 1)]
+            g.add_color_stop_rgba(0, *hexc(nxt))
+            g.add_color_stop_rgba(0.8, *hexc(col))
+            g.add_color_stop_rgba(1, *mix(hexc(col), (1, 0.93, 0.88, 1), 0.35))
+            c.set_source(g)
+            c.fill_preserve()
+            c.set_source_rgba(*hexc("#9a5650")[:3], 0.20)
+            c.set_line_width(4)
+            c.stroke()
+        for _ in range(260):                                  # pores and tiny freckles on the skin
+            a, d = r.uniform(0, TAU), r.uniform(330, 1300)
+            x, y = hx + math.cos(a) * d, hy + 180 + math.sin(a) * d
+            q = 1.2 + d / 420
+            c.arc(x, y, q, 0, TAU)
+            c.set_source_rgba(*hexc("#b8675f")[:3], 0.16)
+            c.fill()
+        for _ in range(16):                                   # a few thin vessels under the skin
+            a, d = r.uniform(0, TAU), r.uniform(420, 900)
+            x, y = hx + math.cos(a) * d, hy + 200 + math.sin(a) * d
+            b = a + r.uniform(-0.5, 0.5)
+            c.move_to(x, y)
+            c.curve_to(x + 60 * math.cos(b), y + 60 * math.sin(b), x + 120 * math.cos(b + 0.6), y + 120 * math.sin(b + 0.6),
+                       x + 190 * math.cos(b), y + 190 * math.sin(b))
+            c.set_source_rgba(*hexc("#d0605e")[:3], 0.22)
+            c.set_line_width(r.uniform(3, 6))
+            c.stroke()
+        if wax > 0:
+            ear_wax(c, wax, seed + 1)
+        c.set_line_cap(cairo.LINE_CAP_ROUND)
+        for side in (-1, 1):                                  # fur at the rim of the ear
+            for _ in range(60):
+                y = r.uniform(-40, HH)
+                x = 540 + side * r.uniform(500, 640)
+                L = r.uniform(110, 260)
+                c.move_to(x, y)
+                c.curve_to(x - side * L * 0.3, y - 20, x - side * L * 0.7, y - 10 + r.uniform(-30, 40),
+                           x - side * L, y + r.uniform(-20, 90))
+                c.set_source_rgba(*mix(hexc("#fff6e8"), hexc("#d8a878"), r.random())[:3], r.uniform(0.45, 0.85))
+                c.set_line_width(r.uniform(3, 7))
+                c.stroke()
+        return s
+
+    return _cached(("ear_canal", round(wax, 2), seed), build)
+
+
+def ear_wax(c, k, seed=112):
+    """Dark crumbly wax, like coffee grounds, lying in the folds; k 0..1 how much."""
+    r = rng(seed)
+    hx, hy = EAR_HOLE
+    spots = []
+    for _ in range(26):
+        a = r.uniform(-0.15, math.pi + 0.15)
+        d = r.uniform(230, 700)
+        spots.append((hx + math.cos(a) * d * 0.95, hy + 60 + math.sin(a) * d * 1.05, 0.5 + d / 700))
+    for i, (x, y, q) in enumerate(spots):
+        grow = max(0.0, min(1.0, k * 1.6 - i / len(spots) * 0.6))
+        if grow <= 0.02:
+            for _ in range(60):
+                r.random()
+            continue
+        for _ in range(30):
+            a, d = r.uniform(0, TAU), abs(r.gauss(0, 1)) * 44 * q * grow
+            px, py = x + math.cos(a) * d * 1.5, y + math.sin(a) * d * 0.8
+            s_ = r.uniform(4, 15) * q * (0.5 + 0.5 * grow)
+            ellipse(c, px, py + s_ * 0.3, s_ * 1.05, s_ * 0.8, a)
+            c.set_source_rgba(0.15, 0.06, 0.04, 0.18)
+            c.fill()
+            ellipse(c, px, py, s_, s_ * 0.72, a)
+            c.set_source_rgba(*mix(hexc("#2e1a12"), hexc("#7a4a26"), r.random())[:3], 0.96)
+            c.fill()
+            ellipse(c, px - s_ * 0.25, py - s_ * 0.25, s_ * 0.35, s_ * 0.18, a)
+            c.set_source_rgba(1, 0.85, 0.65, 0.20)
+            c.fill()
+
+
+def ear_skin(seed=113, wax=0.0):
+    """The skin inside the ear from straight above, ~800 px per mm: pale pink flat skin cells with lifting flakes,
+    a few hairs as thick as ropes. The middle stays clear."""
+    def build():
+        s, c = new_surface(W, HH)
+        r = rng(seed)
+        g = cairo.RadialGradient(540, 1000, 100, 540, 1080, 1250)
+        g.add_color_stop_rgba(0, *hexc("#fbd9cb"))
+        g.add_color_stop_rgba(0.6, *hexc("#f3bfb0"))
+        g.add_color_stop_rgba(1, *hexc("#dd9488"))
+        c.set_source(g)
+        c.paint()
+        for row in range(26):                                 # flat, scale-like cells
+            for col in range(15):
+                x = col * 86 + (43 if row % 2 else 0) + r.uniform(-10, 10) - 40
+                y = row * 88 + r.uniform(-10, 10) - 20
+                pts = []
+                for i in range(6):
+                    a = i * TAU / 6 + r.uniform(-0.18, 0.18)
+                    pts.append((x + math.cos(a) * 50, y + math.sin(a) * 50))
+                c.move_to(*pts[0])
+                for p in pts[1:]:
+                    c.line_to(*p)
+                c.close_path()
+                t_ = r.random()
+                c.set_source_rgba(*mix(hexc("#fde6da"), hexc("#eea999"), t_)[:3], 0.42)
+                c.fill_preserve()
+                c.set_source_rgba(*hexc("#c27d70")[:3], 0.22)
+                c.set_line_width(2.4)
+                c.stroke()
+        for _ in range(34):                                   # flakes coming loose
+            x, y = r.uniform(0, W), r.uniform(140, HH - 40)
+            if 300 < x < 780 and 760 < y < 1350:
+                continue
+            skin_flake(c, x, y, r.uniform(0.7, 1.25), r.uniform(0, 6))
+        if wax > 0:
+            for _ in range(int(260 * wax)):
+                x, y = r.uniform(-20, W + 20), r.uniform(120, HH)
+                if 250 < x < 830 and 700 < y < 1400 and r.random() < 0.9:
+                    continue
+                q = r.uniform(8, 42)
+                ellipse(c, x, y + 5, q * 1.05, q * 0.8, r.uniform(0, 3))
+                c.set_source_rgba(0.15, 0.06, 0.04, 0.16)
+                c.fill()
+                ellipse(c, x, y, q, q * 0.75, r.uniform(0, 3))
+                c.set_source_rgba(*mix(hexc("#3a2015"), hexc("#8a5429"), r.random())[:3], 0.95)
+                c.fill()
+        c.set_line_cap(cairo.LINE_CAP_ROUND)
+        for x0, y0, x1, y1, w_ in ((-40, 420, 250, 640, 30), (1120, 640, 840, 520, 26), (-30, 1560, 190, 1660, 28),
+                                   (1110, 1640, 900, 1780, 32), (330, 140, 420, 330, 22)):
+            c.move_to(x0 + 8, y0 + 18)                        # a soft shadow, then the hair
+            c.curve_to(x0 + (x1 - x0) * 0.4, y0 + 30, x1 - 30, y1 - 10, x1 + 8, y1 + 18)
+            c.set_source_rgba(0.45, 0.2, 0.15, 0.14)
+            c.set_line_width(w_)
+            c.stroke()
+            for k, (col, ww) in enumerate((("#a8774a", w_), ("#e3bd8c", w_ * 0.72), ("#fbe6c6", w_ * 0.25))):
+                c.move_to(x0, y0 - k * 2)
+                c.curve_to(x0 + (x1 - x0) * 0.4, y0 + 10 - k * 2, x1 - 30, y1 - 30 - k * 2, x1, y1 - k * 2)
+                c.set_source_rgba(*hexc(col))
+                c.set_line_width(ww)
+                c.stroke()
+        return s
+
+    return _cached(("ear_skin", seed, round(wax, 2)), build)
+
+
+def skin_flake(c, x, y, s=1.0, ang=0.0, alpha=1.0):
+    """One tiny dry flake of skin with a curled edge."""
+    c.save()
+    c.translate(x, y)
+    c.rotate(ang)
+    c.scale(s, s)
+    for dx, dy, col, a in ((5, 9, (0.5, 0.25, 0.2), 0.16), (0, 0, (1.0, 0.95, 0.90), 0.95)):
+        c.move_to(-30 + dx, -6 + dy)
+        c.curve_to(-18 + dx, -26 + dy, 16 + dx, -22 + dy, 30 + dx, -8 + dy)
+        c.curve_to(36 + dx, 6 + dy, 14 + dx, 22 + dy, -6 + dx, 20 + dy)
+        c.curve_to(-26 + dx, 20 + dy, -38 + dx, 8 + dy, -30 + dx, -6 + dy)
+        c.close_path()
+        c.set_source_rgba(*col, a * alpha)
+        c.fill()
+    c.move_to(-28, -4)
+    c.curve_to(-10, -14, 14, -14, 29, -5)
+    c.set_source_rgba(*hexc("#cf9a88")[:3], 0.7 * alpha)
+    c.set_line_width(2.6)
+    c.stroke()
+    c.restore()
+
+
+# ==================================================================== between a dog's toes (e013)
+def toe_gap(seed=121):
+    """Between a dog's toes at a bacterium's scale (~95 px per thousandth of a millimetre): a warm amber film of sweat,
+    light from above, two hairs like giant trunks at the sides, and big lifting plates of skin below."""
+    def build():
+        s, c = new_surface(W, HH)
+        r = rng(seed)
+        _grad(c, 0, HH, [(0, "#f7dba4"), (0.35, "#eab887"), (0.7, "#cf8b6c"), (1, "#8f5149")])
+        c.paint()
+        for i in range(6):                                    # soft light coming down
+            x = 130 + i * 170
+            c.move_to(x - 30, -20)
+            c.line_to(x + 50, -20)
+            c.line_to(x + 190, 1500)
+            c.line_to(x - 60, 1500)
+            c.close_path()
+            g = cairo.LinearGradient(0, 0, 0, 1500)
+            g.add_color_stop_rgba(0, 1, 0.97, 0.85, 0.20)
+            g.add_color_stop_rgba(1, 1, 0.97, 0.85, 0)
+            c.set_source(g)
+            c.fill()
+        c.set_line_cap(cairo.LINE_CAP_ROUND)
+        for x0, x1, w_ in ((-10, -70, 190), (1096, 1150, 170)):      # hairs, as thick as tree trunks
+            for k, (col, ww) in enumerate((("#8a5c34", w_), ("#c08a52", w_ * 0.86), ("#e2b67c", w_ * 0.45), ("#f5dcae", w_ * 0.14))):
+                c.move_to(x0 + k * 6, -80)
+                c.curve_to(x0 + 40 + k * 6, 600, x1 + 60 + k * 6, 1300, x1 + k * 6, HH + 60)
+                c.set_source_rgba(*hexc(col)[:3], 0.95)
+                c.set_line_width(ww)
+                c.stroke()
+            for j in range(16):                               # the overlapping scales of the hair
+                y = j * 140 + 40
+                c.move_to(x0 - w_ / 2, y)
+                c.curve_to(x0 - 20, y + 46, x0 + 30, y + 46, x0 + w_ / 2 + 30, y - 10)
+                c.set_source_rgba(*hexc("#6a4020")[:3], 0.35)
+                c.set_line_width(5)
+                c.stroke()
+        for row, (y, col, hi) in enumerate(((1560, "#b9705c", "#dc9a80"), (1690, "#a55f50", "#c9826c"), (1850, "#8c4c43", "#b36c5c"),
+                                            (2010, "#743c38", "#97584c"))):
+            x = -180 + row * 90
+            while x < W + 120:                                # plates of old skin, each wider than a hundred bacteria
+                w_ = r.uniform(330, 470)
+                c.move_to(x, y + 46)
+                c.curve_to(x + 20, y - 6, x + w_ * 0.3, y - 26, x + w_ * 0.6, y - 8)
+                c.curve_to(x + w_ * 0.85, y + 6, x + w_ * 0.98, y - 14, x + w_, y - 40)
+                c.curve_to(x + w_ * 1.02, y + 20, x + w_ * 0.95, y + 60, x + w_ * 0.9, y + 130)
+                c.line_to(x, y + 200)
+                c.close_path()
+                g = cairo.LinearGradient(0, y - 40, 0, y + 150)
+                g.add_color_stop_rgba(0, *hexc(hi))
+                g.add_color_stop_rgba(1, *hexc(col))
+                c.set_source(g)
+                c.fill_preserve()
+                c.set_source_rgba(*hexc("#5a2c2a")[:3], 0.4)
+                c.set_line_width(4)
+                c.stroke()
+                x += w_ * 0.82
+        for _ in range(40):                                   # specks in the film
+            c.arc(r.uniform(0, W), r.uniform(100, 1600), r.uniform(2, 7), 0, TAU)
+            c.set_source_rgba(1, 0.95, 0.82, r.uniform(0.1, 0.3))
+            c.fill()
+        return s
+
+    return _cached(("toe_gap", seed), build)
+
+
+# ---------------------------------------------------------------- the sloth's forest (e015)
+FLOOR_Y = 1400        # forest_floor(): the foot of the tree, where a sloth sits (world)
+
+
+def _litter(c, r, x, y, k, cols=("#8a5f38", "#a9794a", "#6f4a2b", "#c19a5e", "#7c7a3e")):
+    """One fallen leaf with its middle vein."""
+    a, L, w = r.uniform(0, TAU), r.uniform(46, 100) * k, r.uniform(13, 26) * k
+    _leaf(c, x, y, L, w, a)
+    c.set_source_rgba(*hexc(r.choice(cols))[:3], 0.92)
+    c.fill_preserve()
+    c.set_source_rgba(0.2, 0.12, 0.06, 0.35)
+    c.set_line_width(1.6)
+    c.stroke()
+    c.move_to(x, y)
+    c.line_to(x + math.cos(a) * L * 0.9, y + math.sin(a) * L * 0.9)
+    c.set_source_rgba(1, 0.92, 0.72, 0.28)
+    c.set_line_width(1.8)
+    c.stroke()
+
+
+def forest_floor(seed=131):
+    """The shady floor of a rainforest: soft trunks behind, ferns at the sides, fallen leaves on level ground at FLOOR_Y."""
+    def build():
+        s, c = new_surface(W, HH)
+        r = rng(seed)
+        _grad(c, 0, FLOOR_Y, [(0, "#e6efc4"), (0.45, "#bcd39a"), (1, "#86a76a")])
+        c.paint()
+        g = cairo.RadialGradient(760, 330, 0, 760, 330, 800)
+        g.add_color_stop_rgba(0, 1, 0.98, 0.84, 0.9)
+        g.add_color_stop_rgba(1, 1, 0.98, 0.84, 0)
+        c.set_source(g)
+        c.paint()
+        for _ in range(60):
+            c.arc(r.uniform(-80, W + 80), r.uniform(-80, 560), r.uniform(50, 130), 0, TAU)
+            c.set_source_rgba(*mix(hexc("#a9c894"), hexc("#83ab78"), r.random())[:3], 0.4)
+            c.fill()
+        for x, w, a in ((60, 60, 0.45), (210, 34, 0.3), (850, 40, 0.3), (990, 78, 0.5), (720, 24, 0.22)):      # trunks far behind
+            c.move_to(x - w / 2, 0)
+            c.curve_to(x - w / 2, 800, x - w / 2 - 4, 1150, x - w, FLOOR_Y - 120)
+            c.line_to(x + w, FLOOR_Y - 120)
+            c.curve_to(x + w / 2 + 4, 1150, x + w / 2, 800, x + w / 2, 0)
+            c.close_path()
+            c.set_source_rgba(*hexc("#6f7f58")[:3], a)
+            c.fill()
+        for _ in range(50):                                  # low bushes behind
+            x, y = r.uniform(-60, W + 60), r.uniform(FLOOR_Y - 260, FLOOR_Y - 110)
+            if 300 < x < 800:
+                y += 70
+            _leaf(c, x, y, r.uniform(90, 190), r.uniform(18, 36), r.uniform(-2.7, -0.4))
+            c.set_source_rgba(*mix(hexc("#6d9a58"), hexc("#4f8048"), r.random())[:3], 0.7)
+            c.fill()
+        c.rectangle(0, FLOOR_Y - 120, W, HH)
+        _grad(c, FLOOR_Y - 120, HH, [(0, "#7d7a48"), (0.14, "#80653f"), (0.6, "#5b4329"), (1, "#3d2c1a")])
+        c.fill()
+        for _ in range(420):
+            y = FLOOR_Y - 116 + (HH - FLOOR_Y + 116) * r.random() ** 1.3
+            _litter(c, r, r.uniform(-40, W + 40), y, 0.38 + (y - FLOOR_Y + 116) / 900)
+        for side in (-1, 1):                                 # ferns left and right
+            for k in range(5):
+                bx, by = (-30 if side < 0 else W + 30) - side * 40 * k, FLOOR_Y + 60 + 60 * k
+                a = -math.pi / 2 - side * (0.2 + 0.22 * k)
+                a = -math.pi - a if side < 0 else a
+                L = 330 - 30 * k
+                for j in range(13):
+                    u = j / 13
+                    px, py = bx + math.cos(a) * L * u, by + math.sin(a) * L * u + 70 * u * u
+                    for m in (-1, 1):
+                        _leaf(c, px, py, 74 * (1 - 0.7 * u), 13, a + m * 1.15)
+                        c.set_source_rgba(*mix(hexc("#5b8d44"), hexc("#3d6a35"), r.random())[:3], 0.95)
+                        c.fill()
+        return s
+
+    return _cached(("forest_floor", seed), build)
+
+
+def tree_trunk(c, x, w, y0, y1, foot=None, scroll=0.0, seed=132):
+    """A rainforest trunk standing at x, w wide, from y0 to y1. foot = ground line: the roots spread there.
+    scroll moves the bark marks (a camera travelling up or down the tree)."""
+    def path(cc):
+        if foot is None:
+            cc.rectangle(x - w / 2, y0, w, y1 - y0)
+            return
+        cc.move_to(x - w / 2, y0)
+        cc.line_to(x - w / 2, foot - 260)
+        cc.curve_to(x - w / 2 - 6, foot - 110, x - w * 1.0, foot - 30, x - w * 1.5, foot + 14)
+        cc.curve_to(x - w * 0.8, foot + 2, x - w * 0.5, foot + 24, x - w * 0.15, foot + 30)
+        cc.curve_to(x + w * 0.3, foot + 22, x + w * 0.7, foot + 2, x + w * 1.3, foot + 10)
+        cc.curve_to(x + w * 0.9, foot - 40, x + w / 2 + 6, foot - 110, x + w / 2, foot - 260)
+        cc.line_to(x + w / 2, y0)
+        cc.close_path()
+    c.save()
+    path(c)
+    c.clip()
+    g = cairo.LinearGradient(x - w * 0.6, 0, x + w * 0.6, 0)
+    for u, col in ((0, "#5f5140"), (0.22, "#8f7c62"), (0.5, "#a8967a"), (0.8, "#7d6b54"), (1, "#54473a")):
+        g.add_color_stop_rgba(u, *hexc(col))
+    c.set_source(g)
+    c.paint()
+    r = rng(seed)
+    span = 1600.0
+    for i in range(150):                                     # bark: long cracks, lichen, moss
+        px = x + r.uniform(-0.55, 0.55) * w
+        py = (r.uniform(0, span) + scroll) % span
+        ln, kind = r.uniform(40, 130), r.random()
+        lean, rad = r.uniform(-7, 7), r.uniform(8, 26)
+        base = math.floor((y0 - py) / span)
+        for k in range(base, base + 4):
+            yy = py + k * span
+            if yy + ln < y0 or yy > y1 + 60:
+                continue
+            if kind < 0.7:
+                c.move_to(px, yy)
+                c.curve_to(px + lean, yy + ln * 0.3, px - lean, yy + ln * 0.7, px + lean * 0.5, yy + ln)
+                c.set_source_rgba(*hexc("#3f3326")[:3], 0.40)
+                c.set_line_width(3.2)
+                c.stroke()
+            else:
+                ellipse(c, px, yy, rad, rad * 0.7, lean)
+                c.set_source_rgba(*hexc("#c9d2b0" if kind < 0.86 else "#7f9a52")[:3], 0.45)
+                c.fill()
+    c.restore()
+    path(c)
+    c.set_source_rgba(*hexc("#33281c")[:3], 0.9)
+    c.set_line_width(5)
+    c.stroke()
+
+
+def fur_close(green=0.5, seed=133):
+    """A sloth's fur as a moth sees it: long coarse hairs hanging down, with green algae growing on them."""
+    def build():
+        s, c = new_surface(W, HH)
+        r = rng(seed)
+        c.set_source_rgba(*hexc("#5a4b38"))
+        c.paint()
+        c.set_line_cap(cairo.LINE_CAP_ROUND)
+        for layer, (n, w0, w1, cols) in enumerate(((240, 9, 15, ("#6b5a44", "#7a674e", "#5f4f3b")),
+                                                   (230, 10, 17, ("#8f7d63", "#9d8a6e", "#80705a")),
+                                                   (110, 11, 18, ("#b5a183", "#c7b495", "#a69274")))):
+            for _ in range(n):
+                x, y = r.uniform(-120, W + 120), r.uniform(-260, HH - 60)
+                L, dx = r.uniform(420, 900), r.uniform(-90, 90)
+                pts = (x, y, x + dx * 0.2, y + L * 0.35, x + dx * 1.1, y + L * 0.7, x + dx, y + L)
+                w = r.uniform(w0, w1)
+                col = hexc(r.choice(cols))
+                for ww, cc in ((w + 4, mix(col, hexc("#2e2418"), 0.65)), (w, col), (w * 0.3, mix(col, hexc("#fff4dc"), 0.45))):
+                    c.move_to(*pts[:2])
+                    c.curve_to(*pts[2:])
+                    c.set_source_rgba(*cc[:3], 1)
+                    c.set_line_width(ww)
+                    c.stroke()
+                if r.random() < 0.25 + 0.6 * green:          # green bands across and along the hair
+                    for _ in range(r.randint(3, 9)):
+                        u = r.random()
+                        v = 1 - u
+                        qx = v ** 3 * pts[0] + 3 * v * v * u * pts[2] + 3 * v * u * u * pts[4] + u ** 3 * pts[6]
+                        qy = v ** 3 * pts[1] + 3 * v * v * u * pts[3] + 3 * v * u * u * pts[5] + u ** 3 * pts[7]
+                        ellipse(c, qx, qy, w * 0.55, r.uniform(10, 34), 0)
+                        c.set_source_rgba(*hexc(r.choice(("#8fae52", "#a7c264", "#6f9140")))[:3], 0.35 + 0.5 * green)
+                        c.fill()
+        g = cairo.RadialGradient(540, 1000, 250, 540, 1000, 1250)
+        g.add_color_stop_rgba(0, 0.1, 0.07, 0.04, 0)
+        g.add_color_stop_rgba(1, 0.1, 0.07, 0.04, 0.5)
+        c.set_source(g)
+        c.paint()
+        return s
+
+    return _cached(("fur_close", round(green, 2), seed), build)
+
+
+def litter_close(seed=134):
+    """The forest floor seen from just above by something tiny: big damp leaves and soft earth, an open hollow in the middle."""
+    def build():
+        s, c = new_surface(W, HH)
+        r = rng(seed)
+        _grad(c, 0, HH, [(0, "#7a5d3c"), (1, "#4a3521")])
+        c.paint()
+        for _ in range(150):
+            x, y = r.uniform(-100, W + 100), r.uniform(-60, HH + 60)
+            if ((x - 540) / 430) ** 2 + ((y - 1060) / 470) ** 2 < 1:
+                continue
+            _litter(c, r, x, y, r.uniform(2.2, 3.8))
+        g = cairo.RadialGradient(540, 1060, 60, 540, 1060, 560)
+        g.add_color_stop_rgba(0, *hexc("#3a2819")[:3], 0.9)
+        g.add_color_stop_rgba(0.75, *hexc("#4a3421")[:3], 0.75)
+        g.add_color_stop_rgba(1, *hexc("#4a3421")[:3], 0)
+        c.set_source(g)
+        c.paint()
+        for _ in range(260):                                 # crumbs of earth
+            a, d = r.uniform(0, TAU), math.sqrt(r.random())
+            ellipse(c, 540 + math.cos(a) * 500 * d, 1060 + math.sin(a) * 540 * d, r.uniform(4, 15), r.uniform(3, 10), r.uniform(0, 3))
+            c.set_source_rgba(*hexc(r.choice(("#6d5034", "#2c1d11", "#8a6a48")))[:3], 0.6)
+            c.fill()
+        return s
+
+    return _cached(("litter_close", seed), build)
+
+
+# ================================================================ inside a cow (episode 016)
+RUMEN_FLOOR = 1500   # rumen(): the tips of the fingers on the rumen's floor (world)
+
+
+def rumen(seed=141):
+    """Inside the rumen, hugely magnified: warm brown-gold soup with bits of grass, soft flat fingers of the wall along the
+    floor (tips at y~RUMEN_FLOOR) and, farther off, along the roof. Dim at the edges: there is no daylight in there."""
+    def build():
+        s, c = new_surface(W, HH)
+        r = rng(seed)
+        _grad(c, 0, HH, [(0, "#4a3319"), (0.3, "#84662c"), (0.55, "#a88a42"), (0.8, "#74562a"), (1, "#38240f")])
+        c.paint()
+        g = cairo.RadialGradient(540, 1020, 60, 540, 1020, 820)
+        g.add_color_stop_rgba(0, 1, 0.9, 0.58, 0.55)
+        g.add_color_stop_rgba(1, 1, 0.9, 0.58, 0.0)
+        c.set_source(g)
+        c.paint()
+        for _ in range(46):                                  # soft clouds in the soup
+            x, y = r.uniform(-60, W + 60), r.uniform(200, 1600)
+            ellipse(c, x, y, r.uniform(60, 190), r.uniform(20, 60), r.uniform(-0.5, 0.5))
+            c.set_source_rgba(*hexc(r.choice(("#e7cf86", "#6f5523", "#93a04c")))[:3], r.uniform(0.04, 0.09))
+            c.fill()
+        def fingers(base, tip_y, sign, cols, a, wid):
+            x = -40
+            while x < W + 60:
+                w = r.uniform(*wid)
+                h = abs(tip_y - base) * r.uniform(0.86, 1.06)
+                lean = r.uniform(-26, 26)
+                tip = base - sign * h
+                c.move_to(x - w * 0.34, base)
+                c.curve_to(x - w * 0.5, base - sign * h * 0.5, x - w * 0.56 + lean, tip, x + lean, tip)
+                c.curve_to(x + w * 0.56 + lean, tip, x + w * 0.5, base - sign * h * 0.5, x + w * 0.34, base)
+                c.close_path()
+                gg = cairo.LinearGradient(0, base, 0, tip)
+                gg.add_color_stop_rgba(0, *hexc(cols[0])[:3], a)
+                gg.add_color_stop_rgba(1, *hexc(cols[1])[:3], a)
+                c.set_source(gg)
+                c.fill_preserve()
+                c.set_source_rgba(*hexc("#3a2211")[:3], 0.55 * a)
+                c.set_line_width(4)
+                c.stroke()
+                x += w * 0.86
+        fingers(0, 470, -1, ("#3a2614", "#6a4c26"), 0.85, (70, 120))
+        fingers(HH, RUMEN_FLOOR - 70, 1, ("#4a2f1a", "#8c6238"), 0.9, (80, 130))
+        fingers(HH, RUMEN_FLOOR + 30, 1, ("#5a3820", "#b07c4c"), 1.0, (96, 150))
+        small = cairo.ImageSurface(cairo.FORMAT_ARGB32, W // 14, HH // 14)      # the wall is thousands of times bigger than a
+        sc = cairo.Context(small)                                              # bacterium: only a soft shape, out of focus
+        sc.scale((W // 14) / W, (HH // 14) / HH)
+        sc.set_source_surface(s, 0, 0)
+        sc.get_source().set_filter(cairo.FILTER_BEST)
+        sc.paint()
+        c.save()
+        c.scale(W / (W // 14), HH / (HH // 14))
+        c.set_source_surface(small, 0, 0)
+        c.get_source().set_filter(cairo.FILTER_BILINEAR)
+        c.get_source().set_extend(cairo.EXTEND_PAD)
+        c.paint()
+        c.restore()
+        c.set_line_cap(cairo.LINE_CAP_ROUND)
+        for _ in range(70):                                  # chopped bits of grass, far off
+            x, y, a, L = r.uniform(0, W), r.uniform(380, 1480), r.uniform(0, TAU), r.uniform(14, 60)
+            c.move_to(x, y)
+            c.line_to(x + math.cos(a) * L, y + math.sin(a) * L)
+            c.set_source_rgba(*hexc(r.choice(("#8f9a48", "#c8b468", "#5e6a2c")))[:3], r.uniform(0.18, 0.4))
+            c.set_line_width(r.uniform(3, 9))
+            c.stroke()
+        return s
+
+    return _cached(("rumen", seed), build)
+
+
+def hay_close(seed=142):
+    """Dry hay seen from so close that each stalk is a tree trunk: golden light, stalks crossing out of focus."""
+    def build():
+        s, c = new_surface(W, HH)
+        r = rng(seed)
+        _grad(c, 0, HH, [(0, "#fbeec4"), (0.5, "#efd391"), (1, "#b98a45")])
+        c.paint()
+        g = cairo.RadialGradient(540, 900, 40, 540, 900, 900)
+        g.add_color_stop_rgba(0, 1, 0.98, 0.86, 0.7)
+        g.add_color_stop_rgba(1, 1, 0.98, 0.86, 0)
+        c.set_source(g)
+        c.paint()
+        c.set_line_cap(cairo.LINE_CAP_ROUND)
+        for i in range(17):
+            y = r.uniform(100, HH)
+            if 700 < y < 1250 and i % 3:
+                y += 700
+            dy, w = r.uniform(-900, 900), r.uniform(46, 130)
+            col = hexc(r.choice(("#d8b465", "#c79a4c", "#e9cf8c", "#b9c07a")))
+            for k, a in ((1.35, 0.10), (1.0, 0.16), (0.6, 0.18)):      # soft edges: out of focus
+                c.move_to(-80, y - dy / 2)
+                c.line_to(W + 80, y + dy / 2)
+                c.set_source_rgba(*col[:3], a)
+                c.set_line_width(w * k)
+                c.stroke()
+        for _ in range(40):
+            c.arc(r.uniform(0, W), r.uniform(0, HH), r.uniform(8, 40), 0, TAU)
+            c.set_source_rgba(1, 0.97, 0.82, r.uniform(0.08, 0.22))
+            c.fill()
+        return s
+
+    return _cached(("hay_close", seed), build)

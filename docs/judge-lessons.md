@@ -464,3 +464,37 @@ The per-episode `verify.py` scripts in e002/e004 are superseded by `engine.check
 - **"happy = 0" was still a smile** (e011 pass 1). For a bad moment use a really flat or turned-down mouth
   (`basil`: happy < 0).
 - **Anything held in a beak goes behind both halves of it**, across its middle; drawn on top it looks like it is riding.
+
+## Five episodes in one night (e012-e016)
+- **A thing thrown out of an animal starts at the body part's live position, in the direction of the push** (e012 pass 1).
+  Truffle left from where the nose had been before the sneeze. Use `head_world(...)` at time t, not a fixed point.
+- **One kind of glass, one magnification** (e012 pass 1 and 2). The same creature in two same-size lenses must be the same
+  size, unless she has grown in between.
+- **The face must not contradict the line** (e012). "She has no working mouth" over a smiling mouth. Switch the mouth off from
+  that line to the end card.
+- **Labels with an average must fit "a few" and "too many" in the narration** (e012). "about 18 each" beside "most cope well
+  with a few" made the average animal sound sick.
+- **A tiny animal never crosses a face** (e012 pass 2). A fly of 20 px over Maple's cheek reads as dirt. Keep its path in open sky.
+- **Microbes have sizes too** (e013). A yeast cell is bigger than a rod-shaped bacterium. Check every neighbour in a crowd.
+- **A mark given to everyone but the hero says something about the hero** (e013). Question marks over three suspects of four
+  said that the fourth was guilty.
+- **`back_out` is for small things** (e013 pass 2). On a person sliding in over 1800 px the overshoot put his eyes under the label.
+- **A character part shown more than 2x bigger than before is new art** (e013). Biscuit's normal paw fell apart in close-up.
+- **A lying person is a rotated head on a pillow plus a bed**, chin towards the blanket (e014). Two animals side by side keep
+  both faces whole, with a gap between the heads.
+- **Test a limb rig at small values** (0.05-0.4), not only at 0 and 1 (e014: a hole in Mochi's flank while the leg lifted).
+- **A real person's motive is a fact** (e014). "He wanted to know what it feels like" was our guess; his own letter says why.
+- **Props need a hand, and the hand an arm that leaves the frame** (e014). Aim the arm's far end well outside the frame at
+  the lowest hit point.
+- **"They" after a line about the host means the host** (e014). "if they could live on people" first read as the cats.
+- **An idea nobody has proved is drawn on paper, with arrows and question marks**, never as something happening (e015).
+- **Which side of the animal you see matters for an x-ray** (e016). The rumen fills a cow's left side, so she faces the
+  viewer's left.
+- **A thing that grows or is dug starts at zero and never goes back** (e015, e016 pass 1). Olive's dip was already there before
+  she dug it; Muffin's rumen shrank at a cut on the line "help the rumen grow". Carry the last value over the cut.
+- **Young to grown-up is a one-frame swap under a squash and sparkles**, never a dissolve (two heads, two rumens), and the
+  grown animal keeps a mark of her own plus a tag ("Muffin, all grown up"), so she is not taken for her mother (e016).
+- **Feeding needs the mouth ON the food** (e016 the udder, e015 the dung). Work the pose back from the lips, then check it full size.
+- **A moth near a mouth is being eaten** (e015). Walk it over the forehead instead.
+- **"The most found" is a record claim** (e015), like "the only" and "no study": write "some carry more than 120".
+- **The ending gets no unrelated label** (e015). If a small fact must go there, pin a tag to the thing itself.

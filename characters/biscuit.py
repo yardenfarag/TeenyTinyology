@@ -15,7 +15,7 @@ import random
 
 import cairo
 
-from engine.core import TAU, Palette, ease, ellipse, hexc, lerp, smooth_path
+from engine.core import TAU, Palette, ease, ellipse, hexc, lerp, mix, rng, smooth_path
 
 NAME = "Biscuit"
 SPECIES = "dog"
@@ -65,6 +65,10 @@ def draw_head(c, st, hx, hy, eyes=1.0, ear=0.0, happy=0.0, tongue=0.0):
     real = st.realistic
     c.save()
     c.translate(hx, hy)
+    for ex_, ey_, rx, ry, col in ((0, 0, 90, 80, FUR.base), (78, 22, 56, 38, CREAM.base)):      # opaque, so paws never show through
+        ellipse(c, ex_, ey_, rx, ry)
+        c.set_source_rgba(*col)
+        c.fill()
     # far ear (peeks behind the skull)
     st.ellipse(c, -36, -40, 34, 62, 0.5, EAR, seed=81)
     st.ellipse(c, 0, 0, 92, 82, 0.0, FUR, seed=82)
@@ -321,4 +325,212 @@ def draw(c, st, x, y, s, eyes=1.0, head=1.0, tail=0.0, wag=0.5, ear=0.0, breathe
     c.restore()
     c.pop_group_to_source()
     c.paint_with_alpha(alpha)
+    c.restore()
+
+
+# ---------------------------------------------------------------- a front paw stepping down, close up (e013)
+def draw_step(c, st, x, y, s=1.0, seed=60):
+    """The lower front leg and paw from the front, for close-ups (draw_paw is only for the whole dog). (x, y) = the ground
+    under the middle toes; the leg runs 1200 units up."""
+    c.save()
+    c.translate(x, y)
+    c.scale(s, s)
+    toes = ((-112, -44, 52, 48), (-40, -52, 54, 56), (40, -52, 54, 56), (112, -44, 52, 48))
+    for tx, ty, rx, ry in toes:                              # claws, just showing under the fur
+        c.move_to(tx - 11, ty + ry - 14)
+        c.curve_to(tx - 10, ty + ry + 10, tx - 4, ty + ry + 17, tx, ty + ry + 18)
+        c.curve_to(tx + 4, ty + ry + 17, tx + 10, ty + ry + 10, tx + 11, ty + ry - 14)
+        c.close_path()
+        c.set_source_rgba(*hexc("#4a3a33"))
+        c.fill()
+
+    def leg(cc):
+        cc.move_to(-128, -1200)
+        cc.curve_to(-112, -700, -98, -420, -84, -270)
+        cc.curve_to(-84, -200, -140, -150, -150, -70)
+        cc.curve_to(-152, -20, 152, -20, 150, -70)
+        cc.curve_to(140, -150, 84, -200, 84, -270)
+        cc.curve_to(98, -420, 112, -700, 128, -1200)
+        cc.close_path()
+    paths = [leg] + [(lambda cc, q=q: ellipse(cc, *q)) for q in toes]
+    for p in paths:
+        p(c)
+        c.set_source_rgba(*FUR.base)
+        c.fill()
+    st.silhouette(c, paths, FUR, 0, -300, 170, seed=seed)
+    c.push_group()                                           # the cream sock fades into the brown leg
+    for p in paths:
+        p(c)
+        c.set_source_rgba(*CREAM.base)
+        c.fill()
+    sock = c.pop_group()
+    g = cairo.LinearGradient(0, -300, 0, -110)
+    g.add_color_stop_rgba(0, 0, 0, 0, 0)
+    g.add_color_stop_rgba(1, 0, 0, 0, 0.92)
+    c.save()
+    c.set_source(sock)
+    c.mask(g)
+    c.restore()
+    for gx, lean in ((-77, -10), (0, 0), (77, 10)):          # the lines between the toes
+        st.line(c, [(gx + lean * 0.4, -104), (gx + lean * 0.2, -62), (gx, -14)], 6, CREAM.line, 0.8)
+    for tx, ty, rx, ry in toes:
+        ellipse(c, tx - rx * 0.2, ty - ry * 0.45, rx * 0.5, ry * 0.24, -0.15)
+        c.set_source_rgba(1, 1, 1, 0.35)
+        c.fill()
+    c.restore()
+
+
+# ---------------------------------------------------------------- the underside of a front paw (e013)
+PAD = Palette("#6b5148", "#9a7a6c", "#46332c", "#2a1c17")
+TOES = ((-118, -92, 44, 60, -0.30), (-44, -158, 46, 64, -0.10), (44, -158, 46, 64, 0.10), (118, -92, 44, 60, 0.30))
+GAPS = ((-82, -118), (0, -150), (82, -118))      # between the toes: where the damp, warm skin is
+
+
+def draw_pads(c, st, x, y, s=1.0, spread=0.0, seed=70, leg=True, ang=0.0, sore=0.0):
+    """A front paw held up, seen from below: four toe pads with claws, the big pad, fur between. (x, y) = the middle of the
+    big pad; spread 0..1 opens the toes. `leg` draws the wrist coming up from below with the small carpal pad; sore 0..1 = red, swollen skin between the toes."""
+    c.save()
+    c.translate(x, y)
+    c.rotate(ang)
+    c.scale(s, s)
+    toes = [(tx * (1 + 0.16 * spread), ty * (1 + 0.04 * spread), rx, ry, a * (1 + 0.3 * spread)) for tx, ty, rx, ry, a in TOES]
+
+    for i, (tx, ty, rx, ry, a) in enumerate(toes):           # claws, behind the fur
+        dx, dy = math.sin(a), -math.cos(a)
+
+        def claw(cc, tx=tx, ty=ty, dx=dx, dy=dy, ry=ry):
+            bx, by = tx + dx * (ry + 12), ty + dy * (ry + 12)
+            cc.move_to(bx - dy * 12, by + dx * 12)
+            cc.curve_to(bx - dy * 11 + dx * 22, by + dx * 11 + dy * 22, bx + dx * 34, by + dy * 34, bx + dx * 46, by + dy * 46)
+            cc.curve_to(bx + dx * 30 + dy * 6, by + dy * 30 - dx * 6, bx + dy * 12 + dx * 14, by - dx * 12 + dy * 14,
+                        bx + dy * 12, by - dx * 12)
+            cc.close_path()
+        st.part(c, claw, Palette("#4a3a33", "#8a766a", "#2c211c", "#1c1310"), tx + dx * 80, ty + dy * 80, 24, seed=seed + i)
+
+    def foot(cc):
+        cc.move_to(-92, 1000)
+        cc.line_to(-86, 500)
+        cc.curve_to(-84, 330, -92, 230, -128, 130)
+        cc.curve_to(-160, 60, -150, 0, -110, -50)
+        cc.line_to(110, -50)
+        cc.curve_to(150, 0, 160, 60, 128, 130)
+        cc.curve_to(92, 230, 84, 330, 86, 500)
+        cc.line_to(92, 1000)
+        cc.close_path()
+
+    def toe_fur(cc, q):
+        tx, ty, rx, ry, a = q
+        ellipse(cc, tx, ty, rx + 24, ry + 22, a)
+    parts = [(lambda cc, q=q: toe_fur(cc, q)) for q in toes]
+    if leg:
+        parts.append(foot)
+    else:
+        parts.append(lambda cc: ellipse(cc, 0, 30, 138, 120))
+    parts.append(lambda cc: ellipse(cc, 0, -80, 96, 60))     # no holes between the toes and the big pad
+    for p in parts:                                          # opaque base, so nothing shows through the wash
+        c.new_path()
+        p(c)
+        c.set_source_rgba(*CREAM.base)
+        c.fill()
+    st.silhouette(c, parts, CREAM, 0, -20, 200, seed=seed + 10)
+    if leg:                                                  # the cream sock turns into his tan coat up the leg
+        c.save()
+        c.new_path()
+        foot(c)
+        c.clip()
+        g = cairo.LinearGradient(0, 330, 0, 520)
+        g.add_color_stop_rgba(0, *FUR.base[:3], 0)
+        g.add_color_stop_rgba(1, *FUR.base[:3], 0.95)
+        c.set_source(g)
+        c.paint()
+        c.restore()
+    for gx, gy in GAPS:                                      # the dark, damp folds between the toes
+        gx *= 1 + 0.16 * spread
+        g = cairo.RadialGradient(gx, gy + 30, 2, gx, gy + 34, 52 + 14 * spread)
+        g.add_color_stop_rgba(0, *hexc("#8a5446")[:3], 0.80)
+        g.add_color_stop_rgba(0.5, *hexc("#a8705c")[:3], 0.45)
+        g.add_color_stop_rgba(1, *hexc("#a8705c")[:3], 0.0)
+        c.save()
+        c.translate(gx, gy + 30)
+        c.rotate(0.30 * gx / 82)
+        c.scale(0.42 + 0.16 * spread, 1.25)
+        c.translate(-gx, -gy - 30)
+        c.set_source(g)
+        c.paint()
+        c.restore()
+    r = rng(seed)
+    c.set_line_cap(cairo.LINE_CAP_ROUND)
+
+    def tuft(x0, y0, a, L, n, sp):
+        for _ in range(n):
+            b = a + r.uniform(-sp, sp)
+            px, py = x0 + r.uniform(-12, 12), y0 + r.uniform(-12, 12)
+            q = L * r.uniform(0.6, 1.1)
+            c.move_to(px, py)
+            c.curve_to(px + math.cos(b) * q * 0.4, py + math.sin(b) * q * 0.4, px + math.cos(b + 0.3) * q * 0.8,
+                       py + math.sin(b + 0.3) * q * 0.8, px + math.cos(b + 0.2) * q, py + math.sin(b + 0.2) * q)
+            c.set_source_rgba(*mix(FUR.base, CREAM.light, r.random())[:3], 0.85)
+            c.set_line_width(r.uniform(2.0, 3.6))
+            c.stroke()
+    if sore > 0:
+        for gx, gy in GAPS:
+            gx *= 1 + 0.16 * spread
+            g = cairo.RadialGradient(gx, gy + 34, 4, gx, gy + 40, 78)
+            g.add_color_stop_rgba(0, *hexc("#e0343c")[:3], 0.95 * sore)
+            g.add_color_stop_rgba(0.45, *hexc("#ea5a58")[:3], 0.75 * sore)
+            g.add_color_stop_rgba(1, *hexc("#ea5a58")[:3], 0)
+            c.set_source(g)
+            c.paint()
+            for k in range(3):                               # small bumps
+                c.arc(gx - 10 + 12 * k, gy + 26 + 14 * (k % 2), 7, 0, TAU)
+                c.set_source_rgba(*hexc("#f58a86")[:3], 0.9 * sore)
+                c.fill()
+    for gx, gy in GAPS:
+        tuft(gx * (1 + 0.16 * spread), gy + 52, -math.pi / 2 + 0.3 * gx / 82, 46, 15, 0.45)
+
+    def pads(cc, q):
+        tx, ty, rx, ry, a = q
+        cc.save()
+        cc.translate(tx, ty)
+        cc.rotate(a)
+        cc.move_to(0, -ry)
+        cc.curve_to(rx * 0.8, -ry * 0.9, rx * 1.15, ry * 0.2, rx * 0.8, ry * 0.75)
+        cc.curve_to(rx * 0.4, ry * 1.05, -rx * 0.4, ry * 1.05, -rx * 0.8, ry * 0.75)
+        cc.curve_to(-rx * 1.15, ry * 0.2, -rx * 0.8, -ry * 0.9, 0, -ry)
+        cc.close_path()
+        cc.restore()
+
+    def big(cc):
+        cc.move_to(0, -62)
+        cc.curve_to(44, -62, 62, -30, 92, 4)
+        cc.curve_to(122, 40, 108, 92, 62, 88)
+        cc.curve_to(36, 84, 24, 74, 0, 76)
+        cc.curve_to(-24, 74, -36, 84, -62, 88)
+        cc.curve_to(-108, 92, -122, 40, -92, 4)
+        cc.curve_to(-62, -30, -44, -62, 0, -62)
+        cc.close_path()
+    shapes = [(lambda cc, q=q: pads(cc, q), q[0], q[1], 52) for q in toes] + [(big, 0, 20, 100)]
+    if leg:
+        shapes.append((lambda cc: ellipse(cc, 30, 300, 30, 25, 0.2), 30, 300, 30))
+    for k, (path, cx, cy, rad) in enumerate(shapes):
+        c.new_path()
+        path(c)
+        c.set_source_rgba(*PAD.base)
+        c.fill()
+        st.part(c, path, PAD, cx, cy, rad, seed=seed + 30 + k)
+        c.save()
+        c.new_path()
+        path(c)
+        c.clip()
+        for _ in range(int(rad * 1.5)):                      # rough, pebbly skin
+            px, py = cx + r.uniform(-1.2, 1.2) * rad, cy + r.uniform(-1.2, 1.2) * rad
+            c.arc(px, py, r.uniform(2, 4.5), 0, TAU)
+            c.set_source_rgba(*(PAD.light if r.random() < 0.5 else PAD.dark)[:3], 0.45)
+            c.fill()
+        g = cairo.RadialGradient(cx - rad * 0.3, cy - rad * 0.5, 0, cx - rad * 0.3, cy - rad * 0.5, rad * 0.9)
+        g.add_color_stop_rgba(0, 1, 0.92, 0.85, 0.28)
+        g.add_color_stop_rgba(1, 1, 0.92, 0.85, 0)
+        c.set_source(g)
+        c.paint()
+        c.restore()
     c.restore()

@@ -221,6 +221,37 @@ def hum(d=1.6, f0=46.0, swell=0.35):
     return out / (np.abs(out).max() + 1e-9)
 
 
+def sneeze(big=1.0):
+    """An animal's sneeze: a short breath in, a beat, then a soft airy burst with a little voice under it.
+    The burst lands 0.48 s after the start: anchor it with offset -0.48."""
+    d = 1.05
+    out = np.zeros(int(d * SR))
+    t = tv(0.36)
+    out[: len(t)] += 0.16 * _noise(0.36, 700, 3200) * (t / 0.36) ** 2 * np.clip((0.36 - t) / 0.05, 0, 1)
+    t = tv(0.5)
+    env = np.clip(t / 0.012, 0, 1) * np.exp(-t * 9)
+    burst = 0.75 * _noise(0.5, 400, 5200) * env + 0.5 * big * _sweep(210, 95, 0.5, 0.5) * np.exp(-t * 14) * np.clip(t / 0.01, 0, 1)
+    i0 = int(0.48 * SR)
+    out[i0:i0 + len(burst)] += burst
+    return out / (np.abs(out).max() + 1e-9)
+
+
+def bumble(d=1.4, f0=165.0):
+    """A big furry fly or a bumblebee going past: a low, soft, round hum that swells and drops in pitch."""
+    t = tv(d)
+    f = f0 * (1.06 - 0.12 * t / d) * (1 + 0.02 * np.sin(2 * np.pi * 5.1 * t))
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    s = sum(np.sin(k * ph + 0.6 * k) / k ** 1.35 for k in range(1, 8))
+    s *= (1 + 0.15 * np.sin(2 * np.pi * 13 * t)) * np.sin(np.pi * t / d) ** 1.5
+    return 0.6 * s / (np.abs(s).max() + 1e-9)
+
+
+def wind(d=2.6):
+    """A soft gust."""
+    t = tv(d)
+    return _noise(d, 180, 900) * np.sin(np.pi * t / d) ** 2 * (0.75 + 0.25 * np.sin(2 * np.pi * 0.9 * t))
+
+
 LIB = {k: v for k, v in globals().items() if callable(v) and not k.startswith("_") and k not in ("tv", "attack")}
 
 

@@ -10,8 +10,8 @@ import cairo
 
 from engine.core import Palette, ellipse, hexc, set_font, smooth_path, text_center
 from engine import kit, style as styles
-from characters import (basil, biscuit, button, cashew, clover, crumb, dilly, doodle, fig, hazel, kiwi, lychee, mango, mochi, noodle, peanut, pepper, pickle, pip, pixie, plum, poppy,
-                        roly, sprinkle, sprout, teddy, tilly, toffee, willow)
+from characters import (basil, biscuit, button, cashew, clover, crumb, dilly, doodle, dusty, fig, hazel, kiwi, lychee, mango, maple, mochi, muffin, nacho, noodle, olive, peanut, pepper, person, pesto, pickle, pip, pixie, plum, poppy,
+                        roly, sprinkle, sprout, teddy, tilly, toffee, truffle, waffle, willow)
 
 CELL_W, CELL_H = 560, 560
 PAGE = 40      # cells per image
@@ -554,7 +554,100 @@ def cell_hazel_xray(c, st, t):
     kit.lens(c, 170, 180, 100, glass)
 
 
+# ---------------------------------------------------------------- episodes 012-016
+def cell_maple(c, st, t):
+    maple.draw(c, st, 250, 500, 0.72, winter=0.0, tail=t, blink=False)
+
+
+def cell_maple_winter(c, st, t):
+    maple.draw(c, st, 250, 500, 0.72, winter=1.0, graze=1.0, tail=t)
+
+
+def cell_truffle(c, st, t):
+    truffle.draw(c, st, 300, 250, 1.2, phase=t)
+    truffle.draw_larva(c, st, 170, 450, 0.8, grown=0.0, phase=t)
+    truffle.draw_larva(c, st, 400, 450, 0.9, grown=1.0, phase=t)
+
+
+def cell_nacho(c, st, t):
+    nacho.draw(c, st, 320, 260, 1.5, phase=t * 4, swim=0.6)
+    nacho.draw_chip(c, st, 150, 450, 1.1, -0.2)
+    nacho.draw_whiff(c, 400, 520, t, 1.0, h=140)
+
+
+def cell_waffle(c, st, t):
+    waffle.draw(c, st, 220, 300, 1.2, phase=t * 4, walk=0.5, egg=1.0)
+    waffle.draw_egg(c, st, 440, 240, 1.1)
+    waffle.draw(c, st, 440, 410, 0.7, phase=t * 4, walk=0.5, kind="young")
+
+
+def cell_olive(c, st, t):
+    for part in ("far", "trunk", "near"):
+        if part == "trunk":
+            c.set_source_rgba(*hexc("#9a7a58"))
+            c.rectangle(310 + olive.TRUNK_X - 48, 0, 96, CELL_H)
+            c.fill()
+        else:
+            olive.draw(c, st, 310, 320, 1.0, part=part, green=0.8, sway=t)
+
+
+def cell_dusty(c, st, t):
+    dusty.draw(c, st, 160, 260, 1.1, phase=t)
+    dusty.draw(c, st, 390, 220, 1.0, open_=1.0, phase=t)
+    dusty.draw_pellet(c, st, 170, 480, 1.5, seed=3)
+    dusty.draw_caterpillar(c, st, 380, 470, 1.1, phase=t * 3)
+
+
+def cell_muffin(c, st, t):
+    muffin.draw(c, st, 250, 490, 1.15, tail=t)
+
+
+def cell_muffin_xray(c, st, t):
+    c.save()
+    c.translate(300, 490)
+    c.scale(-1, 1)
+    muffin.draw(c, st, 0, 0, 1.15, belly=lambda cc: muffin.draw_stomach(cc, st, t, size=0.0, glow=1.0), belly_alpha=1.0)
+    c.restore()
+
+
+def cell_clover_rumen(c, st, t):
+    c.save()
+    c.translate(320, 490)
+    c.scale(-1, 1)
+    clover.draw(c, st, 0, 0, 0.62, xray=lambda cc: clover.draw_rumen(cc, st, t, glow=1.0), xray_alpha=1.0)
+    c.restore()
+
+
+def cell_pesto(c, st, t):
+    pesto.draw_fibre(c, st, [(20, 440), (280, 400), (540, 340)], 110, seed=8)
+    pesto.draw(c, st, 190, 330, 1.2, friends=2, phase=t, ang=-0.15)
+
+
+def cell_mochi_scratch(c, st, t):
+    mochi.draw_sit(c, st, 270, 500, 0.75, scratch=1.0, rake=math.sin(t * 27), eyes=0.4)
+
+
+def cell_biscuit_paws(c, st, t):
+    biscuit.draw_pads(c, st, 170, 330, 0.42)
+    biscuit.draw_step(c, st, 410, 500, 0.62)
+
+
+def cell_person(c, st, t):
+    person.draw_body(c, st, 270, 250, 0.85)
+    person.draw_head(c, st, 270, 250, 0.85, t)
+    person.draw_hand(c, st, 450, 330, (520, 600), 0.6)
+
+
 CELLS = {
+    "maple": [("Maple, summer", cell_maple), ("Maple, winter, grazing", cell_maple_winter)],
+    "truffle": [("Truffle: fly, newborn, full-grown young", cell_truffle)],
+    "nacho": [("Nacho", cell_nacho)],
+    "waffle": [("Waffle, her egg, a young one", cell_waffle)],
+    "olive": [("Olive", cell_olive)],
+    "dusty": [("Dusty: resting, open, dung, caterpillar", cell_dusty)],
+    "muffin": [("Muffin", cell_muffin), ("Muffin x-ray: four chambers, newborn", cell_muffin_xray)],
+    "pesto": [("Pesto and her chain on grass fibre", cell_pesto), ("Clover x-ray: the rumen", cell_clover_rumen)],
+    "person": [("The vet (nobody in particular)", cell_person)],
     "basil": [("Basil: six legs, seen from above", cell_basil_top), ("Sitting · jumping", cell_basil),
               ("Normal legs · swimming with six", cell_basil_normal),
               ("Tadpole: back legs start · then four", cell_basil_tadpole)],
@@ -568,7 +661,7 @@ CELLS = {
               ("Egg · hatching · just hatched · resting", cell_tilly_stages)],
     "lychee": [("Lychee", cell_lychee), ("Lychee eating, head upside down", cell_lychee_feed),
                ("Walking · one-leg nap, pale", cell_lychee_mid), ("Tilly at true size in his gut", cell_lychee_xray)],
-    "mochi": [("Mochi", cell_mochi), ("Mochi (napping)", cell_mochi_sleep)],
+    "mochi": [("Mochi", cell_mochi), ("Mochi (napping)", cell_mochi_sleep), ("Mochi scratching", cell_mochi_scratch)],
     "pip": [("Pip", cell_pip), ("Pip (larva)", cell_pip_larva)],
     "peanut": [("Peanut", cell_peanut), ("Peanut clamped on a grass tip", cell_peanut_clamp),
                ("Peanut x-ray: Willow + her sisters", cell_peanut_xray)],
@@ -585,7 +678,8 @@ CELLS = {
               ("Mango head-on, mouth nearly shut", cell_mango_front_shut),
               ("Mango's gill chamber (Roly as a male)", cell_mango_gills)],
     "biscuit": [("Biscuit", cell_biscuit), ("Biscuit napping (Poppy biting)", cell_biscuit_nap),
-                ("Biscuit x-ray: lungs, heart, Dilly", cell_biscuit_xray)],
+                ("Biscuit x-ray: lungs, heart, Dilly", cell_biscuit_xray),
+                ("Biscuit's paw: pads · stepping", cell_biscuit_paws)],
     "poppy": [("Poppy flying", cell_poppy), ("Poppy biting, fed", cell_poppy_bite)],
     "dilly": [("Dilly + a male (coiled tail)", cell_dilly), ("Dilly: larva, nestled, babies", cell_dilly_small)],
     "kiwi": [("Kiwi", cell_kiwi), ("Kiwi guards the sac", cell_kiwi_guard),
