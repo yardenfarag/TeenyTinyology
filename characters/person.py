@@ -4,6 +4,8 @@ on purpose: never a portrait of a real person, and not a named cast member.
 draw_head(c, st, x, y, s, t, ang, blink, wide, mouth, look, glasses, skin) - front view, (x, y) = middle of the face.
       wide 0..1 surprised eyes and brows; mouth "smile" | "flat" | "o"; EAR = the opening of the ear on our left (head-local).
 draw_body(c, st, x, y, s, skin) - neck, scrubs and open coat under the head at (x, y). Draw it first.
+draw_child(c, st, x, y, s, t, ...) - a little girl kneeling (head at (x, y)), pigtails, a dress; arms: hug 0..1 (out to
+      both sides), scratch 0..1 (one hand rubbing the other arm). Nobody in particular either.
 """
 import math
 
@@ -112,6 +114,66 @@ def draw_body(c, st, x, y, s, skin=SKIN):
         cc.close_path()
     blob(scrub, SCRUB, 0, 420, 120, 2412)
     c.restore()
+
+
+DRESS = Palette("#e88f8a", "#f7beb6", "#bf645f", "#6e2f2c")
+
+
+def draw_child(c, st, x, y, s, t, hug=0.0, scratch=0.0, blink=False, wide=0.0, mouth="smile", look=(0.0, 0.0), front=None):
+    """A little girl kneeling, seen from the front; (x, y) = middle of her face. `front(c)` draws what she holds
+    (world coordinates) between her body and her arms, so hug=1 wraps her arms round it: hands at about
+    (x ± 400 s, y + 470 s)."""
+    c.save()
+    c.translate(x, y)
+    c.scale(s, s)
+
+    def blob(path, pal, cx, cy, r, seed):
+        c.new_path()
+        path(c)
+        c.set_source_rgba(*pal.base)
+        c.fill()
+        st.part(c, path, pal, cx, cy, r, seed=seed)
+    for m in (-1, 1):                                        # pigtails, behind the head
+        blob(lambda cc, m=m: ellipse(cc, m * 168, -40 + 6 * math.sin(t * 2 + m), 46, 70, m * 0.4), HAIR, m * 168, -40, 60, 2440 + m)
+    blob(lambda cc: rounded_rect(cc, -34, 120, 68, 70, 24), SKIN, 0, 150, 40, 2442)
+
+    def dress(cc):
+        cc.move_to(-70, 176)
+        cc.curve_to(-120, 186, -150, 220, -160, 300)
+        cc.line_to(-230, 640)
+        cc.curve_to(-120, 670, 120, 670, 230, 640)
+        cc.line_to(160, 300)
+        cc.curve_to(150, 220, 120, 186, 70, 176)
+        cc.curve_to(40, 206, -40, 206, -70, 176)
+        cc.close_path()
+    blob(dress, DRESS, 0, 420, 240, 2443)
+    if front:
+        c.save()
+        c.scale(1 / s, 1 / s)
+        c.translate(-x, -y)
+        front(c)
+        c.restore()
+
+    def arm(sh, hand, elbow):
+        for w, col in ((50, SKIN.line), (42, SKIN.base)):
+            st.line(c, [sh, elbow, hand], w, col)
+        c.arc(*hand, 27, 0, TAU)
+        c.set_source_rgba(*SKIN.base)
+        c.fill()
+        for w, col in ((58, DRESS.line), (50, DRESS.base)):  # short puffed sleeve
+            st.line(c, [sh, (sh[0] + (elbow[0] - sh[0]) * 0.3, sh[1] + (elbow[1] - sh[1]) * 0.3)], w, col)
+    rub = 26 * math.sin(t * 22) * scratch
+    for m in (-1, 1):
+        sh = (m * 128, 236)
+        down = (m * 150, 520)                                 # resting on her lap
+        out = (m * 400, 470)                                  # round the shoulders of a cat on each side
+        hand = (down[0] + (out[0] - down[0]) * hug, down[1] + (out[1] - down[1]) * hug)
+        if m == 1 and scratch > 0:                           # her right hand rubs her left forearm
+            hand = (hand[0] + (-120 - hand[0]) * scratch + rub, hand[1] + (430 - hand[1]) * scratch + 0.4 * rub)
+        elbow = ((sh[0] + hand[0]) / 2 + m * 60 * (1 - hug), (sh[1] + hand[1]) / 2 + 50 - 90 * hug)
+        arm(sh, hand, elbow)
+    c.restore()
+    draw_head(c, st, x, y, s * 0.92, t, ang=0.04 * math.sin(t * 1.3), blink=blink, wide=wide, mouth=mouth, look=look, glasses=False)
 
 
 def draw_hand(c, st, x, y, elbow, s=1.0, glove=None, skin=SKIN, sleeve=COAT):
