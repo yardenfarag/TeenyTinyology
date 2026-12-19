@@ -1,0 +1,87 @@
+{
+ "uk7wwhXdWYHKKZ8KTCVw:hook": {
+  "text": "This little squid hides by turning on a light.",
+  "take": 0,
+  "hash": "3070ee748854c1cd"
+ },
+ "uk7wwhXdWYHKKZ8KTCVw:dumpling": {
+  "text": "This is Dumpling. She's a bobtail squid, shorter than your thumb.",
+  "take": 0,
+  "hash": "9a7d179fc937e0e1"
+ },
+ "uk7wwhXdWYHKKZ8KTCVw:day": {
+  "text": "All day, she stays buried in the sand.",
+  "take": 0,
+  "hash": "96fef155720e9489"
+ },
+ "uk7wwhXdWYHKKZ8KTCVw:night": {
+  "text": "At night, she comes out to hunt shrimp.",
+  "take": 0,
+  "hash": "f2ea01ff9021e82b"
+ },
+ "uk7wwhXdWYHKKZ8KTCVw:problem": {
+  "text": "There's just one problem. Against the moonlight, she's a dark shape, easy to see from below.",
+  "take": 0,
+  "hash": "bce436de0a2daebf"
+ },
+ "uk7wwhXdWYHKKZ8KTCVw:twinkle": {
+  "text": "This is Twinkle. She's a bacterium, and she can glow.",
+  "take": 0,
+  "hash": "23b0a2b7234c5256"
+ },
+ "uk7wwhXdWYHKKZ8KTCVw:pocket": {
+  "text": "Dumpling keeps millions like her in a pocket in her belly.",
+  "take": 0,
+  "hash": "398db7956f9e4199"
+ },
+ "uk7wwhXdWYHKKZ8KTCVw:crowd": {
+  "text": "Alone, Twinkle stays dark. Packed together, they all light up.",
+  "take": 0,
+  "hash": "b27837acd351e21e"
+ },
+ "uk7wwhXdWYHKKZ8KTCVw:down": {
+  "text": "Their glow shines down, just like the moonlight. And the dark shape fades away.",
+  "take": 0,
+  "hash": "d56f3459d8452e66"
+ },
+ "uk7wwhXdWYHKKZ8KTCVw:ink": {
+  "text": "If it's too bright, Dumpling uses her ink like a curtain.",
+  "take": 0,
+  "hash": "8b4918c66adf50f7"
+ },
+ "uk7wwhXdWYHKKZ8KTCVw:test": {
+  "text": "Scientists made the light above brighter and darker. The squid's glow went up and down with it.",
+  "take": 0,
+  "hash": "698875354ac49462"
+ },
+ "uk7wwhXdWYHKKZ8KTCVw:think": {
+  "text": "They think it hides her from hungry fish below.",
+  "take": 0,
+  "hash": "693eeb2a22b9f66c"
+ },
+ "uk7wwhXdWYHKKZ8KTCVw:trade": {
+  "text": "And Twinkle gets food and a safe home.",
+  "take": 0,
+  "hash": "e2b57b54ed63d7ab"
+ },
+ "uk7wwhXdWYHKKZ8KTCVw:born": {
+  "text": "But Dumpling wasn't born with her light. She hatched dark, and the first few bacteria came in from the sea.",
+  "take": 0,
+  "hash": "e9db7ee67b95e635"
+ },
+ "uk7wwhXdWYHKKZ8KTCVw:dawn": {
+  "text": "Every morning, she pushes most of them back out.",
+  "take": 0,
+  "hash": "21180929c091b9e4"
+ },
+ "uk7wwhXdWYHKKZ8KTCVw:grow": {
+  "text": "The ones that stay grow all day.",
+  "take": 0,
+  "hash": "b0574441841756b6"
+ },
+ "uk7wwhXdWYHKKZ8KTCVw:end": {
+  "text": "And by night, Dumpling is wearing her own bit of moonlight again.",
+  "take": 0,
+  "hash": "d34ee93495fb6d9d"
+ }
+}
