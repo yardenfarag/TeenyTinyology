@@ -328,7 +328,7 @@ def draw(c, st, x, y, s, eyes=1.0, head=1.0, tail=0.0, wag=0.5, ear=0.0, breathe
     c.restore()
 
 
-# ---------------------------------------------------------------- a front paw stepping down, close up (e013)
+# ---------------------------------------------------------------- a front paw stepping down, close up (dropped dog-paw episode)
 def draw_step(c, st, x, y, s=1.0, seed=60):
     """The lower front leg and paw from the front, for close-ups (draw_paw is only for the whole dog). (x, y) = the ground
     under the middle toes; the leg runs 1200 units up."""
@@ -380,7 +380,7 @@ def draw_step(c, st, x, y, s=1.0, seed=60):
     c.restore()
 
 
-# ---------------------------------------------------------------- the underside of a front paw (e013)
+# ---------------------------------------------------------------- the underside of a front paw (dropped dog-paw episode)
 PAD = Palette("#6b5148", "#9a7a6c", "#46332c", "#2a1c17")
 TOES = ((-118, -92, 44, 60, -0.30), (-44, -158, 46, 64, -0.10), (44, -158, 46, 64, 0.10), (118, -92, 44, 60, 0.30))
 GAPS = ((-82, -118), (0, -150), (82, -118))      # between the toes: where the damp, warm skin is

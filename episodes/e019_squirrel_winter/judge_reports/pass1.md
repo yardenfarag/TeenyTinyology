@@ -19,7 +19,7 @@ Facts 9 · Science visuals 7 · Story clarity 7.5 · Visual polish 7 · UI/UX 7.
 
 2. **[29.3–33.4 s against 52.8 s, `key_030.69.png`, `key_053.22.png`] The muscle is repaired before the repair story starts, then the hole reopens.**
    - On "Muscle needs nitrogen" a blue ball arrives from nowhere, fills the middle gap and glows. It stays there while the food greys out under "no food until spring". At 52.8 s all three gaps are open again.
-   - With the sound off, this says she gets nitrogen without food and without Popcorn. It also repeats the lesson "a thing that grows… never goes back" (e015, e016).
+   - With the sound off, this says she gets nitrogen without food and without Popcorn. It also repeats the lesson "a thing that grows… never goes back" (e020, e013).
    - Fix: let the ball hover above the gap with its tag. When the food greys out, fade the ball too and leave all three gaps open. Then the fill at 53–54 s is the first and only repair.
 
 3. **[about 69.4–71.4 s, `safezone_11_070.10.png`] Walnut's face is under the app buttons on "thin, hungry, and ready to run".**
@@ -37,7 +37,7 @@ Facts 9 · Science visuals 7 · Story clarity 7.5 · Visual polish 7 · UI/UX 7.
 
 3. **[43.4–52.7 s, `key_043.88.png`] Popcorn's size is wrong beside her neighbours.**
    - She is about 480 px long, next to gut-wall cells about 100 px wide and red blood cells about 50 px wide. In reality she is 1–2 µm long and those cells are several times bigger than she is.
-   - This repeats "background props are rulers too" (e003, e005) and "microbes have sizes too" (e013). `facts.md` only excuses the bacteria in the see-through gut.
+   - This repeats "background props are rulers too" (e003, e005) and "microbes have sizes too" (dropped dog-paw episode). `facts.md` only excuses the bacteria in the see-through gut.
    - Cheapest fix: remove the red cells and draw the gut wall as much larger cells, two or three across the frame. Otherwise show Popcorn through a lens, or add a short label saying she is drawn far too big.
 
 4. **[43.4–52.7 s] Popcorn looks grey-beige and muddy, not creamy white.**

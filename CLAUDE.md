@@ -85,6 +85,8 @@ in `lessons/`, `engine/board.py`), has its own rules: read `docs/lessons.md` bef
 | **Butter** | golden-brown alga (genus *Cladocopium*, "she": one single cell) | round amber cell, one lobed golden-brown body along the edge, pale middle with her face; NO threads inside the coral (`swimmer` is the free form). Never green, never called a plant, she never glows | warm, generous, loves the sun | `characters/butter.py` |
 
 The full drawing parameters of Walnut .. Butter (e019–e034) are in each episode's `cast_rows.md` and module docstring.
+Twelve episodes the owner decided not to publish were deleted (2026-12-19); their code is only in the git history (commit b5e8fef) and their characters stay in the cast.
+Numbers follow the upload order: e013 calf, e014 zebra, e015 catnip, e016 monkey (renumbered 2026-12-19).
 
 New characters get a short, cute name in the same spirit (Biscuit, Toffee, Bean, Poppy, Button, Kiwi…) and are
 added with the `new-character` skill. Every character draws through a `Style` (`engine/style.py`) so it works in all
@@ -96,7 +98,7 @@ Not cast members, but shared art: `characters/person.py` (the vet / any person: 
 particular), `mochi.draw_sit` (sitting, scratching an ear), `biscuit.draw_pads` and `draw_step` (paw close-ups),
 `clover.draw_rumen` (the rumen fills her LEFT side: mirror her so she faces the viewer's left).
 Also shared art, still inside its episode (move it to `characters/` when a second episode needs it): a walking, rolling
-full-body Mochi in `episodes/e020_catnip/art.py`, and the cougar in `episodes/e031_wolf_leader/cougar.py`.
+full-body Mochi in `episodes/e015_catnip/art.py`, and the cougar of the deleted wolf episode (git history: `git show b5e8fef:episodes/e031_wolf_leader/cougar.py`).
 Roly is a **protandrous hermaphrodite**: `roly.draw(..., female=False)` is the smaller male stage, and the
 same character becomes the larger female. She is an **isopod, not a louse** — never call her one.
 

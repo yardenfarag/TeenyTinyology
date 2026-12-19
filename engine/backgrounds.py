@@ -25,13 +25,13 @@ pond_bank()    the edge of a pond at a frog's eye level, mossy ledge at BANK_GRO
 pond_section() a reedy pond at heron scale, cut open at POND_WATER, bed at POND_BED (e011)
 tundra(season) open tundra with low fells, ground at TUNDRA_GROUND: summer | winter | spring; snowfall() per frame (e012)
 soil_section() grass on top at SOIL_TOP, dark earth cut open below (e012)
-toe_gap()      between a dog's toes at a bacterium's scale: amber sweat, hair trunks, skin plates below (e013)
-ear_canal(wax) down a cat's ear canal, hole at EAR_HOLE; ear_wax() adds dark wax (e014)
-ear_skin(wax)  the skin in the ear from above, at a mite's scale; skin_flake() = one flake (e014)
-forest_floor() the foot of the rainforest, ground at FLOOR_Y; tree_trunk() draws one trunk per frame (e015)
-fur_close(green) sloth hair at a moth's scale; litter_close() = fallen leaves round an open hollow (e015)
-rumen()        inside a cow's rumen, magnified: gold-brown soup, fingers of the wall below at RUMEN_FLOOR (e016)
-hay_close()    dry hay at a bacterium's scale, out of focus (e016)
+toe_gap()      between a dog's toes at a bacterium's scale: amber sweat, hair trunks, skin plates below (dropped dog-paw episode)
+ear_canal(wax) down a cat's ear canal, hole at EAR_HOLE; ear_wax() adds dark wax (e021)
+ear_skin(wax)  the skin in the ear from above, at a mite's scale; skin_flake() = one flake (e021)
+forest_floor() the foot of the rainforest, ground at FLOOR_Y; tree_trunk() draws one trunk per frame (e020)
+fur_close(green) sloth hair at a moth's scale; litter_close() = fallen leaves round an open hollow (e020)
+rumen()        inside a cow's rumen, magnified: gold-brown soup, fingers of the wall below at RUMEN_FLOOR (e013)
+hay_close()    dry hay at a bacterium's scale, out of focus (e013)
 Animated details (ripples, shimmer, floating motes) are separate functions drawn per frame.
 """
 import math
@@ -2315,7 +2315,7 @@ def soil_section(seed=103):
     return _cached(("soil_section", seed), build)
 
 
-# ==================================================================== inside a cat's ear (e014)
+# ==================================================================== inside a cat's ear (e021)
 EAR_HOLE = (540, 620)      # the dark end of the canal
 
 
@@ -2505,7 +2505,7 @@ def skin_flake(c, x, y, s=1.0, ang=0.0, alpha=1.0):
     c.restore()
 
 
-# ==================================================================== between a dog's toes (e013)
+# ==================================================================== between a dog's toes (dropped dog-paw episode)
 def toe_gap(seed=121):
     """Between a dog's toes at a bacterium's scale (~95 px per thousandth of a millimetre): a warm amber film of sweat,
     light from above, two hairs like giant trunks at the sides, and big lifting plates of skin below."""
@@ -2570,7 +2570,7 @@ def toe_gap(seed=121):
     return _cached(("toe_gap", seed), build)
 
 
-# ---------------------------------------------------------------- the sloth's forest (e015)
+# ---------------------------------------------------------------- the sloth's forest (e020)
 FLOOR_Y = 1400        # forest_floor(): the foot of the tree, where a sloth sits (world)
 
 
@@ -2767,7 +2767,7 @@ def litter_close(seed=134):
     return _cached(("litter_close", seed), build)
 
 
-# ================================================================ inside a cow (episode 016)
+# ================================================================ inside a cow (episode 013)
 RUMEN_FLOOR = 1500   # rumen(): the tips of the fingers on the rumen's floor (world)
 
 

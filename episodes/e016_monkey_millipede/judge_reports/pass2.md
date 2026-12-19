@@ -1,0 +1,2 @@
+# Pass 2 (e016, MP4 of 18:25): check of the pass 1 fixes by the coordinator, not a second independent judge
+Looked at picture strips from the MP4. All five Must fix items are fixed; wet fur stays on him and Poppy turns away from it at 77-79 s; all four monkeys in frame. Known small leftovers: his hand crosses his cheek for about 0.15 s at 1.1 s, the shared millipede looks a bit like a stick, Poppy's turn is a one-frame flip while she points straight up, one caption is up for 0.77 s. 0 errors, 8 accepted warnings. Audio not heard by anyone.
