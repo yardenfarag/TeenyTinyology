@@ -1,0 +1,102 @@
+{
+ "uk7wwhXdWYHKKZ8KTCVw:hook": {
+  "text": "Ringworm isn't a worm.",
+  "take": 0,
+  "hash": "322f6707fc6e12c1"
+ },
+ "uk7wwhXdWYHKKZ8KTCVw:fungus": {
+  "text": "It's a fungus that lives on skin and hair.",
+  "take": 0,
+  "hash": "cc56f82459eaadc8"
+ },
+ "uk7wwhXdWYHKKZ8KTCVw:peaches": {
+  "text": "This is Peaches. She's ten weeks old, and she has a round bald patch.",
+  "take": 0,
+  "hash": "6b93087b4a1ce98a"
+ },
+ "uk7wwhXdWYHKKZ8KTCVw:lime": {
+  "text": "This is Lime. It's the fungus that did it, and its body is all thin threads.",
+  "take": 0,
+  "hash": "eaf69b174660a69e"
+ },
+ "uk7wwhXdWYHKKZ8KTCVw:eat": {
+  "text": "The threads grow into her hairs, and feed on them, until the hairs snap.",
+  "take": 0,
+  "hash": "8727100b79cb759c"
+ },
+ "uk7wwhXdWYHKKZ8KTCVw:snap": {
+  "text": "The hairs turn brittle, and break off near the skin.",
+  "take": 0,
+  "hash": "56ab0933ca8024ea"
+ },
+ "uk7wwhXdWYHKKZ8KTCVw:spores": {
+  "text": "Around each hair, Lime builds a coat of tiny spores. Each one can start a new fungus.",
+  "take": 0,
+  "hash": "2e624bae3ea9eb57"
+ },
+ "uk7wwhXdWYHKKZ8KTCVw:last": {
+  "text": "Loose hairs carry them around, and in a dry home, they can last a year or more.",
+  "take": 0,
+  "hash": "d94d3ecd7b80ff74"
+ },
+ "uk7wwhXdWYHKKZ8KTCVw:from": {
+  "text": "Kittens catch it more often than grown cats do, from another cat, or even from an old blanket.",
+  "take": 0,
+  "hash": "d87976c31fe49c5f"
+ },
+ "uk7wwhXdWYHKKZ8KTCVw:young": {
+  "text": "Kittens get it more often, partly because their defences are still growing.",
+  "take": 0,
+  "hash": "93d05e8a26209801"
+ },
+ "uk7wwhXdWYHKKZ8KTCVw:people": {
+  "text": "Dogs and people can catch it too.",
+  "take": 0,
+  "hash": "007d754a44d89fbc"
+ },
+ "uk7wwhXdWYHKKZ8KTCVw:ring": {
+  "text": "People can catch it too. On our skin, it spreads outwards while the middle heals, and that leaves a ring.",
+  "take": 0,
+  "hash": "3ebfcad1d317fd81"
+ },
+ "uk7wwhXdWYHKKZ8KTCVw:name": {
+  "text": "The worm in the name is just a very old mistake.",
+  "take": 0,
+  "hash": "2fbf1d03d0f0f172"
+ },
+ "uk7wwhXdWYHKKZ8KTCVw:lamp": {
+  "text": "At the vet, the lights go off, and a special lamp comes on.",
+  "take": 0,
+  "hash": "cd96244724fa9a39"
+ },
+ "uk7wwhXdWYHKKZ8KTCVw:glow": {
+  "text": "Some of her hairs shine apple green.",
+  "take": 0,
+  "hash": "68b9c31c31fd852d"
+ },
+ "uk7wwhXdWYHKKZ8KTCVw:why": {
+  "text": "That glow is something Lime leaves inside the hair.",
+  "take": 1,
+  "hash": "ed481f9d247d8006"
+ },
+ "uk7wwhXdWYHKKZ8KTCVw:test": {
+  "text": "Not every case lights up, so the vet checks some hairs up close, too.",
+  "take": 0,
+  "hash": "3666a37b0b4d759c"
+ },
+ "uk7wwhXdWYHKKZ8KTCVw:alone": {
+  "text": "Most healthy cats get over it by themselves, but it can take months.",
+  "take": 0,
+  "hash": "1fc5c8ba1f161e17"
+ },
+ "uk7wwhXdWYHKKZ8KTCVw:treat": {
+  "text": "Most healthy cats get over it in the end, but treatment makes it quicker, and helps protect everyone at home.",
+  "take": 0,
+  "hash": "1bb541178d2c595b"
+ },
+ "uk7wwhXdWYHKKZ8KTCVw:end": {
+  "text": "Three months later, the bald patch is soft fur again.",
+  "take": 0,
+  "hash": "0a27837452474579"
+ }
+}

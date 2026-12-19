@@ -1,0 +1,8 @@
+- A thin dark animal held in a dark hand disappears: let its longer part stick out on the side where the background is light (pale chest fur, sky), and start the hook close enough that it is about a third of the frame wide.
+- When someone puts something in their mouth, keep the hand a hand's width away from the lips, or the hand hides the very thing the line is about.
+- An animal that walks up and sits down should stop with its head where the sitting head will be and then tuck its rump in; stopping the body at the sitting spot pushes the walking head through its neighbour's face.
+- Short mammal fur: smooth shading plus short, fine, low-contrast hairs lying along the body, with only about one tuft in five breaking the outline. Long stiff strokes read as spines. Draw ONE ink outline round the whole animal, so animals sitting side by side stay separate.
+- A long body that winds up must be anchored at the end that keeps still. Building it from the head and adding up the bend turns the whole animal like a clock hand; take away the tail's heading and keep the centre of the weight in place, and the head rolls in along a still body.
+- An arm that goes from one place to another must travel round the shoulder (angle and distance), not in a straight line through it, or it folds into a stump for some frames (`coconut.swing`). Check every change of place at 30 fps.
+- Put a rubbing hand on the body by working back from the body's own edge (`Tube.at`), and lay the thing it holds along that edge. Fixed coordinates drift off the fur as soon as the pose changes.
+- If the story is "A is the reason for B", draw the link itself (here: wet, shiny fur, and a mosquito that meets it and turns away), not only A and B.

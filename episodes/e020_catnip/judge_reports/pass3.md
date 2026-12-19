@@ -1,0 +1,2 @@
+# Pass 3 (e020, MP4 of 14:36): check of the pass 2 fixes by the coordinator, not a full independent judge
+Looked at picture strips from the MP4. No leaf in Mochi's mouth before the plant. Poppy turns by climbing and curving away, no paper flip, in both places. Cheek leaves swing in solid and read as her pressing into the plant. Empty shot after Poppy is about 0.15 s. Left as is: evening Mochi's white chest, silver vine tag floats a little. 0 errors, 10 accepted warnings. Audio not heard by anyone.

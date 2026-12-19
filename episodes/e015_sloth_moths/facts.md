@@ -113,7 +113,7 @@ Sources (read in full or in the relevant sections unless marked):
 - "Female moths leave the fur and lay their eggs in the dung." / "A few weeks later, new moths fly up to look for a sloth."
 - "Sloths with more moths also had more algae." / "Scientists think the moths may help feed it."
 - "Some think the sloth eats a little of it. Nobody has ever seen that happen."
-- "Why sloths climb down at all is still a mystery."
+- "Why she makes that risky trip, instead of pooping from the tree, is still a mystery." (owner, Dec 2026: the old "why she climbs down at all" clashed with "she climbs down to poop")
 
 ## Not found (never put on a label)
 - Any experiment that adds or removes moths, or measures whether a sloth gains anything from the algae.

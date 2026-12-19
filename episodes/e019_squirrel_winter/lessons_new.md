@@ -1,0 +1,11 @@
+- An animal that rolls up needs its in-between poses checked at 5+ frames a second: the belly patch, the tail and half-closed eyelids all popped or poked through the wall of the burrow although both end poses looked right (e019).
+- When a creature climbs out of a hole, put the hole to one side of the picture, so she ends up on firm ground in the middle instead of straddling it (e019).
+- In a cutaway with a moving layer at the bottom (blood vessel, soil), pick the camera height so that layer sits just above the caption bubble, not behind it (e019).
+- A heartbeat strip should run at the true pace before and after: the long flat line is the message (e019).
+- Draw the problem and leave it open: if the missing thing is shown filling the gap while the line is still only naming the need, the repair later on means nothing (e019, judge).
+- The automatic checks look at labels and lenses, not faces: measure the snout of a long animal in profile against the app buttons (x 930) in every side-on scene (e019, judge).
+- The space between an animal's legs needs looking at: a far leg in the colour of the wall behind it leaves only outlines, and the gap reads as a box (e019, judge).
+- "Round with fat" has to be true when the word is spoken: start the animal plump and finish on the word (e019, judge).
+- Never cut between two drawings of one movement in the middle of a shot: she jumped out of her hole in a single frame. Put the whole climb in one place on the ground (hands first, then one hind foot, then the other, the tail last) and run one smooth path through the poses (e019, judge).
+- Fill the space under a standing animal with something that belongs there, like the straw of the nest behind her legs. Dark paint there still looked like a box (e019, judge).
+- One colour, one meaning: gold meant "mended" in the muscle, so it must not also glow round a gap that is still open (e019, judge).

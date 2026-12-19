@@ -73,7 +73,7 @@ three looks; the `real` style may switch to anatomically correct drawings and ha
 A character that bends (a neck turning, a body curling) draws its overlapping body parts with `st.silhouette(c, [paths…])`:
 one outline around the union, one continuous fill. Stacked separately outlined ovals read as "a pile of lumps" and
 can't move (owner, Mochi rebuild, e005).
-Not cast members, but shared art: `characters/person.py` (the vet / any person: `draw_head`, `draw_body`, `draw_hand`; nobody in
+Not cast members, but shared art: `characters/person.py` (the vet / any person: `draw_head`, `draw_body`, `draw_hand`, a kneeling little girl `draw_child` with `hug` / `scratch` and a `front` callback for what she hugs; nobody in
 particular), `mochi.draw_sit` (sitting, scratching an ear), `biscuit.draw_pads` and `draw_step` (paw close-ups),
 `clover.draw_rumen` (the rumen fills her LEFT side: mirror her so she faces the viewer's left).
 Roly is a **protandrous hermaphrodite**: `roly.draw(..., female=False)` is the smaller male stage, and the

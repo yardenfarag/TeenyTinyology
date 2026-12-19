@@ -1,0 +1,97 @@
+{
+ "uk7wwhXdWYHKKZ8KTCVw:hook": {
+  "text": "One sniff of this plant can turn a calm cat upside down.",
+  "take": 2,
+  "hash": "2e33d2b46138a3e3"
+ },
+ "uk7wwhXdWYHKKZ8KTCVw:mochi": {
+  "text": "This is Mochi. She's a cat, and the plant is called catnip.",
+  "take": 0,
+  "hash": "f5352f196f99be35"
+ },
+ "uk7wwhXdWYHKKZ8KTCVw:sniff": {
+  "text": "She sniffs the leaves.",
+  "take": 0,
+  "hash": "5c2941d0f7366eb8"
+ },
+ "uk7wwhXdWYHKKZ8KTCVw:rub": {
+  "text": "Then she rubs them with her chin, and with both cheeks.",
+  "take": 0,
+  "hash": "2017e76a1b0280db"
+ },
+ "uk7wwhXdWYHKKZ8KTCVw:roll": {
+  "text": "And down she goes.",
+  "take": 0,
+  "hash": "355806ab65f6d739"
+ },
+ "uk7wwhXdWYHKKZ8KTCVw:good": {
+  "text": "The scent seems to set off her body's own feel-good chemicals.",
+  "take": 1,
+  "hash": "41c2783b6791f743"
+ },
+ "uk7wwhXdWYHKKZ8KTCVw:third": {
+  "text": "About one cat in three hardly reacts to it at all.",
+  "take": 0,
+  "hash": "65799538fd1965cd"
+ },
+ "uk7wwhXdWYHKKZ8KTCVw:oil": {
+  "text": "But as Mochi rolls, oil from the leaves gets into her fur.",
+  "take": 0,
+  "hash": "700a7e9137403d03"
+ },
+ "uk7wwhXdWYHKKZ8KTCVw:poppy": {
+  "text": "This is Poppy. She's a mosquito, and she needs blood to make her eggs.",
+  "take": 0,
+  "hash": "8bb85806055abd92"
+ },
+ "uk7wwhXdWYHKKZ8KTCVw:turns": {
+  "text": "The scent that Mochi loves is irritating to mosquitoes. Poppy turns away.",
+  "take": 0,
+  "hash": "048bd6180d41e96f"
+ },
+ "uk7wwhXdWYHKKZ8KTCVw:chew": {
+  "text": "Chewing helps, too. A damaged leaf gives off about twenty times more scent.",
+  "take": 0,
+  "hash": "dec803e5ea162b82"
+ },
+ "uk7wwhXdWYHKKZ8KTCVw:japan": {
+  "text": "Scientists in Japan tested cats with silver vine, a plant with the same effect.",
+  "take": 0,
+  "hash": "a0304f9d56a7c48e"
+ },
+ "uk7wwhXdWYHKKZ8KTCVw:fewer": {
+  "text": "Fewer mosquitoes landed on the cats that had rubbed against it.",
+  "take": 0,
+  "hash": "4cdd74f2fe18bb55"
+ },
+ "uk7wwhXdWYHKKZ8KTCVw:why": {
+  "text": "That may be why cats began doing this, long ago, but it hasn't been proved.",
+  "take": 0,
+  "hash": "1214579cc6e093b4"
+ },
+ "uk7wwhXdWYHKKZ8KTCVw:ten": {
+  "text": "After about ten minutes, Mochi has had enough.",
+  "take": 0,
+  "hash": "2e45678f7cb7e6fb"
+ },
+ "uk7wwhXdWYHKKZ8KTCVw:vet": {
+  "text": "She still needs her flea, tick and heartworm medicine.",
+  "take": 0,
+  "hash": "1a2c47ed204f49f1"
+ },
+ "uk7wwhXdWYHKKZ8KTCVw:close": {
+  "text": "For now, she smells lovely to herself, and irritating to Poppy.",
+  "take": 0,
+  "hash": "971044214291bce3"
+ },
+ "uk7wwhXdWYHKKZ8KTCVw:lick": {
+  "text": "She licks them.",
+  "take": 0,
+  "hash": "ef213888bfee1615"
+ },
+ "uk7wwhXdWYHKKZ8KTCVw:bite": {
+  "text": "And she chews a little.",
+  "take": 0,
+  "hash": "8127e1125f66fec5"
+ }
+}

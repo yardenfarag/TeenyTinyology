@@ -1,0 +1,2 @@
+# Pass 3 (e019, MP4 of 14:40): check of the pass 2 fixes by the coordinator, not a full independent judge
+Looked at picture strips from the MP4. Curl: no panel between the legs, tail stays in the burrow. Climb-out: one continuous move, no jump. Last scene: face clear of the app buttons. Opening label now says "A squirrel, six months without food". Gaps no longer glow gold while open. 0 errors, 5 accepted warnings. Audio not heard by anyone.

@@ -612,7 +612,7 @@ def build(style_name):
             if k >= 1:
                 moth(c, tx_, ty_, MOTH * 2.4, t, i, legs=False)
         c.restore()
-        label(c, "nobody knows if it's ever the same one", CX, TOP_LABEL_Y, window(t, SL - 0.4, MO0 + 0.1, 0.3, 0.05), size=38)
+        label(c, "nobody knows if it's ever the same one", CX, TOP_LABEL_Y, window(t, SL - 0.7, MO0 + 0.1, 0.3, 0.05), size=38)
 
     tl.add(s_up, UP0, MO0 + 0.1, transition="cut")
 
