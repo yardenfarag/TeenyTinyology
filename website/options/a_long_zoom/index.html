@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TeenyTinyology: the long zoom</title>
+<link rel="stylesheet" href="../shared/base.css">
+<style>
+body{background:#070912;color:#f6ecd9;font:18px/1.6 Nunito,sans-serif}
+h1,h2,h3{font-family:Outfit,sans-serif;letter-spacing:-.035em;line-height:1;margin:0;text-wrap:balance}
+header{position:fixed;z-index:20;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:14px clamp(18px,4vw,56px)}
+header nav{display:flex;gap:28px;font-weight:700}
+header nav a{text-decoration:none;min-height:44px;display:flex;align-items:center;text-shadow:0 1px 12px #000}
+.zoom{position:relative}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#070912}
+.layer{position:absolute;inset:0;will-change:transform,opacity;transform-origin:0 0}
+.layer>svg{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
+#out::before,#out::after{content:"";position:absolute;z-index:6;left:0;right:0;height:38vh;pointer-events:none}
+#out::before{top:0;background:linear-gradient(#05070f,#05070f00)}#out::after{bottom:0;height:22vh;background:linear-gradient(#07091200,#070912)}
+.say{position:absolute;z-index:5;left:50%;width:min(900px,88vw);transform:translateX(-50%);text-align:center;pointer-events:none;will-change:opacity,transform}
+.say h1{font-size:clamp(44px,6.6vw,104px);font-weight:600}
+.say h2{font-size:clamp(38px,5.2vw,78px);font-weight:600;text-shadow:0 2px 30px #0008}
+.say p{margin:.8em auto 0;max-width:35em;font-size:clamp(17px,1.5vw,21px);text-shadow:0 1px 14px #000a}
+.say.top{top:max(88px,11vh)}.say.low{bottom:max(40px,6vh)}
+.say button{pointer-events:auto;margin-top:18px;min-height:48px;padding:0 26px;border-radius:30px;background:#f6ecd9;color:#14121c;font-weight:800;transition:transform .25s}
+.say button:hover{transform:scale(1.05)}
+.depth{position:absolute;z-index:8;right:clamp(14px,3vw,44px);top:50%;height:46vh;transform:translateY(-50%);width:2px;background:#fff3;border-radius:2px}
+.depth i{position:absolute;left:-7px;width:16px;height:16px;border-radius:50%;background:#f2b84b;box-shadow:0 0 22px #f2b84b;margin-top:-8px}
+.depth span{position:absolute;right:20px;white-space:nowrap;transform:translateY(-50%);font-size:15px;font-weight:700;opacity:.5;transition:opacity .3s;text-shadow:0 1px 8px #000}
+.depth span.on{opacity:1}
+.cell img{transition:transform .4s cubic-bezier(.2,1.5,.4,1)}
+.cell:hover img{transform:scale(1.14) rotate(-3deg)}
+@media(max-width:760px){.depth span{display:none}header nav a:first-child{display:none}}
+
+.guide{position:relative;background:#070912;padding:clamp(90px,14vw,190px) clamp(18px,5vw,80px) 90px}
+.guide h2{font-size:clamp(44px,8vw,124px);font-weight:600;text-align:center}
+.seek{display:flex;justify-content:center;margin:42px 0 60px}
+.seek input{width:min(560px,100%);height:64px;border-radius:34px;border:2px solid #f6ecd955;background:#11152a;padding:0 28px;font-size:19px;text-align:center}
+.seek input::placeholder{color:#f6ecd9b0}
+.rows{max-width:1180px;margin:auto;list-style:none;padding:0}
+.rows button{width:100%;display:grid;grid-template-columns:minmax(0,1fr) 190px minmax(0,1fr);align-items:center;gap:24px;padding:10px 0;min-height:112px;text-align:left;position:relative}
+.rows li{border-top:1px solid #f6ecd92e}.rows li:last-child{border-bottom:1px solid #f6ecd92e}
+.rows strong{font:600 clamp(30px,5vw,68px)/1 Outfit;letter-spacing:-.04em;transition:color .25s,transform .35s cubic-bezier(.2,1.4,.4,1);text-align:right}
+.rows span{font-size:18px}
+.rows .pic{height:96px;display:grid;place-items:center;transition:transform .45s cubic-bezier(.2,1.5,.4,1)}
+.rows img{max-height:96px;width:auto;height:auto;max-width:170px;object-fit:contain}
+.rows button:hover strong,.rows button:focus-visible strong{color:var(--h);transform:translateX(-10px)}
+.rows button:hover .pic,.rows button:focus-visible .pic{transform:scale(1.55)}
+.none{text-align:center}
+@media(max-width:640px){.rows button{grid-template-columns:104px minmax(0,1fr);gap:2px 18px;padding:14px 0}.rows .pic{grid-row:1/3;grid-column:1;height:80px}.rows img{max-height:78px;max-width:100px}.rows strong{text-align:left;align-self:end}.rows span{align-self:start;font-size:16px}.rows .pic{align-self:center}.rows button:hover .pic{transform:scale(1.1)}}
+dialog{border:0;padding:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;background:radial-gradient(circle at 50% 22%,color-mix(in srgb,var(--h) 30%,#0b0d18),#070912 62%);color:#f6ecd9;overflow:auto}
+dialog::backdrop{background:#070912}
+dialog[open]{animation:in .55s cubic-bezier(.2,.9,.3,1)}
+@keyframes in{from{clip-path:circle(0 at 50% 30%)}to{clip-path:circle(150% at 50% 30%)}}
+.inner{width:min(720px,90vw);margin:auto;padding:76px 0 90px;text-align:center}
+.inner>img{height:min(38vh,360px);width:auto;max-width:100%;object-fit:contain;margin:0 auto 26px;filter:drop-shadow(0 0 50px color-mix(in srgb,var(--h) 45%,transparent))}
+.inner h2{font-size:clamp(60px,11vw,140px);font-weight:600;color:var(--h)}
+.what{font-size:22px;font-weight:700}.what i{font-weight:400;display:block;font-size:17px;opacity:.8}
+.inner p{font-size:19px}
+dl{display:flex;gap:18px 50px;justify-content:center;flex-wrap:wrap;margin:34px 0}dt{opacity:.75;font-size:16px}dd{margin:0;font-weight:800;font-size:19px;max-width:20em}
+figure{margin:40px 0 0}video{width:min(320px,80vw);aspect-ratio:9/16;border-radius:22px;margin:auto;display:block;background:#000}figcaption{margin-top:14px;font-weight:700}
+.shut{position:fixed;z-index:3;right:22px;top:18px;width:52px;height:52px;border-radius:50%;background:#f6ecd9;color:#14121c;font-size:26px;line-height:1}
+footer{text-align:center;padding:30px 20px 60px;background:#070912}
+</style>
+</head>
+<body>
+<header><a class="logo" href="#top" aria-label="TeenyTinyology, back to the top">teeny tiny ology</a><nav><a href="#out">Back out again</a><a href="#guide">All creatures</a></nav></header>
+<main id="top">
+  <section class="zoom" id="in" style="height:980vh" aria-label="A zoom from the hills down to single cells"><div class="stage"></div></section>
+  <section class="zoom" id="out" style="height:620vh" aria-label="A zoom from one single cell out to the Great Pyramid"><div class="stage"></div></section>
+  <section class="guide" id="guide">
+    <h2>Everyone we met</h2>
+    <div class="seek"><label class="sr" for="q">Find a creature</label><input id="q" type="search" placeholder="Try cat, moss or bacteria" autocomplete="off"></div>
+    <ul class="rows"></ul><p class="none" hidden>Nobody by that name yet.</p>
+  </section>
+</main>
+<footer><a class="logo" href="#top" aria-label="Back to the top">teeny tiny ology</a></footer>
+<dialog aria-label="Creature profile"><button class="shut" aria-label="Close">×</button><div class="inner"></div></dialog>
+<script src="../shared/data.js"></script>
+<script>
+{
+/* ---------- little drawing helpers ---------- */
+let seed = 7; const R = (a = 0, b = 1) => { seed = (seed * 16807) % 2147483647; return a + (b - a) * (seed / 2147483647); };
+const many = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join("");
+const INK = "#1a0f0c";
+const img = (id, x, y, w, h) => `<image href="${art(id)}" x="${x}" y="${y}" width="${w}" height="${h}"/>`;
+const strand = (x, y, len, lean, w, fill, ink = INK) => {            // one tapering hair, rooted at (x, y)
+  const tx = x + lean, ty = y - len, mx = x + lean * .25, my = y - len * .55;
+  return `<path d="M${x - w} ${y}Q${mx - w * .8} ${my} ${tx} ${ty}Q${mx + w * .9} ${my} ${x + w} ${y}Z" fill="${fill}" stroke="${ink}" stroke-width="2.5"/>`;
+};
+const svg = inner => `<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${inner}</svg>`;
+const stars = n => many(n, () => `<circle cx="${R(-100, 1700)}" cy="${R(-600, 560)}" r="${R(.7, 2.6)}" fill="#fff3d4" opacity="${R(.25, .95)}"/>`);
+
+/* ---------- the way in: each scene sits inside one point ("at") of the scene before it ---------- */
+const hills = svg(`
+  <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#090c22"/><stop offset=".55" stop-color="#1d2452"/><stop offset="1" stop-color="#5b4a7c"/></linearGradient>
+  <radialGradient id="moonglow"><stop offset="0" stop-color="#ffeec2" stop-opacity=".55"/><stop offset="1" stop-color="#ffeec2" stop-opacity="0"/></radialGradient>
+  <radialGradient id="lit"><stop offset="0" stop-color="#ffcf6b" stop-opacity=".9"/><stop offset="1" stop-color="#ffcf6b" stop-opacity="0"/></radialGradient></defs>
+  <rect x="-700" y="-800" width="3000" height="2600" fill="#090c22"/><rect x="-700" y="-300" width="3000" height="1150" fill="url(#sky)"/>${stars(260)}
+  <circle cx="1080" cy="470" r="230" fill="url(#moonglow)"/><circle cx="1080" cy="470" r="62" fill="#fff0c9"/><circle cx="1062" cy="454" r="11" fill="#ecd9a6"/><circle cx="1098" cy="488" r="16" fill="#ecd9a6"/><circle cx="1094" cy="446" r="7" fill="#ecd9a6"/>
+  <path d="M-200 640Q160 500 470 610T1060 590T1800 540V1800H-200Z" fill="#332d63"/><path d="M-200 700Q210 590 620 690T1280 660T1800 650V1800H-200Z" fill="#221f4c"/>
+  ${many(34, i => { const x = -80 + i * 54 + R(-14, 14), h = R(60, 130), y = 735 + 22 * Math.sin(i * .8); return `<path d="M${x} ${y - h}L${x + 25} ${y}H${x - 25}Z" fill="#17163a"/>`; })}
+  <path d="M-200 760Q300 690 800 735T1800 720V1800H-200Z" fill="#121332"/>
+  <circle cx="800" cy="700" r="190" fill="url(#lit)" opacity=".5"/>
+  <g stroke="${INK}" stroke-width="5" stroke-linejoin="round"><path d="M856 590v-64h34v96Z" fill="#4c3346"/><path d="M700 650h200v110H700Z" fill="#6b4453"/><path d="M676 656 800 560l124 96Z" fill="#37264a"/>
+  <rect x="768" y="672" width="64" height="56" rx="4" fill="#ffd27a"/><path d="M800 672v56M768 700h64" stroke-width="4"/><path d="M860 760v-70h28v70" fill="#37264a"/></g>
+  <path d="M-200 790Q420 745 800 762T1800 780V1800H-200Z" fill="#0b0c22"/>
+  ${many(60, i => `<path d="M${-60 + i * 29 + R(-8, 8)} 812q${R(-10, 10)} -22 ${R(-16, 16)} -${R(24, 52)}" stroke="#0b0c22" stroke-width="6" fill="none"/>`)}`);
+
+const room = svg(`
+  <defs><linearGradient id="wall" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#26305f"/><stop offset="1" stop-color="#131634"/></linearGradient>
+  <linearGradient id="beam" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bcd0ff" stop-opacity=".42"/><stop offset="1" stop-color="#bcd0ff" stop-opacity="0"/></linearGradient>
+  <radialGradient id="lamp"><stop offset="0" stop-color="#ffbf66" stop-opacity=".6"/><stop offset="1" stop-color="#ffbf66" stop-opacity="0"/></radialGradient></defs>
+  <rect x="-700" y="-800" width="3000" height="1500" fill="url(#wall)"/>
+  ${many(22, i => `<path d="M${-160 + i * 92} -800V690" stroke="#ffffff0b" stroke-width="20"/>`)}
+  <rect x="-700" y="668" width="3000" height="26" fill="#39427a"/><rect x="-700" y="694" width="3000" height="1200" fill="#2a1c33"/>
+  ${many(9, i => `<path d="M-200 ${726 + i * i * 9 + i * 16}H1800" stroke="#180f22" stroke-width="4"/>`)}
+  <g stroke="${INK}" stroke-width="7"><path d="M150 490V250a130 130 0 0 1 260 0v240Z" fill="#0f1536"/><circle cx="315" cy="245" r="40" fill="#fff0c9" stroke="none"/><path d="M280 120v370M150 310h260" stroke="#4b5496" stroke-width="13"/><path d="M150 490V250a130 130 0 0 1 260 0v240Z" fill="none" stroke="#4b5496" stroke-width="18"/><rect x="120" y="488" width="320" height="24" rx="6" fill="#4b5496"/></g>
+  <path d="M165 130 410 130 1200 1000H520Z" fill="url(#beam)"/>
+  <circle cx="1330" cy="380" r="430" fill="url(#lamp)"/>
+  <g stroke="${INK}" stroke-width="6" stroke-linejoin="round"><path d="M1330 420v270" stroke="#7a5334" stroke-width="13"/><path d="M1262 300h136l44 130h-224Z" fill="#ffc877"/><ellipse cx="1330" cy="694" rx="74" ry="14" fill="#7a5334"/></g>
+  <ellipse cx="800" cy="806" rx="600" ry="86" fill="#7c3140"/><ellipse cx="800" cy="806" rx="560" ry="72" fill="none" stroke="#d59a63" stroke-width="5" stroke-dasharray="16 12"/>
+  <path d="M400 706Q400 806 800 812T1200 706Z" fill="#1d5556" stroke="${INK}" stroke-width="6"/><ellipse cx="800" cy="704" rx="402" ry="66" fill="#2f7a75" stroke="${INK}" stroke-width="6"/><ellipse cx="800" cy="702" rx="378" ry="54" fill="none" stroke="#e3bf75" stroke-width="5"/>
+  ${img("mochi-asleep", 440, 428, 760, 290)}
+  <g fill="#f6ecd9" font-family="Outfit" font-weight="600" opacity=".6"><text x="1160" y="520" font-size="26">z</text><text x="1186" y="486" font-size="36">z</text><text x="1220" y="440" font-size="48">z</text></g>`);
+
+const FUR = ["#6e3a22", "#8a4b2a", "#a9623a", "#c07a49", "#7b4128", "#d29a68"];
+const fur = svg(`
+  <defs><radialGradient id="furbg" cx=".5" cy=".45" r=".8"><stop offset="0" stop-color="#7c4327"/><stop offset=".6" stop-color="#3a1b14"/><stop offset="1" stop-color="#170a0b"/></radialGradient><linearGradient id="dim" x1="0" y1="0" x2="0" y2="1"><stop offset=".55" stop-color="#170a0b" stop-opacity=".8"/><stop offset="1" stop-color="#170a0b" stop-opacity="0"/></linearGradient></defs>
+  <rect x="-700" y="-800" width="3000" height="2600" fill="#170a0b"/><rect x="-700" y="-500" width="3000" height="1900" fill="url(#furbg)"/>
+  ${many(70, i => strand(-150 + i * 28, 1250, R(1100, 1750), R(120, 420), R(8, 18), FUR[i % 2], "#2a120d"))}
+  ${many(40, i => strand(-150 + i * 46, 1150, R(620, 1050), R(120, 320), R(14, 26), FUR[1 + i % 3]))}
+  <rect x="-700" y="-800" width="3000" height="1500" fill="url(#dim)"/>
+  ${img("pip", 560, 350, 480, 361)}
+  ${many(30, i => strand(-160 + i * 66, 1500, R(720, 880), R(40, 220), R(22, 34), FUR[2 + i % 4]))}`);
+
+const inside = svg(`
+  <defs><radialGradient id="amber" cx=".5" cy=".48" r=".62"><stop offset="0" stop-color="#ffb94d"/><stop offset=".32" stop-color="#c9591f"/><stop offset=".7" stop-color="#5d1a14"/><stop offset="1" stop-color="#1d070b"/></radialGradient></defs>
+  <rect x="-700" y="-800" width="3000" height="2600" fill="#1d070b"/><rect x="-700" y="-500" width="3000" height="1900" fill="url(#amber)"/>
+  ${many(7, i => `<path d="M${-260 + i * 24} ${-500}Q${90 + i * 54} 450 ${-260 + i * 24} 1500" fill="none" stroke="#ffb06a" stroke-opacity="${.32 - i * .035}" stroke-width="${46 - i * 5}"/><path d="M${1860 - i * 24} -500Q${1510 - i * 54} 450 ${1860 - i * 24} 1500" fill="none" stroke="#ffb06a" stroke-opacity="${.32 - i * .035}" stroke-width="${46 - i * 5}"/>`)}
+  ${many(46, () => { const a = R(0, 6.28), d = R(330, 900), r = R(12, 58), x = 800 + Math.cos(a) * d * 1.15, y = 450 + Math.sin(a) * d * .8; return `<circle cx="${x}" cy="${y}" r="${r}" fill="#ffcf82" fill-opacity=".14" stroke="#ffdf9f" stroke-opacity=".4" stroke-width="3"/><circle cx="${x + r * .2}" cy="${y - r * .1}" r="${r * .3}" fill="#7c2416" fill-opacity=".55"/>`; })}
+  ${img("noodle-young", 530, 90, 540, 548)}`);
+
+const cells = svg(`
+  <defs><radialGradient id="deep" cx=".5" cy=".5" r=".7"><stop offset="0" stop-color="#0f4a4c"/><stop offset=".5" stop-color="#0a2230"/><stop offset="1" stop-color="#05070f"/></radialGradient></defs>
+  <rect x="-700" y="-800" width="3000" height="2600" fill="#05070f"/><rect x="-700" y="-450" width="3000" height="1800" fill="url(#deep)"/>
+  ${many(120, () => `<ellipse cx="${R(-100, 1700)}" cy="${R(-400, 1300)}" rx="${R(3, 15)}" ry="${R(2, 6)}" transform="rotate(${R(0, 180)} 800 450)" fill="#8ff5e2" opacity="${R(.06, .34)}"/>`)}`);
+
+/* ---------- the way back out, listed from the outside in ---------- */
+const pyramid = svg(`
+  <defs><linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#120d2c"/><stop offset=".6" stop-color="#5a2b5c"/><stop offset="1" stop-color="#e0764a"/></linearGradient>
+  <linearGradient id="face" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e79a5d"/><stop offset="1" stop-color="#8d4b45"/></linearGradient></defs>
+  <rect x="-700" y="-800" width="3000" height="2600" fill="#120d2c"/><rect x="-700" y="-260" width="3000" height="960" fill="url(#dusk)"/>${stars(170)}
+  <path d="M-200 650Q300 590 800 640T1800 610V1800H-200Z" fill="#a3543f"/>
+  <path d="M760 330 1150 720H950Z" fill="#5e3040" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/><path d="M760 330 950 720H340Z" fill="url(#face)" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/>
+  ${many(15, i => { const t = (i + 1) / 16, y = 330 + 390 * t, l = 760 - 420 * t, r = 760 + 190 * t, n = 3 + i; return `<path d="M${l} ${y}H${r}" stroke="#4a2024" stroke-width="3" opacity=".75"/>${many(n, k => `<path d="M${l + (r - l) * (k + (i % 2 ? .5 : .9)) / n} ${y}v${-390 / 16}" stroke="#4a2024" stroke-width="2.5" opacity=".6"/>`)}`; })}
+  ${many(60, () => { const t = R(.25, 1), y = 330 + 390 * t; return `<circle cx="${760 - 420 * t + 610 * t * R(.06, .94)}" cy="${y - 8}" r="${R(1.6, 3.4)}" fill="#ffe3b0" opacity=".65"/>`; })}
+  <path d="M-200 735Q340 685 820 720T1800 700V1800H-200Z" fill="#6a3036"/><path d="M-200 825Q500 755 1000 810T1800 785V1800H-200Z" fill="#35182b"/>
+  ${img("pancake", 800, 520, 350, 289)}`);
+
+const disc = (x, y, r, a = 0, side = false) => side                  // a flat, coin-like shell: face-on, or a thin lens from the side
+  ? `<g transform="translate(${x} ${y}) rotate(${a})"><path d="M${-r} 0Q0 ${-r * .42} ${r} 0Q0 ${r * .42} ${-r} 0Z" fill="#f0d3a0" stroke="#6b3d2a" stroke-width="3.5"/><path d="M${-r * .8} 0Q0 ${-r * .2} ${r * .8} 0M${-r * .8} 0Q0 ${r * .2} ${r * .8} 0" fill="none" stroke="#a36f48" stroke-width="2"/></g>`
+  : `<g transform="translate(${x} ${y}) rotate(${a})"><circle r="${r}" fill="#f3dcae" stroke="#6b3d2a" stroke-width="3.5"/>${many(16, k => `<path d="M0 0Q${r * .5 * Math.cos(k * .3927 + .3)} ${r * .5 * Math.sin(k * .3927 + .3)} ${r * .94 * Math.cos(k * .3927)} ${r * .94 * Math.sin(k * .3927)}" fill="none" stroke="#b98a5b" stroke-width="1.8" opacity=".75"/>`)}</g>`;
+const stone = svg(`
+  <defs><radialGradient id="shade" cx=".5" cy=".5" r=".7"><stop offset=".15" stop-color="#1b0a12" stop-opacity="0"/><stop offset="1" stop-color="#1b0a12" stop-opacity=".92"/></radialGradient><linearGradient id="dim2" x1="0" y1="0" x2="0" y2="1"><stop offset=".6" stop-color="#1b0a12" stop-opacity=".86"/><stop offset="1" stop-color="#1b0a12" stop-opacity="0"/></linearGradient></defs>
+  <rect x="-700" y="-800" width="3000" height="2600" fill="#b0714a"/>
+  ${many(26, i => `<path d="M-200 ${-780 + i * 92}Q500 ${-810 + i * 92 + R(-24, 24)} 1800 ${-780 + i * 92}v46Q600 ${-740 + i * 92} -200 ${-734 + i * 92}Z" fill="#8f5238" opacity="${R(.2, .5)}"/>`)}
+  ${many(190, () => { let x = R(-100, 1700), y = R(-650, 1500); if (Math.hypot(x - 800, y - 560) < 200) x += 420; return disc(x, y, R(24, 78), R(-40, 40), R() > .52); })}
+  <circle cx="800" cy="560" r="138" fill="#2a1016" opacity=".5"/>${disc(800, 560, 112)}<rect x="-700" y="-800" width="3000" height="2600" fill="url(#shade)"/><rect x="-700" y="-800" width="3000" height="1400" fill="url(#dim2)"/>`);
+const sea = svg(`
+  <defs><linearGradient id="warm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a2c4a"/><stop offset=".7" stop-color="#136a74"/><stop offset="1" stop-color="#0d3f50"/></linearGradient></defs>
+  <rect x="-700" y="-800" width="3000" height="2600" fill="#0a2c4a"/><rect x="-700" y="-300" width="3000" height="1150" fill="url(#warm)"/>
+  ${many(6, i => `<path d="M${120 + i * 250} -800l130 0 ${-160} 1700h-210Z" fill="#b7f3e2" opacity="${.05 + (i % 3) * .025}"/>`)}
+  <path d="M-200 690Q300 620 820 680T1800 650V1800H-200Z" fill="#7d6a52"/><path d="M-200 775Q420 710 900 772T1800 745V1800H-200Z" fill="#564a45"/>
+  ${[[180, 750, 44], [330, 820, 60], [1260, 760, 50], [1420, 830, 70], [1120, 850, 46], [500, 860, 42]].map(([x, y, r], i) => disc(x, y, r, 8 * i, i % 2 == 0)).join("")}
+  ${many(9, i => `<path d="M${i < 5 ? 60 + i * 62 : 1260 + (i - 5) * 78} 760q${R(-50, 50)} -120 ${R(-20, 20)} -${R(210, 360)}" fill="none" stroke="#0c4a4b" stroke-width="20" stroke-linecap="round"/>`)}
+  <circle cx="800" cy="610" r="260" fill="#0a2c4a" opacity=".45"/>${img("penny", 540, 370, 520, 485)}`);
+
+const IN = [
+  { html: hills, at: [800, 700], say: `<h1>The tiny creatures living among us</h1><p>Scroll to go closer.</p>`, pos: "top", size: "Hills" },
+  { html: room, at: [735, 492], say: `<h2>One sleepy cat</h2><p>This is Mochi. She looks like she's alone.</p>`, pos: "top", size: "A cat" },
+  { html: fur, at: [735, 540], say: `<h2>Pip lives in her fur</h2><p>He's a flea, and he isn't alone either.</p>`, pos: "top", size: "A flea", who: "pip" },
+  { html: inside, at: [800, 364], say: `<h2>Inside Pip, a young tapeworm waits</h2><p>She grows up in cats and dogs. If Mochi licks her fur and swallows Pip, Noodle goes along.</p>`, pos: "low", size: "Inside a flea", who: "noodle" },
+  { html: cells, say: `<h2>Some lives are one single cell</h2><p>They live in cats, between a dog's toes, in cows, squirrels and squid. Choose one to meet it.</p>`, pos: "top", size: "A single cell", cells: true },
+];
+const OUT = [
+  { html: pyramid, at: [700, 600], say: `<h2>The Great Pyramid is full of tiny seashells</h2><p>People cut the stone into more than two million blocks.</p>`, pos: "top", size: "A pyramid" },
+  { html: stone, at: [800, 560], say: `<h2>Millions of shells turned to stone</h2><p>Penny's shell stayed behind. So did millions of others, and slowly they pressed together.</p>`, pos: "top", size: "A stone block" },
+  { html: sea, say: `<h2>Penny is one single cell, too</h2><p>About fifty million years ago, she lived on a warm sea floor. She was as wide as a coin.</p>`, pos: "top", size: "A coin", who: "penny" },
+];
+
+/* ---------- the zoom ---------- */
+const K = 9, ss = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
+const all = [];
+function build(section, scenes, outward) {
+  const stage = section.querySelector(".stage");
+  scenes.forEach(s => {
+    s.el = document.createElement("div"); s.el.className = "layer"; s.el.innerHTML = s.html; stage.append(s.el);
+    s.svg = s.el.querySelector("svg");
+    if (s.cells) ["cashew", "twinkle", "nacho", "pesto", "popcorn"].forEach(id => {
+      const c = byId(id), b = document.createElement("button"); b.className = "cell"; b.setAttribute("aria-label", `Meet ${c.name}, ${c.what}`); b.dataset.who = id;
+      b.innerHTML = `<img src="${art(id)}" alt="">`; s.el.append(b);
+    });
+    s.text = document.createElement("div"); s.text.className = `say ${s.pos}`; s.text.innerHTML = s.say + (s.who ? `<button data-who="${s.who}">Meet ${byId(s.who).name}</button>` : ""); stage.append(s.text);
+  });
+  const order = outward ? [...scenes].reverse() : scenes;
+  const d = document.createElement("div"); d.className = "depth"; d.setAttribute("aria-hidden", "true");
+  d.innerHTML = order.map((s, i) => `<span style="top:${i / (order.length - 1) * 100}%">${s.size}</span>`).join("") + "<i></i>"; stage.append(d);
+  all.push({ section, stage, scenes, outward, dot: d.querySelector("i"), marks: [...d.querySelectorAll("span")], z: null });
+}
+build(document.querySelector("#in"), IN, false);
+build(document.querySelector("#out"), OUT, true);
+
+let W, H, map;
+function size() {
+  W = document.documentElement.clientWidth; H = all[0].stage.clientHeight;
+  const tall = W / H < .85, vb = tall ? [430, -330, 740, 1560] : [0, 0, 1600, 900];
+  const k = Math.max(W / vb[2], H / vb[3]); map = (x, y) => [(x - vb[0] - vb[2] / 2) * k + W / 2, (y - vb[1] - vb[3] / 2) * k + H / 2];
+  all.forEach(a => { a.z = null; a.scenes.forEach(s => s.svg.setAttribute("viewBox", vb.join(" "))); });
+  const spots = tall ? [[26, 46, 40], [68, 54, 70], [30, 66, 44], [66, 77, 52], [28, 88, 42]] : [[16, 50, 20], [50, 70, 32], [82, 50, 21], [20, 83, 24], [80, 83, 19]];
+  document.querySelectorAll(".cell").forEach((b, i) => { const [x, y, w] = spots[i]; b.style.cssText = `position:absolute;left:${x}%;top:${y}%;width:${w}vw;translate:-50% -50%`; });
+}
+function place(a) {
+  const r = a.section.getBoundingClientRect(); if (a.z !== null && (r.bottom < -50 || r.top > innerHeight + 50)) return;
+  const n = a.scenes.length - 1, p = Math.min(1, Math.max(0, -r.top / (r.height - H))) * (n + .55);      // the last scene rests for a while
+  const seg = Math.min(n, Math.floor(p)), flow = seg + (seg < n ? ss(.34, 1, p - seg) : 0), z = a.outward ? n - flow : flow;
+  if (z === a.z) return; a.z = z;
+  a.scenes.forEach((s, i) => {
+    const d = z - i, st = s.el.style;
+    if (d <= -1 || d >= 1) st.visibility = "hidden";
+    else {
+      st.visibility = "visible";
+      if (d >= 0) {                                   // we are inside this scene, moving towards its point
+        const [px, py] = s.at ? map(...s.at) : [W / 2, H / 2], k = K ** d, m = (1 - K ** -d) / (1 - 1 / K);
+        st.transform = `translate(${px + (W / 2 - px) * m - px * k}px,${py + (H / 2 - py) * m - py * k}px) scale(${k})`;
+        st.opacity = 1 - ss(.62, .97, d); st.clipPath = "none"; st.zIndex = 1;
+      } else {                                        // the next scene, growing out of that point
+        const [px, py] = map(...a.scenes[i - 1].at), k = K ** d, e = d + 1, m = (1 - K ** -e) / (1 - 1 / K);
+        st.transform = `translate(${px + (W / 2 - px) * m - W / 2 * k}px,${py + (H / 2 - py) * m - H / 2 * k}px) scale(${k})`;
+        st.opacity = ss(.02, .4, e); st.zIndex = 2;
+        const g = ss(.45, 1, e), small = Math.min(W, H) * .47; st.clipPath = `ellipse(${small + (W * .74 - small) * g}px ${small + (H * .74 - small) * g}px at 50% 50%)`;
+      }
+    }
+    const o = 1 - ss(.06, .3, Math.abs(d)); s.text.style.opacity = o; s.text.style.visibility = o > .02 ? "visible" : "hidden"; s.text.style.transform = `translateX(-50%) scale(${1 + d * .5})`;
+  });
+  a.dot.style.top = flow / n * 100 + "%"; a.marks.forEach((m, i) => m.classList.toggle("on", Math.round(flow) === i));
+}
+const draw = () => { all.forEach(place); requestAnimationFrame(draw); };
+size(); addEventListener("resize", size); draw();
+
+/* ---------- the list, search and profiles ---------- */
+const list = document.querySelector(".rows"), box = document.querySelector("dialog");
+list.innerHTML = CREATURES.map(c => `<li><button style="--h:${c.hue}" data-who="${c.id}"><strong>${c.name}</strong><span class="pic"><img src="${art(c.id)}" width="${c.w}" height="${c.h}" loading="lazy" alt=""></span><span>${cap(c.what)}</span></button></li>`).join("");
+document.querySelector("#q").addEventListener("input", e => {
+  let n = 0; [...list.children].forEach((li, i) => { const ok = matches(CREATURES[i], e.target.value); li.hidden = !ok; n += ok; });
+  document.querySelector(".none").hidden = n > 0;
+});
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-who]"); if (!b) return; const c = byId(b.dataset.who);
+  box.style.setProperty("--h", c.hue); box.querySelector(".inner").innerHTML = `<img src="${art(c.id)}" width="${c.w}" height="${c.h}" alt="">` + bio(c); box.showModal(); box.scrollTop = 0;
+});
+box.addEventListener("close", () => box.querySelector("video")?.pause());
+document.querySelector(".shut").addEventListener("click", () => box.close());
+}
+</script>
+</body>
+</html>

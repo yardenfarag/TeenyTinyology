@@ -1,0 +1,17 @@
+# e032: notes for the shared docs and engine (nothing shared was edited)
+- **Blurring a see-through picture in 8 bits leaves pale outlines** round every soft blob. `scenery._blur` here works in floats, adds fixed grain and keeps colour <= alpha. A candidate for `engine/kit.py` (no scipy needed).
+- **Green things need water that is not green**: the first pond was tea-green and the green eggs sank into it. A blue-green pond made frame 0 readable at once.
+- **A zoom from a body to one cell in one shot**: one exponential zoom factor drives both pictures; the cell sheet is drawn at `size = final * z / z_end` and fades in over the skin while both grow at the same speed. The sheet must reach past the corners before it is solid.
+- **Small round things in front of a face**: keep the near wall of an egg free in the middle (radius 0.78), or an alga sits on the baby's eye.
+- **Fading a leg into a body needs a round top**: a flat limb end shows as a square corner in some strides only. Look at all eight frames of a walk.
+- **Toes that must be countable**: when the foot is far behind, one toe hides under the shin. Turn the foot back a little with the leg.
+- **A picture that opens on a card must not open empty**: let the first pictures start popping in before the cut.
+- **Caption pieces**: a "|" may sit in an odd place in the sentence if it buys 0.9 s; the voice never sees it.
+- **A colour that carries the story may not be used for anything else**: a soft dark-green dimming on clear eggs said "these have algae" before the algae came. Dim with the colour of the water.
+- **"Fewer hatch" needs emptied eggs, counted**: every baby leaves one egg, that egg empties, and the ones that did not make it stay as still cream dots. Fading them away reads as "they left".
+- **A named character needs a last scene**: Matcha vanished after the middle, and a worried alga that is not her was taken for her. One wordless shot (she leads the others out) closes her story.
+- **Let what is leaving go another way than the hero**: a cloud that follows her path reads as "she takes it along".
+- **Animal and eggs in one shot are a ruler**: she is about twice as long as her lump of eggs.
+- **Ground in a night shot must not have the water's colour**: brown ground, blue pond.
+- **To make the sun come out, take the light away first**: a dull second before the word does more than extra beams.
+- **`engine.ep look` frames cannot show a frozen hold**: one slow push-in, a roll and a wobble cure a lone dot in a circle.

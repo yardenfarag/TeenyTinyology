@@ -1,0 +1,29 @@
+# E033 facts (species: *Upupa epops*, Eurasian hoopoe; bacterium *Enterococcus faecalis*)
+Read in full or in the authors' own abstract, except where the source column says "press". The full text of the two 2014 papers was
+NOT opened (the Granada repository blocks automated readers, the journal is paid): their abstracts were read word for word.
+
+| # | Claim | Source | Hedge / limit |
+|---|---|---|---|
+| 1 | The female paints the eggs: she takes the oil with her beak and smears it on the eggs and on the bare belly skin | Martínez-García 2015 abstract, PMID 26078039 ("Using the beak, females collect ... smear it directly on the eggshells and brood patch"); filmed: Martín-Vivaldi 2014 abstract, PMID 24786478 | "beautiful" is our opinion |
+| 2 | Probes the ground for insects with a long beak; crest usually flat, opened on landing or when excited; flight like a giant butterfly | https://en.wikipedia.org/wiki/Eurasian_hoopoe ; Encyclopedia.com "Hoopoes" (search summary); discoverwildlife.com hoopoe facts | crest only opens at moments: never permanently up |
+| 3 | Nests in holes in trees or walls, often the same hole again; 5-10 eggs, February to July; only she sits on them, 16-17 days | review 2026, PMC13130528 | Spanish and Swiss birds |
+| 4 | Shells have pores, many wide enough for bacteria | Univ. of Georgia Extension 2004 (via search; hen's egg, about 8,000 pores) | "can get in", not "do"; no number on screen |
+| 5 | Eggs pale, milky blue or bluish-grey when laid, greenish brown later; she starts with the first or second egg, even colour a few days after laying ends | Soler 2014 abstract, PMID 25011415; PMC8097196 | say "soon"; draw blue leaning to grey, never bright blue |
+| 6 | Most birds have an oil gland above the tail, for feather care | PMC13130528 (waterproofs and keeps the feathers in order) | "most": some birds have none. Narration says "pouch", label may say "oil gland" |
+| 7 | Dark, smelly oil only in nesting females and chicks; males and birds that are not nesting have white oil | PMC13130528; Soler 2008 abstract, Functional Ecology, doi 10.1111/j.1365-2435.2008.01448.x | draw a male's oil white if shown |
+| 8 | Smells like rotten meat | Royal Veterinary College hoopoe care sheet, Dec 2024 (via search); Audubon "The Hoopoe" | a comparison, not chemistry |
+| 9 | Bacteria make most of the smelly chemicals: with antibiotics, most were gone | Martín-Vivaldi 2010 abstract, PMC2842625 | tested in CHICKS; authors: the chemicals are "probably" behind the smell, so "most of" |
+| 10 | *Enterococcus* from the oil make substances that kill or stop other bacteria | Soler 2008 abstract; PMC13130528 (*E. faecalis*, *E. faecium*) | "some, like Cheddar". Newer gene counts show OTHER kinds are more common in the oil: never say the oil is mostly Cheddar's kind |
+| 11 | The smelly chemicals stop bacteria too (lab) | Martín-Vivaldi 2010 abstract ("All volatiles detected showed strong antibacterial activity") | possible label only: "in the lab" |
+| 12 | Tiny pits in the shell fill with the oil | Martín-Vivaldi 2014 abstract ("crypts"); about a third of the surface: African Birdlife summary (press); about 90% full by hatching: National Geographic (press) | say "dents"; they are NOT the openings of row 4. Never say "no other bird has them" |
+| 13 | Oil kept away: eggs stayed bluish grey | Soler 2014 abstract; eggs in an incubator smeared by hand changed colour | the females wore a small tube that led the oil away |
+| 14 | Oil kept away: more bacteria got through the shells | Martín-Vivaldi 2014 abstract ("higher permeability of eggshells by several groups of bacteria") | "several groups", not all |
+| 15 | Substances broken down (a protein-cutting powder added to nests): more bacteria grew and more eggs failed to hatch; no such effect in starlings | Soler 2008 abstract | an earlier, separate test. "broke down the germ-killers" is what the powder was for |
+| 16 | How much the paint helps is open. On screen: "in one test, as many hatched without the oil" | National Geographic (press, E. Yong), https://www.nationalgeographic.com/science/article/the-bird-that-paints-its-eggs-with-bacteria : eggs of females kept from their oil were "just as likely" to hatch, and it "might take a larger study" to see a difference. The paper's abstract (Martín-Vivaldi 2014, doi 10.1111/1365-2656.12243) says it differently: in normal nests more of these bacteria went with more hatching, and that link disappeared without the oil | always "scientists think ... helps". Never "keeps her eggs safe": in the picture two of six germs still get in |
+| 17 | The bacteria feed on the oil and probably on shed skin layers, inside the gland | PMC13130528 fig. 1 | "warm" = inside a bird |
+| 18 | Chicks' glands start working after day 4; part of their bacteria come from the mother | PMC2842625; abstract PMID 29250734 | "some of" |
+| 19 | The brown is oil, not dirt | Soler 2014 abstract (PMID 25011415): eggs kept from the oil stayed bluish grey in the same kind of nest, and eggs in an incubator changed colour when the oil was smeared on them by hand | viewers may object: Wikipedia says the eggs "quickly discolour in the increasingly dirty nest". This test settles it. "alive" = full of living bacteria |
+| 20 | Which bacteria pass from mother to chick | review 2026 (PMC13130528) names other kinds (*Peptoniphilus*, *Helcococcus*) as depending on the mother; a 2014 study that swapped chicks between nests (PMC4249055) found a low mother-to-chick rate for *Enterococcus* | so in the lens several kinds cross, not only Cheddar's |
+
+For the pictures only: 25-32 cm long, wingspan 44-48 cm (Wikipedia); the male feeds her while she sits (PMC8097196). Not in
+the narration: that the smell scares off enemies (widely repeated, no test found), and that the colour tells the male how healthy she is.

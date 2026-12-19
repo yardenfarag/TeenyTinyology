@@ -1,0 +1,22 @@
+# New lessons from e033 (for the coordinator to merge)
+- **A landing needs the flying and the standing drawing to match before the crossfade.** With a different head height and body tilt, the fade shows two birds. Give the flying pose a "settle" that moves head, trunk and neck into the standing shape first.
+- **A neck band ends inside the skull**: let it get narrower there, or its corner sticks out as a little spike when the head is low.
+- **A smear or stain on an animal is clipped to its outline**, or the soft edge paints the air beside it.
+- **When a beak is drawn a second time on top of something** (an egg it touches), repeat the same small idle sway, or the two copies part and show a double line.
+- **An egg drawn very large needs a thinner outline** (`ink`), or it looks like a sticker.
+- **A long beak counts as part of the animal's width**: centre body plus beak, not the body (here the tip reached the edge of the frame).
+- **A test card**: two eggs, two short labels, the result shown as colour (blue against brown). Keep it alive with a slow push-in, germs that keep moving and drops that keep falling.
+- **An orange animal needs a pale, warm room behind it.** Grey wood made her dull, and tan wood of the same brightness swallowed her. Light straw works, with the beam drawn behind her and only a faint one over her.
+- **A light beam stops at the edge of the hole it comes through**, or it cuts a hard wedge across the view outside.
+- **The thumbnail shows the story's action half done**: some eggs brown, one being painted, one still blue.
+- **The star among look-alikes gets a soft light rim** in wide shots (`cheddar.draw(glow=)`), so she can be found on a phone.
+- **On a test card, let the germs travel**: swim in, circle, go through the shell. Germs that only fade in read as a still picture.
+From the judge's first pass:
+- **A thing drawn giant still stands on the floor.** Put its base, shadow and crumbs on the floor line and zoom round that contact point.
+- **A long beak must stay in sight in every frame of a head turn.** While it points at us, draw it after the face. Check turns at 30 frames a second; slower strips hide it.
+- **Nothing outside a round hole may be cut by a straight line.** Only what truly pokes out (beak, food) is drawn outside the rim.
+- **Paint stays on.** Pass the same marks from one scene to the next.
+- **"Helps" is drawn as helps**: most germs are stopped, some get in. Full protection in the picture is an overclaim even when the words are careful.
+- **Landing: legs down early, wings fold over 5-6 frames, then swap drawings in one frame.** A cross-fade shows ghost wings.
+- **Smell**: soft, thick wisps that wave side by side. Thin dark ones with a lean look like grass.
+- **A short label may carry the missing half of a result** ("in one test, as many hatched without the oil") without a new voice line.

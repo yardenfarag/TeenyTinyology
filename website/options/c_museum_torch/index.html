@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TeenyTinyology: the museum after dark</title>
+<link rel="stylesheet" href="../shared/base.css">
+<style>
+:root{--wall:#5c1f2c;--wall2:#49161f;--wood:#4a2a1c;--brass:#d9a441;--paper:#f3e4c4}
+body{background:#1a080c;color:var(--paper);font:18px/1.55 Nunito,sans-serif}
+header{position:fixed;z-index:30;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:14px clamp(18px,3vw,44px)}
+header::before{content:"";position:absolute;z-index:-1;inset:0 0 -34px;background:linear-gradient(#14060af2 45%,#14060a00);pointer-events:none}
+.switch{display:flex;align-items:center;gap:12px;min-height:48px;font-weight:800;text-shadow:0 1px 10px #000}
+.switch i{width:34px;height:50px;border-radius:5px;background:linear-gradient(#f5e2b5,#c08c38);box-shadow:0 3px 12px #000a;position:relative}
+.switch i::after{content:"";position:absolute;left:11px;top:11px;width:12px;height:28px;border-radius:3px;background:linear-gradient(#7b4c1c 50%,#fff3d0 50%);transition:transform .15s}
+.switch[aria-pressed=true] i::after{transform:scaleY(-1)}
+
+.hall{position:relative;min-height:100vh;padding:clamp(80px,11vh,120px) clamp(16px,4vw,70px) 230px;overflow:hidden;background:
+  linear-gradient(#0000 calc(100% - 190px),#2c140f calc(100% - 190px),#2c140f calc(100% - 176px),#6b3d26 calc(100% - 176px),#4a2a1c calc(100% - 60px),#1d0e0b calc(100% - 60px)),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='140'%3E%3Cg fill='none' stroke='%23e8b27a' stroke-opacity='.17' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M60 130V52M60 92q-26-4-30-30 26 2 30 30M60 74q24-4 28-28-24 2-28 28M60 112q22-2 28-22-22-2-28 22'/%3E%3Ccircle cx='60' cy='38' r='11'/%3E%3Cpath d='M0 24q14-12 0-30M120 24q-14-12 0-30M0 64v60M120 64v60'/%3E%3C/g%3E%3C/svg%3E") 0 0/120px 140px,var(--w,var(--wall))}
+.hall.b{--w:#173d3c}.hall.c{--w:#2b2a58}.hall.d{--w:#4d3419}
+.hall>h2,.hall>h1{font:600 clamp(40px,6vw,88px)/1 Lora,serif;letter-spacing:-.03em;text-align:center;margin:0 auto 14px;text-wrap:balance;position:relative;z-index:21;text-shadow:0 2px 24px #0009}
+.hall>h1{font-size:clamp(44px,7.2vw,112px);max-width:11em}
+.lead{text-align:center;max-width:34em;margin:0 auto 54px;font-size:19px;position:relative;z-index:21;text-shadow:0 1px 14px #000a}
+.row{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:clamp(34px,5vw,84px);max-width:1280px;margin:0 auto}
+
+/* an exhibit is always a button: the frame, jar or plinth, and its brass plate */
+.ex{position:relative;display:flex;flex-direction:column;align-items:center;gap:14px;transition:transform .45s cubic-bezier(.2,1.4,.4,1)}
+.ex.awake{transform:translateY(-6px)}
+.ex .plate{background:linear-gradient(#f0cc7c,#b9822e);color:#2c1608;border-radius:3px;padding:6px 18px 8px;box-shadow:0 4px 10px #0008,inset 0 1px #fff8;line-height:1.2;text-align:center;font-size:15px}
+.ex .plate b{display:block;font:700 22px/1.15 Lora,serif}
+.ex img{width:100%;height:100%;object-fit:contain;transition:transform .55s cubic-bezier(.2,1.6,.4,1);filter:brightness(.82)}
+.ex.awake img{transform:scale(1.1);filter:none}
+.frame{width:var(--s,250px);height:var(--t,var(--s,250px));padding:calc(var(--s,250px)*.1);border:18px solid;border-color:#d8a146 #a06a24 #7c4c18 #c18a36;outline:3px solid #5b340f;box-shadow:0 22px 34px #0009,inset 0 0 0 5px #5b340f,inset 0 0 50px #0009;background:var(--bg,#2a3f45);position:relative}
+.frame::before{content:"";position:absolute;left:50%;top:-78px;width:90px;height:62px;transform:translateX(-50%);background:linear-gradient(to bottom right,#0000 48.6%,#d9a441 48.6%,#d9a441 51.4%,#0000 51.4%) right/50% 100% no-repeat,linear-gradient(to bottom left,#0000 48.6%,#d9a441 48.6%,#d9a441 51.4%,#0000 51.4%) left/50% 100% no-repeat}
+.oval .frame{border-radius:50%}
+.jar{width:var(--s,230px);height:calc(var(--s,230px)*1.28);position:relative;display:grid;place-items:center;padding:20% 13% 22%;border-radius:50% 50% 8px 8px/42% 42% 8px 8px;background:linear-gradient(100deg,#ffffff4d 0 6%,#ffffff12 14% 78%,#ffffff38 94%),radial-gradient(circle at 50% 62%,var(--bg,#3c6a5c),#0000 78%);border:3px solid #f7e9ce99;box-shadow:inset 0 0 40px #ffffff26}
+.jar::before{content:"";position:absolute;left:50%;top:-25px;width:26px;height:26px;border-radius:50%;transform:translateX(-50%);background:radial-gradient(circle at 35% 30%,#fff,#f7e9ce88)}
+.jar::after{content:"";position:absolute;left:-9%;right:-9%;bottom:-26px;height:30px;border-radius:50%/40%;background:linear-gradient(#8a5231,#3a1d10);box-shadow:0 16px 26px #000a;border-top:3px solid #b87545}
+.jar+.plate{margin-top:24px}
+.drawer{width:min(1080px,92vw);margin:80px auto 0;background:linear-gradient(#70412a,#4b2a1b);padding:22px;border-radius:8px;box-shadow:0 26px 50px #000b,inset 0 2px #a56d47;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.drawer .ex{gap:8px;width:100%}
+.drawer .box{width:100%;aspect-ratio:1;background:radial-gradient(circle at 50% 35%,#17434a,#0b2027);box-shadow:inset 0 8px 24px #000c;padding:14%;border-radius:4px}
+.drawer .plate{background:#f4e6c6;border-radius:2px;width:100%;box-shadow:0 2px 5px #0007;transform:rotate(-1deg)}
+.sleeper{position:relative;width:min(760px,92vw);margin:10px auto 0}
+.sleeper>img{width:100%;height:auto;position:relative;z-index:1;margin-bottom:-9%}
+.bench{height:74px;border-radius:14px;background:linear-gradient(#2f7a72,#17403f);box-shadow:0 24px 40px #000a;border:4px solid #14100f;position:relative}
+.bench::after{content:"";position:absolute;left:8%;right:8%;top:70px;height:74px;border:solid #2b160e;border-width:0 26px}
+.diorama{width:min(1080px,92vw);height:clamp(330px,44vw,540px);margin:0 auto;position:relative;border:24px solid;border-color:#d8a146 #a06a24 #7c4c18 #c18a36;outline:4px solid #5b340f;overflow:hidden;box-shadow:0 30px 60px #000b;background:#9fd8ea}
+.diorama svg{position:absolute;inset:0;width:100%;height:100%}
+.pool{background:radial-gradient(circle at 50% 46%,#9fd8ea 0 27%,#4c9dbd 44%,#17486b 66%,#0a2039 100%)}
+.pool img{position:absolute;left:50%;top:46%;width:min(46%,480px);height:auto;transform:translate(-50%,-50%);transition:opacity 1.6s}
+.pool .lit{opacity:0}.pool.on .lit{opacity:1}.pool.on .dark{opacity:0}
+.act{display:block;margin:34px auto 0;min-height:54px;padding:0 30px;border-radius:4px;background:linear-gradient(#f0cc7c,#b9822e);color:#2c1608;font-weight:800;box-shadow:0 6px 14px #0009,inset 0 1px #fff8;position:relative;z-index:21}
+.act:hover{filter:brightness(1.1)}
+.story{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px;max-width:900px;margin:34px auto 0;text-align:center}
+.story .ex{justify-self:center}
+
+/* the dark: one fixed sheet with a soft hole that follows the torch */
+.dark-sheet{position:fixed;z-index:20;inset:0;pointer-events:none;transition:opacity .8s;background:radial-gradient(circle var(--r,330px) at var(--x,50%) var(--y,55%),#ffdb9320 0,#ffcb7016 34%,#0c040690 66%,#080305f2 100%)}
+.lights .dark-sheet{opacity:0}
+body:not(.lights) main{cursor:none}
+body:not(.lights) main button{cursor:none}
+.torch{position:fixed;z-index:25;left:0;top:0;width:54px;height:150px;margin:-8px 0 0 -27px;pointer-events:none;transform-origin:50% 8px;transition:opacity .4s}
+.lights .torch{opacity:0}
+
+dialog{border:0;padding:0;margin:auto;width:min(960px,94vw);max-height:92vh;background:var(--paper);color:#2c1608;box-shadow:0 40px 120px #000;border-radius:4px;overflow:auto}
+dialog::backdrop{background:#080305e6}
+dialog[open]{animation:card .5s cubic-bezier(.2,1.2,.3,1)}
+@keyframes card{from{transform:translateY(60px) rotate(-2deg);opacity:0}}
+.card{display:grid;grid-template-columns:42% 1fr}
+.card .show{position:sticky;top:0;align-self:start;height:min(620px,92vh);display:grid;place-items:center;padding:34px;background:radial-gradient(circle at 50% 45%,color-mix(in srgb,var(--h) 55%,#35131a),#35131a 72%)}
+.card .show img{max-height:360px;width:100%;height:auto;object-fit:contain}
+.card .text{padding:54px 46px 46px}
+.card h2{font:600 clamp(48px,6vw,72px)/1 Lora,serif;letter-spacing:-.03em;margin:0}
+.card .what{font-weight:800;margin:8px 0 24px}.card .what i{font-weight:400;display:block}
+.card dl{margin:26px 0 0}.card dl div{padding:10px 0;border-top:2px solid #2c160833}.card dt{font-size:15px}.card dd{margin:0;font-weight:800}
+.card figure{margin:28px 0 0}.card video{width:100%;max-width:270px;aspect-ratio:9/16;background:#000;border-radius:6px;display:block}.card figcaption{font-weight:700;margin-top:10px}
+.shut{position:absolute;z-index:3;right:14px;top:12px;width:48px;height:48px;font-size:32px;line-height:1;background:var(--paper);border-radius:50%}
+dialog :focus-visible{outline-color:#8a1f34}
+footer{padding:40px;text-align:center;background:#1a080c}
+@media(max-width:700px){
+  .row{gap:44px 22px}.row .ex{--s:min(var(--m,38vw),200px)}.frame{border-width:12px}.frame::before{top:-60px;width:70px;height:50px}
+  .ex .plate{font-size:14px;padding:6px 10px 7px}.ex .plate b{font-size:19px}
+  .drawer{grid-template-columns:repeat(2,minmax(0,1fr));padding:14px;gap:14px}.drawer .ex:last-child{grid-column:1/-1;width:50%;justify-self:center}
+  .card{grid-template-columns:1fr}.card .show{position:static;height:230px;padding:20px}.card .show img{max-height:180px}.card .text{padding:26px 24px 34px}
+  .story{gap:18px}.hall{padding-bottom:200px}.diorama{border-width:14px}.pool img{width:74%}.torch{display:none}.switch{font-size:16px}.logo{font-size:23px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header><a class="logo" href="#top" aria-label="TeenyTinyology, back to the top">teeny tiny ology</a><button class="switch" aria-pressed="false"><span>Turn the lights on</span><i></i></button></header>
+<main id="top">
+  <section class="hall">
+    <h1>The tiny creatures living among us</h1>
+    <p class="lead">The museum is closed and everyone is asleep. Your torch wakes them up.</p>
+    <div class="sleeper"><img data-loop="mochi-asleep" width="1143" height="436" alt="Mochi the cat, asleep on a museum bench"><div class="bench"></div></div>
+  </section>
+  <section class="hall">
+    <h2>Living on a cat</h2><p class="lead">Mochi lends us all five. A real cat would rarely have all of them.</p>
+    <div class="row" data-row="pip:frame:230:#6b3a22:40vw waffle:jar:190:#7a4a3c:34vw noodle:frame:370x260:#7c3038:84vw lime:oval:250:#2d3d20:42vw cashew:jar:200:#4d3b78:36vw"></div>
+  </section>
+  <section class="hall b">
+    <h2>Out in the garden</h2><p class="lead">A dog, an ant, a flower and a patch of moss, and who lives there.</p>
+    <div class="row" data-row="nacho:oval:270x210:#5a3b1c:42vw poppy:frame:300x230:#39406a:42vw dilly:frame:330x180:#6a2736:84vw teddy:jar:230:#3f7a4c:38vw willow:jar:190:#6d4a2b:34vw sprinkle:oval:250:#69301c:42vw"></div>
+  </section>
+  <section class="hall c">
+    <h2>A little squid hides by turning on a light</h2><p class="lead">This is Dumpling from below, the way a hungry fish sees her: a dark shape against the moonlight.</p>
+    <div class="diorama pool" id="pool"><img class="dark" data-loop="squid-below-dark" width="620" height="423" alt="A squid seen from below, dark against the water"><img class="lit" data-loop="squid-below-lit" width="620" height="423" alt=""></div>
+    <button class="act" id="glow" aria-pressed="false">Turn on her light</button>
+    <p class="lead" style="margin:34px auto 60px">Millions of bacteria like Twinkle live in a pocket in her belly. Their glow shines down like moonlight, and her dark shape fades away. Scientists think it hides her from hungry fish below.</p>
+    <div class="row" data-row="twinkle:jar:240:#0e5a5e:52vw"></div>
+  </section>
+  <section class="hall d">
+    <h2>The Great Pyramid is full of tiny seashells</h2><p class="lead">About fifty million years ago, this desert was a sea floor. Millions of shells pressed together and turned to stone, and people cut it into more than two million blocks.</p>
+    <div class="diorama"><svg viewBox="0 0 1080 540" preserveAspectRatio="xMidYMax slice" role="img" aria-label="The Great Pyramid at sunset, with Pancake the camel" id="giza"></svg></div>
+    <div class="row" style="margin-top:110px" data-row="penny:oval:290:#14575f:62vw"></div>
+  </section>
+  <section class="hall">
+    <h2>The drawer of single cells</h2><p class="lead">Each of these is one cell, too small to see without a microscope.</p>
+    <div class="drawer" data-row="nacho:box pesto:box popcorn:box twinkle:box cashew:box"></div>
+  </section>
+</main>
+<footer><a class="logo" href="#top" aria-label="Back to the top">teeny tiny ology</a></footer>
+<div class="dark-sheet" aria-hidden="true"></div>
+<svg class="torch" viewBox="0 0 54 150" aria-hidden="true"><path d="M5 4h44l-8 36H13Z" fill="#d9a441" stroke="#1a0c08" stroke-width="4" stroke-linejoin="round"/><ellipse cx="27" cy="6" rx="22" ry="6" fill="#fff6d8"/><rect x="14" y="40" width="26" height="102" rx="7" fill="#2b3d5b" stroke="#1a0c08" stroke-width="4"/><rect x="22" y="56" width="10" height="18" rx="5" fill="#f2b84b"/><path d="M15 96h24M15 108h24M15 120h24" stroke="#1a0c08" stroke-width="3"/></svg>
+<dialog aria-label="Creature"><button class="shut" aria-label="Close">×</button><div class="card"><div class="show"></div><div class="text"></div></div></dialog>
+<script src="../shared/data.js"></script>
+<script>
+{
+const $ = (q, r = document) => r.querySelector(q), $$ = (q, r = document) => [...r.querySelectorAll(q)];
+document.body.classList.toggle("lights", STILL);
+$$("[data-loop]").forEach(i => i.src = art(i.dataset.loop));
+$$("[data-row]").forEach(row => row.innerHTML = row.dataset.row.split(" ").map(t => {
+  const [id, type, size = "230", bg, m] = t.split(":"), c = byId(id), [s, h] = size.split("x");
+  const pic = `<img src="${art(id, true)}" data-id="${id}" width="${c.w}" height="${c.h}" loading="lazy" alt="">`;
+  return `<button class="ex ${type === "oval" ? "oval" : ""}" data-who="${id}" style="--s:${s}px;${h ? `--t:min(${h}px,calc(var(--s)*${(h / s).toFixed(2)}));` : ""}${bg ? `--bg:${bg};` : ""}${m ? `--m:${m}` : ""}">
+    <span class="${type === "oval" ? "frame" : type}" style="display:${type === "jar" ? "grid" : "block"}">${pic}</span><span class="plate"><b>${c.name}</b>${cap(c.what)}</span></button>`;
+}).join(""));
+
+/* the pyramid, with flat round shells in its blocks */
+let seed = 5; const R = (a, b) => { seed = seed * 16807 % 2147483647; return a + (b - a) * seed / 2147483647; };
+const many = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join("");
+$("#giza").innerHTML = `<defs><linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3c2453"/><stop offset=".75" stop-color="#e07a4c"/></linearGradient></defs>
+  <rect width="1080" height="540" fill="url(#dusk)"/><circle cx="820" cy="330" r="64" fill="#ffd991"/><path d="M0 400Q300 350 600 395T1080 370V540H0Z" fill="#b8633f"/>
+  <path d="M430 70 800 450H600Z" fill="#70394a" stroke="#1a0f0c" stroke-width="5" stroke-linejoin="round"/><path d="M430 70 600 450H60Z" fill="#e0a068" stroke="#1a0f0c" stroke-width="5" stroke-linejoin="round"/>
+  ${many(12, i => { const t = (i + 1) / 13, y = 70 + 380 * t, l = 430 - 370 * t, r = 430 + 170 * t, n = 3 + i; return `<path d="M${l} ${y}H${r}" stroke="#70394a" stroke-width="3"/>` + many(n, k => `<path d="M${l + (r - l) * (k + (i % 2 ? .5 : .9)) / n} ${y}v-29" stroke="#70394a" stroke-width="2.5"/>`); })}
+  ${many(80, () => { const t = R(.2, 1), x = 430 - 370 * t + 540 * t * R(.06, .94), y = 70 + 380 * t - 8; return `<circle cx="${x}" cy="${y}" r="${R(2.5, 6)}" fill="#fff0cb" stroke="#8a4c35" stroke-width="1.2"/>`; })}
+  <path d="M0 452Q400 420 720 448T1080 436V540H0Z" fill="#8d4436"/><image href="${art("pancake")}" x="700" y="222" width="340" height="281"/>`;
+
+/* ---------- the torch ---------- */
+const sheet = $(".dark-sheet"), torch = $(".torch"), ex = $$(".ex"); let t = { x: innerWidth / 2, y: innerHeight * .62 }, p = { ...t }, used = 0;
+addEventListener("pointermove", e => { t = { x: e.clientX, y: e.clientY }; used = performance.now(); });
+addEventListener("pointerdown", e => { t = { x: e.clientX, y: e.clientY }; used = performance.now(); });
+addEventListener("focusin", e => { const b = e.target.closest(".ex,.act"); if (b && b.matches(":focus-visible")) { const r = b.getBoundingClientRect(); t = { x: r.x + r.width / 2, y: r.y + r.height / 2 }; used = performance.now(); } });
+const touch = matchMedia("(pointer:coarse)").matches;
+function frame(now) {
+  if (now - used > (touch ? 1400 : 5000)) { t = { x: innerWidth * (.5 + .26 * Math.sin(now / 1500)), y: innerHeight * (.52 + .13 * Math.sin(now / 1100)) }; }       // nobody is holding it: it wanders
+  p.x += (t.x - p.x) * .16; p.y += (t.y - p.y) * .16;
+  const r = Math.max(230, Math.min(430, innerWidth * .3));
+  sheet.style.setProperty("--x", p.x + "px"); sheet.style.setProperty("--y", p.y + "px"); sheet.style.setProperty("--r", r + Math.sin(now / 90) * 1.5 + "px");
+  torch.style.transform = `translate(${p.x}px,${p.y + 14}px) rotate(${Math.max(-28, Math.min(28, (p.x - t.x) * .12)) - 24}deg)`;
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+setInterval(() => {                                             // who is in the light?
+  const lights = document.body.classList.contains("lights");
+  for (const b of ex) {
+    const q = b.getBoundingClientRect(); if (q.bottom < -100 || q.top > innerHeight + 100) { wake(b, false); continue; }
+    wake(b, lights || Math.hypot(q.x + q.width / 2 - p.x, q.y + q.height / 2 - p.y) < Math.max(170, q.width * .75));
+  }
+}, 120);
+function wake(b, on) { if (b.classList.contains("awake") === on) return; b.classList.toggle("awake", on); const i = $("img", b); i.src = art(i.dataset.id, on ? STILL : true); }
+
+const sw = $(".switch"); const set = on => { document.body.classList.toggle("lights", on); sw.setAttribute("aria-pressed", on); $("span", sw).textContent = on ? "Turn the lights off" : "Turn the lights on"; };
+set(STILL); sw.addEventListener("click", () => set(!document.body.classList.contains("lights")));
+$("#glow").addEventListener("click", e => { const on = $("#pool").classList.toggle("on"); e.target.textContent = on ? "Turn off her light" : "Turn on her light"; e.target.setAttribute("aria-pressed", on); });
+
+const box = $("dialog");
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-who]"); if (!b) return; const c = byId(b.dataset.who);
+  box.style.setProperty("--h", c.hue); $(".show").innerHTML = `<img src="${art(c.id)}" width="${c.w}" height="${c.h}" alt="">`; $(".text").innerHTML = bio(c); box.showModal(); box.scrollTop = 0;
+});
+box.addEventListener("click", e => { if (e.target === box) box.close(); });
+box.addEventListener("close", () => $("video", box)?.pause()); $(".shut").addEventListener("click", () => box.close());
+}
+</script>
+</body>
+</html>

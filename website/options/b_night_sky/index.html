@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TeenyTinyology: a sky of tiny lives</title>
+<link rel="stylesheet" href="../shared/base.css">
+<style>
+:root{--ink:#f6ebd2;--gold:#f2b84b;--sky:#0b1330}
+html,body{height:100%;overflow:hidden}
+body{background:var(--sky);color:var(--ink);font:18px/1.55 Nunito,sans-serif}
+#sky{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+#sky.drag{cursor:grabbing}
+#dust{position:fixed;inset:0;width:100%;height:100%;background:radial-gradient(ellipse 75% 60% at 30% 30%,#1f2f68 0,#0000 70%),radial-gradient(ellipse 60% 70% at 78% 72%,#33235c 0,#0000 70%),radial-gradient(ellipse 50% 40% at 60% 20%,#123f58 0,#0000 70%),#0b1330}
+header{position:fixed;z-index:5;inset:0 0 auto;padding:16px clamp(18px,3vw,44px);display:flex;justify-content:space-between;align-items:center;pointer-events:none}
+header>*{pointer-events:auto}
+.find{position:relative;width:min(280px,42vw)}
+.find input{width:100%;height:48px;border-radius:0;border:0;border-bottom:2px solid #f6ebd277;background:none;padding:0 6px;font-size:18px}
+.find input::placeholder{color:#f6ebd2bb}.find input:focus{outline:0;border-color:var(--gold)}
+.find ul{position:absolute;top:54px;left:0;right:0;margin:0;padding:8px;list-style:none;background:#131d45f5;border-radius:4px;max-height:50vh;overflow:auto}
+.find li button{display:flex;gap:12px;width:100%;min-height:46px;align-items:center;padding:0 10px;text-align:left}
+.find li button:hover,.find li button:focus-visible{background:#26336a}
+.find b{font:600 23px/1 Cormorant,serif}.find span{font-size:15px;opacity:.85}
+.title{position:fixed;z-index:6;left:50%;top:clamp(80px,10vh,110px);transform:translateX(-50%);width:min(1240px,90vw);text-align:center;pointer-events:none;transition:opacity .7s,transform .9s}
+.title h1{margin:0;font:500 clamp(46px,5.7vw,92px)/.95 Cormorant,serif;letter-spacing:-.02em;text-wrap:balance;text-shadow:0 0 40px #0b1330,0 0 80px #0b1330}
+.title p{margin:14px auto 0;max-width:46em;text-wrap:balance;font-size:19px;text-shadow:0 0 16px #0b1330,0 0 8px #0b1330}
+header::before{content:"";position:absolute;inset:0 0 -50px;background:linear-gradient(#0b1330 35%,#0b133000);z-index:-1;pointer-events:none}
+body[data-at=home] .con:not(.on) text,body[data-at=home] .road-text,body[data-at=home] .road{opacity:0}
+.con text,.road-text,.road{transition:opacity .6s}
+body:not([data-at=home]) .title{opacity:0;transform:translate(-50%,-30px)}
+.map-nav{position:fixed;z-index:4;inset:auto 0 0;display:flex;justify-content:safe center;gap:4px;overflow-x:auto;padding:30px 20px 18px;background:linear-gradient(#0b133000,#0b1330 60%);scrollbar-width:none}
+.map-nav button{flex:none;min-height:46px;padding:0 15px;font:600 21px/1 Cormorant,serif;opacity:.82;border-bottom:2px solid #0000;white-space:nowrap}
+.map-nav button:hover{opacity:1}.map-nav button[aria-current=true]{opacity:1;border-color:var(--gold);color:var(--gold)}
+
+.figure{opacity:.3;transition:opacity .9s}.con:hover .figure{opacity:.5}.con.on .figure,.con.on:hover .figure{opacity:.9}
+.con .lines{fill:none;stroke:#f6dca0;stroke-width:1.6;stroke-opacity:.5;stroke-linejoin:round}.con.on .lines{stroke-opacity:.95}
+.con .joint{fill:#fff3d2}
+.con .cname{font:600 46px Cormorant,serif;fill:#f6ebd2;text-anchor:middle;font-style:normal;letter-spacing:.01em}
+.con .cwhat{font:400 20px Nunito,sans-serif;fill:#f6ebd2;fill-opacity:.85;text-anchor:middle}
+.star{cursor:pointer;outline:none}
+.star .ray{fill:var(--h);transform-box:fill-box;transform-origin:center;animation:twinkle 3.4s ease-in-out infinite alternate}
+.star .halo{opacity:.75;transition:opacity .4s}
+.star .medal{fill:#101a40;stroke:var(--h);stroke-width:3}
+.star .core{fill:#fffaf0}
+.star .name{font:700 22px Nunito,sans-serif;fill:#fffaf0;text-anchor:middle;paint-order:stroke;stroke:#0b1330;stroke-width:6px}
+.star .who{opacity:0;transform:scale(.2);transform-box:fill-box;transform-origin:center;transition:opacity .35s,transform .55s cubic-bezier(.2,1.5,.4,1);pointer-events:none}
+.con.on .who,.star:hover .who,.star:focus .who{opacity:1;transform:none}
+.star.on .medal,.star:hover .medal,.star:focus .medal{stroke-width:6;fill:#1c2a63}
+.star:hover .halo,.star:focus .halo,.star.on .halo{opacity:1}
+.con.on .ray,.star:hover .ray,.star:focus .ray{opacity:0;animation:none}
+.con.on .core,.star:hover .core,.star:focus .core{opacity:0}
+@keyframes twinkle{from{transform:scale(.8)}to{transform:scale(1.15)}}
+.road{fill:none;stroke:#f2b84b;stroke-width:2.2;stroke-dasharray:3 13;stroke-linecap:round;opacity:.55;animation:go 1.6s linear infinite}
+.road-text{font:700 25px Caveat,cursive;fill:#f2cd85}
+@keyframes go{to{stroke-dashoffset:-32}}
+
+aside{position:fixed;z-index:8;right:0;top:0;bottom:0;width:min(470px,100vw);padding:30px 40px 40px;overflow:auto;color:#172042;background:#f4e8cd;transform:translateX(105%);visibility:hidden;transition:transform .6s cubic-bezier(.2,.9,.25,1),visibility .6s;box-shadow:-30px 0 90px #0009}
+aside.open{transform:none;visibility:visible}
+aside::before{content:"";position:absolute;inset:12px;border:1.5px solid #17204255;pointer-events:none;min-height:calc(100% - 24px)}
+aside .plate{height:220px;display:grid;place-items:center;margin:10px 0 18px;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--h) 65%,#172042) 0,#172042 78%);aspect-ratio:1.45;margin-inline:auto}
+aside .plate img{max-height:170px;max-width:250px;width:auto;height:auto;object-fit:contain}
+aside h2{font:600 64px/1 Cormorant,serif;margin:0;text-align:center}
+aside .what{text-align:center;font-weight:700;margin:4px 0 22px}aside .what i{display:block;font-weight:400}
+aside dl{margin:24px 0;border-top:1.5px solid #17204255}aside dl div{display:flex;gap:20px;padding:11px 0;border-bottom:1.5px solid #17204255}aside dt{flex:0 0 84px}aside dd{margin:0;font-weight:800}
+aside figure{margin:26px 0 0}aside video{width:100%;max-width:280px;margin:auto;display:block;aspect-ratio:9/16;background:#172042}aside figcaption{text-align:center;font-weight:700;margin-top:10px}
+aside .shut{position:absolute;z-index:2;right:24px;top:24px;width:48px;height:48px;font-size:30px;line-height:1}
+aside :focus-visible{outline-color:#172042}
+.hand{position:fixed;z-index:4;right:clamp(14px,2.4vw,34px);bottom:96px;display:grid;gap:8px;transition:opacity .4s}
+.hand button{width:48px;height:48px;border-radius:50%;border:1.5px solid #f6ebd299;background:#131d45cc;font-size:24px;line-height:1}
+.hand button:hover{background:#26336a}
+@media(max-width:700px){
+  aside{top:auto;width:100vw;height:68vh;height:68dvh;transform:translateY(105%);padding:22px 28px 40px}
+  aside .plate{height:150px}aside .plate img{max-height:120px;max-width:180px}aside h2{font-size:50px}
+  .hand{display:none}.logo{font-size:22px}.find{width:40vw}.title p{font-size:17px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="dust" aria-hidden="true"></canvas>
+<svg id="sky" role="group" aria-label="A map of the sky. The animals are constellations and the creatures living with them are stars."></svg>
+<header><a class="logo" href="#" aria-label="TeenyTinyology, see the whole sky">teeny tiny ology</a>
+  <div class="find"><label class="sr" for="q">Find a creature</label><input id="q" type="search" placeholder="Find a creature" autocomplete="off"><ul hidden></ul></div></header>
+<div class="title"><h1>The tiny creatures living among us</h1><p>Each animal and place is a constellation. Its brightest stars are the tiny lives it carries.</p></div>
+<nav class="map-nav" aria-label="Constellations"></nav>
+<div class="hand"><button data-zoom=".7" aria-label="Zoom in">+</button><button data-zoom="1.4" aria-label="Zoom out">−</button></div>
+<aside aria-label="Creature" tabindex="-1"><button class="shut" aria-label="Close">×</button><div class="inner"></div></aside>
+<script src="../shared/data.js"></script>
+<script>
+{
+/* Each constellation: where it is, its picture, the outline drawn between stars (in % of the picture) and who lives there. */
+const SKY = [
+  { id: "cat", name: "Mochi", what: "the cat", pic: "mochi-asleep", x: 1180, y: 800, w: 900, h: 343,
+    line: [[2, 62], [9, 24], [38, 8], [66, 14], [71, 1], [78, 13], [88, 4], [92, 46], [82, 72], [58, 88], [38, 84], [12, 90], [2, 62]],
+    stars: { pip: [38, 8], waffle: [71, 1], lime: [9, 24], noodle: [38, 84], cashew: [62, 52] } },
+  { id: "dog", name: "Biscuit", what: "the dog", pic: "biscuit", x: 2260, y: 760, w: 660, h: 354,
+    line: [[3, 8], [13, 46], [34, 38], [62, 30], [66, 10], [80, 2], [99, 36], [84, 52], [78, 82], [40, 88], [17, 82], [13, 46]],
+    stars: { nacho: [78, 82], poppy: [80, 2], dilly: [60, 52] } },
+  { id: "ant", name: "Peanut", what: "the wood ant", pic: "peanut", x: 560, y: 380, w: 470, h: 238, glow: true,
+    line: [[4, 62], [16, 26], [40, 44], [60, 40], [76, 18], [92, 8], [86, 40], [60, 58], [36, 72], [4, 62]], stars: { willow: [78, 30] } },
+  { id: "snail", name: "Button", what: "the land snail", pic: "button", x: 420, y: 960, w: 400, h: 255,
+    line: [[2, 94], [22, 60], [26, 18], [48, 4], [68, 28], [66, 60], [84, 48], [96, 12], [92, 72], [60, 92], [2, 94]], stars: {} },
+  { id: "cow", name: "Clover", what: "the cow", pic: "clover", x: 940, y: 1400, w: 680, h: 443,
+    line: [[4, 72], [10, 28], [36, 24], [64, 24], [70, 6], [88, 10], [98, 34], [80, 46], [70, 62], [66, 94], [56, 62], [26, 62], [20, 94], [14, 64], [10, 28]],
+    stars: { pesto: [40, 48] } },
+  { id: "bird", name: "Sprout", what: "the hummingbird", pic: "sprout", x: 1760, y: 330, w: 400, h: 405,
+    line: [[98, 20], [64, 24], [40, 4], [20, 12], [46, 44], [34, 66], [22, 96], [48, 72], [66, 52], [64, 24]], stars: { sprinkle: [66, 23] } },
+  { id: "squid", name: "Dumpling", what: "the bobtail squid", pic: "dumpling", x: 1830, y: 1370, w: 640, h: 334,
+    line: [[2, 62], [10, 24], [34, 14], [58, 14], [76, 22], [99, 48], [98, 60], [70, 66], [48, 84], [22, 92], [2, 62]], stars: { twinkle: [42, 66] } },
+  { id: "squirrel", name: "Walnut", what: "the ground squirrel", pic: "walnut-asleep", x: 2720, y: 1330, w: 380, h: 325,
+    line: [[6, 50], [18, 14], [48, 2], [72, 20], [78, 52], [96, 72], [62, 94], [22, 88], [6, 50]], stars: { popcorn: [42, 46] } },
+  { id: "moss", name: "The moss", what: "a patch of green", pic: null, x: 2800, y: 350, w: 360, h: 260,
+    line: [[2, 92], [16, 40], [26, 88], [40, 8], [52, 86], [68, 26], [78, 88], [94, 44], [98, 92]], stars: { teddy: [40, 8] } },
+  { id: "sea", name: "The ancient sea", what: "fifty million years ago", pic: "penny-pile", x: 2420, y: 1850, w: 640, h: 200,
+    line: [[2, 92], [26, 60], [50, 6], [74, 52], [98, 92], [60, 78], [30, 82], [2, 92]], stars: { penny: [50, 6] } },
+];
+/* Journeys between constellations, all from the checked facts. */
+const ROADS = [
+  ["M560 900Q360 700 520 560", "Willow leaves the snail for an ant", 1],
+  ["M590 500Q690 860 800 1190", "then a cow, if it eats the ant with the grass", 1],
+  ["M1700 900Q1900 1010 2010 880", "Noodle lives in dogs, too", 1],
+];
+const NS = "http://www.w3.org/2000/svg", sky = document.querySelector("#sky"), nav = document.querySelector(".map-nav"), side = document.querySelector("aside"), inner = side.querySelector(".inner");
+const ray = r => { let d = ""; for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4, q = i % 2 ? r * .2 : (i % 4 ? r * .75 : r); d += `${i ? "L" : "M"}${Math.cos(a) * q} ${Math.sin(a) * q}`; const b = a + Math.PI / 8; d += `L${Math.cos(b) * r * .13} ${Math.sin(b) * r * .13}`; } return d + "Z"; };
+const at = (c, [x, y]) => [c.x - c.w / 2 + c.w * x / 100, c.y - c.h / 2 + c.h * y / 100];
+
+sky.innerHTML = `<defs><radialGradient id="soft"><stop offset="0" stop-color="#8fa5e8" stop-opacity=".55"/><stop offset="1" stop-color="#8fa5e8" stop-opacity="0"/></radialGradient>${CREATURES.map(c => `<radialGradient id="g-${c.id}"><stop offset="0" stop-color="${c.hue}" stop-opacity=".6"/><stop offset=".4" stop-color="${c.hue}" stop-opacity=".2"/><stop offset="1" stop-color="${c.hue}" stop-opacity="0"/></radialGradient>`).join("")}</defs>
+  ${ROADS.map(([d, t], i) => `<path class="road" id="road${i}" d="${d}"/><text class="road-text" dy="-12"><textPath href="#road${i}" startOffset="50%" text-anchor="middle">${t}</textPath></text>`).join("")}
+  ${SKY.map(c => `<g class="con" id="c-${c.id}">
+    ${c.glow ? `<ellipse class="figure" cx="${c.x}" cy="${c.y}" rx="${c.w * .62}" ry="${c.h * .8}" fill="url(#soft)"/>` : ""}
+    <rect x="${c.x - c.w / 2}" y="${c.y - c.h / 2}" width="${c.w}" height="${c.h}" fill="#0000"/>
+    ${c.pic ? `<image class="figure" href="${art(c.pic, true)}" x="${c.x - c.w / 2}" y="${c.y - c.h / 2}" width="${c.w}" height="${c.h}"/>`
+      : `<g class="figure" fill="none" stroke="#86b04d" stroke-width="9" stroke-linecap="round">${Array.from({ length: 40 }, (_, i) => { const x = c.x - 172 + i * 8.8, h = 70 + 70 * Math.abs(Math.sin(i * 1.9)); return `<path d="M${x} ${c.y + 124}q${(i % 5 - 2) * 8} ${-h * .6} ${(i % 3 - 1) * 14} ${-h}m0 0l-13 -13m13 13l13 -15m-13 45l-15 -12m15 12l15 -14" stroke="${["#86b04d", "#5f8b3d", "#a9cc6a"][i % 3]}"/>`; }).join("")}</g>`}
+    <path class="lines" d="M${c.line.map(p => at(c, p).map(v => v.toFixed(1)).join(" ")).join("L")}"/>
+    ${c.line.map((p, i) => { const [x, y] = at(c, p); return `<circle class="joint" cx="${x}" cy="${y}" r="${3 + (i * 7 % 4)}"/>`; }).join("")}
+    <text class="cname" x="${c.x}" y="${c.y + c.h / 2 + 96}">${c.name}</text><text class="cwhat" x="${c.x}" y="${c.y + c.h / 2 + 126}">${c.what}</text>
+    ${Object.entries(c.stars).map(([id, p]) => { const k = byId(id), [x, y] = at(c, p), f = 104 / Math.max(k.w, k.h); return `<g class="star" data-who="${id}" data-con="${c.id}" tabindex="0" role="button" aria-label="${k.name}, ${k.what}, living with ${c.name}" style="--h:${k.hue}" transform="translate(${x} ${y})">
+      <circle class="halo" r="130" fill="url(#g-${id})"/><g style="animation-delay:-${(x % 3).toFixed(1)}s"><path class="ray" d="${ray(58)}"/></g><circle class="core" r="10"/>
+      <g class="who"><circle class="medal" r="66"/><image href="${art(id, true)}" x="${-k.w * f / 2}" y="${-k.h * f / 2}" width="${k.w * f}" height="${k.h * f}"/></g><text class="name" y="${y < c.y - 60 ? -80 : 98}">${k.name}</text></g>`; }).join("")}
+  </g>`).join("")}`;
+nav.innerHTML = `<button data-go="all">The whole sky</button>` + SKY.map(c => `<button data-go="${c.id}">${c.name}</button>`).join("");
+
+/* ---------- the camera: a centre point and how many sky units fit across ---------- */
+const world = { x: 1640, y: 1090, w: 3250, h: 2080 };
+let cam = { x: world.x, y: world.y, u: 1 }, goal = { ...cam }, W, H;
+const whole = () => ({ x: world.x, y: world.y + 20, u: Math.max(world.w / W, world.h / (H - 130)) * (H > W ? .62 : 1) });
+const dust = document.querySelector("#dust"), ctx = dust.getContext("2d");
+let s = 11; const R = () => (s = s * 16807 % 2147483647) / 2147483647;
+const STARS = Array.from({ length: 620 }, () => ({ x: R(), y: R(), r: .4 + R() ** 3 * 2, d: .15 + R() * .5, p: R() * 6.3, c: R() > .8 ? "#ffd9a0" : R() > .6 ? "#bcd0ff" : "#fff8e6" }));
+function size() { W = innerWidth; H = innerHeight; const q = Math.min(2, devicePixelRatio); dust.width = W * q; dust.height = H * q; ctx.setTransform(q, 0, 0, q, 0, 0); if (document.body.dataset.at === "all") goal = whole(); if (document.body.dataset.at === "home") goal = home(); }
+const home = () => { const c = SKY[0], u = Math.max(c.w / (W * (W > 700 ? .62 : .96)), c.h / (H * .35)); return { x: c.x, y: c.y - (H > W ? .1 : .075) * H * u, u }; };
+document.body.dataset.at = "home"; size(); cam = { ...home() }; cam.u *= 1.7; addEventListener("resize", size);
+let last = "";
+function frame(t) {
+  const e = STILL ? 1 : .075; for (const k of ["x", "y", "u"]) cam[k] += (goal[k] - cam[k]) * e;
+  const vb = [cam.x - W * cam.u / 2, cam.y - H * cam.u / 2, W * cam.u, H * cam.u].map(v => v.toFixed(1)).join(" ");
+  if (vb !== last) sky.setAttribute("viewBox", last = vb);
+  ctx.clearRect(0, 0, W, H);
+  for (const p of STARS) {                                       // far stars drift less than near ones
+    const x = ((p.x * 1.3 * W - cam.x * p.d * .35) % (W * 1.1) + W * 1.1) % (W * 1.1), y = ((p.y * 1.3 * H - cam.y * p.d * .35) % (H * 1.1) + H * 1.1) % (H * 1.1);
+    ctx.globalAlpha = .35 + .4 * (STILL ? .5 : .5 + .5 * Math.sin(t / 900 + p.p)); ctx.fillStyle = p.c; ctx.beginPath(); ctx.arc(x, y, p.r, 0, 6.3); ctx.fill();
+  }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+function go(id) {
+  document.body.dataset.at = id;
+  nav.querySelectorAll("button").forEach(b => { const on = b.dataset.go === id; b.setAttribute("aria-current", on); if (on) b.scrollIntoView({ block: "nearest", inline: "center", behavior: STILL ? "auto" : "smooth" }); });
+  document.querySelectorAll(".con").forEach(g => { const c = SKY.find(k => "c-" + k.id === g.id), on = c.id === id || (id === "home" && c.id === "cat"); g.classList.toggle("on", on); if (c.pic) g.querySelector("image.figure").setAttribute("href", art(c.pic, on ? STILL : true)); });
+  if (id === "all" || id === "home") { goal = id === "all" ? whole() : home(); return; }
+  const c = SKY.find(k => k.id === id); if (!c) return; const open = side.classList.contains("open"), small = W <= 700, vw = open && !small ? W - 470 : W, vh = open && small ? H * .34 : H - 190;
+  const u = Math.max((c.w + 190) / vw, (c.h + 330) / vh);
+  goal = { x: c.x + (open && !small ? 235 * u : 0), y: c.y + 30 + (open && small ? H * .3 * u : 0), u };
+}
+function meet(id, con) {
+  const c = byId(id); con = con || SKY.find(k => id in k.stars).id;
+  side.style.setProperty("--h", c.hue); inner.innerHTML = `<div class="plate"><img src="${art(id)}" width="${c.w}" height="${c.h}" alt=""></div>` + bio(c);
+  side.classList.add("open"); side.scrollTop = 0; document.querySelectorAll(".star").forEach(g => g.classList.toggle("on", g.dataset.who === id)); go(con); side.focus({ preventScroll: true });
+}
+function shut() { if (!side.classList.contains("open")) return; side.classList.remove("open"); side.querySelector("video")?.pause(); const g = document.querySelector(".star.on"); g?.classList.remove("on"); g?.focus({ preventScroll: true }); go(document.body.dataset.at); }
+nav.addEventListener("click", e => { const b = e.target.closest("button"); if (b) { shut(); go(b.dataset.go); } });
+side.querySelector(".shut").addEventListener("click", shut);
+document.querySelector(".logo").addEventListener("click", e => { e.preventDefault(); shut(); go("home"); });
+addEventListener("keydown", e => { if (e.key === "Escape") side.classList.contains("open") ? shut() : go("all"); if ((e.key === "Enter" || e.key === " ") && e.target.classList?.contains("star")) { e.preventDefault(); meet(e.target.dataset.who, e.target.dataset.con); } });
+
+/* ---------- drag, wheel, pinch ---------- */
+const zoom = (f, px = W / 2, py = H / 2) => { const u = Math.min(whole().u * 1.25, Math.max(.35, goal.u * f)), k = goal.u - u; goal.x += (px - W / 2) * k; goal.y += (py - H / 2) * k; goal.u = u; leave(); };
+const leave = () => { if (document.body.dataset.at === "home") document.body.dataset.at = "free"; };
+const hold = new Map(); let moved = 0, gap = 0;
+sky.addEventListener("pointerdown", e => { hold.set(e.pointerId, [e.clientX, e.clientY]); moved = 0; gap = 0; });
+addEventListener("pointermove", e => {
+  const p = hold.get(e.pointerId); if (!p) return; const dx = e.clientX - p[0], dy = e.clientY - p[1]; hold.set(e.pointerId, [e.clientX, e.clientY]); moved += Math.abs(dx) + Math.abs(dy);
+  if (hold.size === 2) { const [a, b] = [...hold.values()], g = Math.hypot(a[0] - b[0], a[1] - b[1]); if (gap) zoom(gap / g, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2); gap = g; }
+  else if (moved > 5) { sky.classList.add("drag"); goal.x = Math.min(world.w, Math.max(0, goal.x - dx * cam.u)); goal.y = Math.min(world.h, Math.max(0, goal.y - dy * cam.u)); leave(); }
+});
+for (const n of ["pointerup", "pointercancel"]) addEventListener(n, e => { hold.delete(e.pointerId); gap = 0; sky.classList.remove("drag"); });
+sky.addEventListener("wheel", e => { e.preventDefault(); zoom(e.deltaY > 0 ? 1.14 : .88, e.clientX, e.clientY); }, { passive: false });
+sky.addEventListener("click", e => {
+  if (moved > 8) return; const g = e.target.closest(".star"); if (g) return meet(g.dataset.who, g.dataset.con);
+  const c = e.target.closest(".con"); shut(); if (c) go(c.id.slice(2));
+});
+document.querySelectorAll("[data-zoom]").forEach(b => b.addEventListener("click", () => zoom(+b.dataset.zoom)));
+
+/* ---------- find ---------- */
+const q = document.querySelector("#q"), found = document.querySelector(".find ul");
+q.addEventListener("input", () => { const hits = q.value.trim() ? CREATURES.filter(c => matches(c, q.value)) : []; found.hidden = !q.value.trim();
+  found.innerHTML = hits.map(c => `<li><button data-id="${c.id}"><b>${c.name}</b><span>${c.what}</span></button></li>`).join("") || "<li>Nobody by that name yet.</li>"; });
+found.addEventListener("click", e => { const b = e.target.closest("button"); if (b) { found.hidden = true; q.value = ""; meet(b.dataset.id); } });
+go("home");
+}
+</script>
+</body>
+</html>

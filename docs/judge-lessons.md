@@ -498,3 +498,80 @@ The per-episode `verify.py` scripts in e002/e004 are superseded by `engine.check
 - **A moth near a mouth is being eaten** (e015). Walk it over the forehead instead.
 - **"The most found" is a record claim** (e015), like "the only" and "no study": write "some carry more than 120".
 - **The ending gets no unrelated label** (e015). If a small fact must go there, pin a tag to the thing itself.
+
+## Ten episodes by parallel agents (e019-e021, e026, e029-e034)
+The full notes are in each episode's `lessons_new.md`; these are the ones worth checking every time.
+
+### The story in the pictures
+- **Draw the link, not only the two ends** (e026). "A is the reason for B" needs the moment where A does it: wet shiny fur, and
+  a mosquito that meets it and turns away.
+- **Draw the problem and leave it open** (e019). If the gap is already being filled while the line only names the need, the
+  repair later means nothing.
+- **The pictures keep the episode's own rule in every scene** (e029). If packed bacteria light up, no scene shows a dark crowd.
+- **One colour, one meaning** (e019, e032, e034). Gold meant "mended", green meant "has algae": use them for nothing else. Two
+  colours with two causes fade one after the other, each with its own reason.
+- **When the line gives a share, the picture shows that share** (e034). "Nearly 75%" was first drawn as all. "Helps" is drawn
+  as helps: some germs still get in (e033). "Fewer hatch" needs emptied eggs that can be counted (e032).
+- **"It hides her" is drawn from the side of whoever is being hidden from** (e029).
+- **A verb needs contact** (e020). Licking touches the leaf, chewing makes it shorter, rubbing puts some of it before the cheek.
+- **"Round with fat" must be true when the word is spoken** (e019): start plump, finish on the word. "She doesn't slow down" must
+  be measured, not eased: a smooth path slowed her by 20% on those words (e021).
+- **The main character gets the turn and an ending herself** (e032, e034): her own colour coming back, one last wordless shot.
+- **A thing compared in size shares the frame with its measure, at that word** (e030 the coin, e034 the rice), and the widest
+  part is the part that is measured.
+- **An animal that stands for "does not react" never comes back as one that does** (e020). Every unnamed one gets its own coat.
+- **A circle into "inside the body" names that animal as the host** (e031). The lens background also says where you are: pink
+  flesh only inside a body.
+
+### Labels
+- **A time label and its picture change on the same frame** (e030, e034). "Six months later" over a still-white reef says the opposite.
+- **A label must carry the limits of its source** (e020, e021, e029): the drug, the other plant, the condition, what was filmed.
+- **Odds are not chances** (e031). Draw the raw shares and say "more likely".
+- **"Safe" needs a source for safe from what** (e034).
+- **A label adds something, it does not repeat or contradict the caption** (e021 "slowed down" beside "doesn't slow down", e031).
+- **A pointer tag on a zooming drawing is placed as centre + offset x scale** (e029), or it slides off its layer.
+- **A caption can outlive its scene** (e030): check what the last words say over the next picture.
+- **`scene.label` measures text at 4x size and draws it at 1x**, so the pill comes out up to 20 px too wide at sizes 40, 42, 48
+  and 54 (e029, e031). Sizes 36, 39, 45, 46, 50-52 and 60 are fine. Engine bug, not fixed yet.
+
+### Moving animals
+- **Check every move at 30 frames a second, not only its end poses** (e019, e020, e026, e033): rolling up, rolling over, head
+  turns, an arm changing place, a landing. Slower strips hide the jump.
+- **Never swap drawings in the middle of one movement** (e019). Run one path through the poses. For a landing, bring the legs
+  down early, fold the wings over 5-6 frames, match head height and tilt, then swap in a single frame (e033).
+- **A leg or arm that swings past its own root flips its joint** (e020, e026). Give it depth, or move it round the shoulder by
+  angle and distance. Blend angles the short way round.
+- **A rolling body is not a tube** (e020): separate distances to back, sides and belly, a waist, a twist.
+- **A long body that winds up is anchored at the end that keeps still** (e026).
+- **Stripes on a bent leg move as whole rings with their joint** (e021); colour that darkens down a leg is a round fade at the joint.
+- **Look at the space between the legs** (e019): a far leg in the colour of the wall leaves a box.
+- **Short fur**: smooth shading, fine low-contrast hairs, about one tuft in five breaking a single outline (e026). A coat patch
+  ends in hairs, not a line (e020). A head with its own outline looks stuck on (e031).
+- **A wolf is not a grey dog** (e031): elbow half way up, narrow chest, long muzzle with almost no step, small slanted eyes, tail down.
+- **A long beak or snout counts in the animal's width** (e019, e033): centre body plus beak, and keep it clear of the app buttons.
+- **A smaller copy behind a big animal reads as its baby** (e021).
+
+### Faces, mouths, food
+- **Nothing crosses the face**: crumbs start on the mouth's side (e029), leaves stay off eyes and muzzle (e020), things leaving a
+  mouth go round it (e034), the wall of an egg stays clear in the middle (e032), the lens handle points down-left, so the lens
+  goes to the right of a face (e031).
+- **Keep a feeding hand a hand's width from the lips** (e026), or it hides what the line is about.
+- **An open round mouth reads as alarm** (e034). For eating use short pulses, then a closed smile.
+
+### Backgrounds and cameras
+- **A picture shown smaller than the frame shows its edges** (e034). Keep scene zooms at 1 or more, and step through every zoom
+  at 0.1 s: a few black frames between two sizes never show in the look set.
+- **In a deep zoom the finer picture fades in only once it covers the whole frame** (e030, e032).
+- **Choose the background against the star's colour** (e032 green eggs in green water, e033 orange bird on tan wood, e026 dark
+  animal in a dark hand).
+- **Things that float follow the water line** (e030). A giant thing stands on the floor line and the camera zooms round that
+  contact point (e033).
+- **Water from below** (e029): waves at golden-angle steps plus a fine net of bright creases, computed at a quarter of the size;
+  dark out-of-focus grass in front tells the viewer where they are.
+- **Never reseed a random picture by time** (e030): it flickers. One start time and one landing place per piece.
+- **`back_out(0)` is not exactly 0** (e030). Test `> 0.01`, or shadows appear before their things.
+- **`elif t < X` also holds for every moment before the start** (e020). After a fix look at the whole shot again.
+- **Blur see-through pictures in floats, not in 8 bits** (e032): pale outlines round every soft blob.
+- **Run the layout check after the last fix and before the render starts** (e021, **repeat** of e010).
+- **The "still scene" check compares with the episode's own average** (e029, e030): one fast zoom or much moving water gets calm
+  scenes flagged. Confirm by eye on a strip.

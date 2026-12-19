@@ -1,0 +1,17 @@
+# New lessons from e031 (for the coordinator to merge)
+- **A wolf is not a dog with grey paint.** What made Barley read as a wolf: elbow half way up the height, narrow chest, belly line rising gently, muzzle nearly half the head with almost no step to the forehead, wide pale cheeks, small slanted amber eyes, tail straight down.
+- **In a 3/4 head, draw both eyes after the cheek fur**, or the far eye disappears under hairs.
+- **Show the pack above the star, not behind.** Small wolves behind a big one are hidden; a snowy rise above his back keeps them in sight.
+- **The lens handle always points down-left.** Put the lens to the right of any face, or the handle crosses it.
+- **`scene.label` can look lopsided** at some sizes: the pill is measured at 4x size but the letters are drawn at the real size, so long labels run up to 19 px wide at size 40 or 42. Sizes 36, 39 and 45 were fine here. (Engine bug, not touched.)
+- **Odds are not chances.** The paper's "46 times higher odds" has a range that touches zero. We say "more likely" and draw the raw shares (about 4 in 10 against about 2 in 10).
+- **`framed(..., fy)` with fy below 1130 pushes the whole scene down**: in the hook the feet ended up under the caption. Work out where the feet land on screen (they must stay above y 1350), do not trust the scene y.
+- **A face that looks stuck on**: no drawn outline round the head. Let short fur break the edge, and run the cheek hairs over into the neck on the side where the neck is.
+- **Look at the bottom edge of a hill or mound at full size**: a flat coloured shape ended in a hard line across frame 0. Fade it into the ground.
+- **Paw prints**: one large clear print per step (the hind paw lands in the front paw's print), no hollow disc round it.
+- **A circle wipe into "inside the body" names the animal it opens on as the host** (judge). Open it only on the one that carries the parasite; otherwise use a plain cut.
+- **The parasite's eggs are plain blobs inside the cat** and have two sacs only outside it (judge). `cashew.draw_oocyst(..., sporulated=0.0)` inside a cat.
+- **The lens background says where you are** (judge). Pink flesh belongs only inside a body; droppings get a brown, grainy one.
+- **A label should add something, not repeat the caption**: "this part is less certain" beats "more likely, not certain".
+- **A howl needs about 3.3 s**: breathe in with a small dip, 0.7 s up, about 1.5 s of call, then down; start the sound after the dip.
+- **An animal half hidden behind a rock: draw the whole body and let the rock cover it.** A head alone looks cut off.

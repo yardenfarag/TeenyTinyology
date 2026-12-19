@@ -1,0 +1,1196 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1e2a3a">
+  <title>TeenyTinyology — The tiny creatures living among us</title>
+  <meta name="description" content="Meet the tiny creatures living in a cat’s fur, a drop of water, a cow’s stomach and the sea.">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to the creatures</a>
+
+<svg class="library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <symbol id="arrow" viewBox="0 0 32 24">
+      <path d="M3 12h25M18 3l10 9-10 9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="search-icon" viewBox="0 0 32 32">
+      <circle cx="13" cy="13" r="9" fill="none" stroke="currentColor" stroke-width="3"/>
+      <path d="M20 20l8 8" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="book-icon" viewBox="0 0 32 30">
+      <path d="M16 7Q9 3 3 5v19q7-2 13 2 6-4 13-2V5q-6-2-13 2v19" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="rays" viewBox="0 0 52 60">
+      <path d="M7 30l31 4M17 5l25 17M17 55l23-11" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="paw" viewBox="0 0 40 40">
+      <g fill="#294c43" stroke="#fff4d3" stroke-width="1.8">
+        <ellipse cx="6" cy="15" rx="4" ry="5.5" transform="rotate(-24 6 15)"/>
+        <ellipse cx="15" cy="8" rx="4.4" ry="6"/>
+        <ellipse cx="25" cy="8" rx="4.4" ry="6"/>
+        <ellipse cx="34" cy="15" rx="4" ry="5.5" transform="rotate(24 34 15)"/>
+        <path d="M8 29Q10 17 20 16Q30 17 32 29Q33 38 25 36Q20 34 15 36Q7 38 8 29Z"/>
+      </g>
+      <path d="M14 27l4 4 9-10" fill="none" stroke="#fff4d3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <linearGradient id="sky" x2=".2" y2="1">
+      <stop stop-color="#96c6c5"/><stop offset="1" stop-color="#f1e8b8"/>
+    </linearGradient>
+    <linearGradient id="timber" x2=".2" y2="1">
+      <stop stop-color="#e5b477"/><stop offset="1" stop-color="#bd8052"/>
+    </linearGradient>
+    <linearGradient id="pot-paint" x2=".7" y2="1">
+      <stop stop-color="#e79669"/><stop offset="1" stop-color="#aa503a"/>
+    </linearGradient>
+    <linearGradient id="leaf-paint" x2=".8" y2=".6">
+      <stop stop-color="#94aa6d"/><stop offset="1" stop-color="#4b7756"/>
+    </linearGradient>
+    <linearGradient id="cushion-paint" x2=".1" y2="1">
+      <stop stop-color="#a1bc9c"/><stop offset="1" stop-color="#6e9886"/>
+    </linearGradient>
+    <linearGradient id="cushion-side" x2="0" y2="1">
+      <stop stop-color="#6a9683"/><stop offset="1" stop-color="#416e68"/>
+    </linearGradient>
+    <linearGradient id="fur-paint" x2=".6" y2="1">
+      <stop stop-color="#f6d59a"/><stop offset="1" stop-color="#bd7950"/>
+    </linearGradient>
+    <linearGradient id="shaft" x2="0" y2="1">
+      <stop stop-color="#895336"/><stop offset=".32" stop-color="#f6cc8d"/>
+      <stop offset=".65" stop-color="#d89e63"/><stop offset="1" stop-color="#805033"/>
+    </linearGradient>
+    <radialGradient id="gut-paint">
+      <stop stop-color="#ffdfb5"/><stop offset=".65" stop-color="#e9947c"/><stop offset="1" stop-color="#a9534c"/>
+    </radialGradient>
+    <radialGradient id="ear-paint" cx=".61" cy=".38" r=".65">
+      <stop stop-color="#562c35"/><stop offset=".22" stop-color="#9c4b50"/>
+      <stop offset=".66" stop-color="#dd8c7c"/><stop offset="1" stop-color="#ffcfaa"/>
+    </radialGradient>
+    <radialGradient id="water-paint" cx=".4" cy=".2" r=".9">
+      <stop stop-color="#b9dfbd"/><stop offset="1" stop-color="#28664f"/>
+    </radialGradient>
+    <radialGradient id="lamp">
+      <stop stop-color="#9bffe2" stop-opacity=".9"/><stop offset="1" stop-color="#4edbcb" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sunset" x2="0" y2="1">
+      <stop stop-color="#c47b78"/><stop offset=".4" stop-color="#f3b274"/>
+      <stop offset=".77" stop-color="#f8d995"/><stop offset="1" stop-color="#ce8951"/>
+    </linearGradient>
+    <linearGradient id="sun-face" x2=".8" y2=".9">
+      <stop stop-color="#f9dc9e"/><stop offset="1" stop-color="#d49a5b"/>
+    </linearGradient>
+    <linearGradient id="shadow-face" x2=".2" y2="1">
+      <stop stop-color="#bd7352"/><stop offset="1" stop-color="#8d4f40"/>
+    </linearGradient>
+
+    <g id="leaf">
+      <path d="M0 0C-35-4-46-34-37-61-10-57 12-25 0 0Z" fill="url(#leaf-paint)" stroke="#433627" stroke-width="2.7"/>
+      <path d="M1 3Q-6-25-34-55M-14-25l-2-16M-18-32l-14-6" fill="none" stroke="#46543a" stroke-width="1.7"/>
+    </g>
+    <g id="sprig">
+      <path d="M0 0Q-3-81 9-147" fill="none" stroke="#425b3b" stroke-width="3"/>
+      <use href="#leaf" transform="translate(0 -18) rotate(-18) scale(.75)"/>
+      <use href="#leaf" transform="translate(0 -43) scale(-.9 .9)"/>
+      <use href="#leaf" transform="translate(1 -65) scale(.8)"/>
+      <use href="#leaf" transform="translate(3 -91) scale(-.68 .68)"/>
+      <use href="#leaf" transform="translate(8 -123) rotate(22) scale(.65)"/>
+    </g>
+    <g id="blade" stroke-linecap="round">
+      <path d="M0 0Q-18-128 32-218Q16-120 20-3Z" fill="#8eaf55" stroke="#405631" stroke-width="3"/>
+      <path d="M8-5Q0-94 26-189" fill="none" stroke="#d0d884" stroke-width="2"/>
+    </g>
+    <g id="tuft">
+      <use href="#blade" transform="rotate(-34) scale(.48)"/>
+      <use href="#blade" transform="rotate(7) scale(.62)"/>
+      <use href="#blade" transform="rotate(32) scale(.38)"/>
+    </g>
+    <g id="moss-sprig" stroke="#2d4930" stroke-linecap="round">
+      <path d="M0 0Q-10-38 4-91" fill="none" stroke-width="4"/>
+      <path d="M-2-16Q-37-19-30-43Q-8-42-2-16M-2-25Q24-58 32-36Q21-20-2-25M0-43Q-27-48-19-69Q-2-64 0-43M1-54Q24-77 29-57Q19-47 1-54M3-69Q-8-93 8-100Q20-85 3-69" fill="#8cae52" stroke-width="2.5"/>
+      <path d="M-17-57L-3-44M19-37L1-26M5-88L3-74" fill="none" stroke="#c5d881" stroke-width="2"/>
+    </g>
+    <g id="moss-clump">
+      <use href="#moss-sprig" transform="rotate(-18) scale(1.2)"/>
+      <use href="#moss-sprig" transform="translate(36 6) rotate(14) scale(.96)"/>
+      <use href="#moss-sprig" transform="translate(73 -7) rotate(25) scale(1.3)"/>
+    </g>
+    <g id="kelp" stroke="#153c40" stroke-linejoin="round">
+      <path d="M0 0C32-79-30-100 11-159S-5-233 24-291C-53-255-9-199-48-160S1-62 0 0Z" fill="#28716b" stroke-width="3"/>
+      <path d="M0 0Q-20-103 15-179T24-284" fill="none" stroke="#80ac85" stroke-width="2"/>
+      <path d="M7-34C31-94 99-93 68-174Q34-154 41-124T7-34Z" fill="#397b71" stroke-width="3"/>
+      <path d="M-6-61Q-24-192-93-190Q-77-132-47-128T-6-61Z" fill="#285e5f" stroke-width="3"/>
+    </g>
+    <g id="fish">
+      <path d="M0 0Q48-48 112-12L147-34Q138-6 147 20L111 3Q50 42 0 0Z" fill="#0a2638" stroke="#081e2c" stroke-width="2.5"/>
+      <path d="M44-20Q60-41 88-26L99-15M59 14Q76 30 91 15" fill="#0a2638"/>
+      <path d="M9-3Q48-29 92-14" fill="none" stroke="#346474" stroke-width="2"/>
+      <circle cx="20" cy="-5" r="3" fill="#a0c9bf"/>
+    </g>
+    <g id="bubbles" fill="none" stroke="#b4e8dc" stroke-width="2">
+      <circle cx="0" cy="0" r="15"/><circle cx="24" cy="-40" r="8"/>
+      <circle cx="5" cy="-75" r="5"/><circle cx="31" cy="-102" r="3"/>
+      <path d="M-10-6l5-5M19-42l3-3" stroke-width="3" stroke-linecap="round"/>
+    </g>
+
+    <!-- A nummulite seen face-on and edge-on. -->
+    <g id="radii" fill="none" stroke="#9d7854" stroke-width="1.15" stroke-linecap="round">
+      <path d="M0 0Q3-9 0-18T1-35T0-48M0 0Q3-7 7-14T12-31T18-45M0 0Q9-4 10-12T24-25T34-34M0 0Q7-5 17-6T30-14T45-18"/>
+    </g>
+    <g id="disc">
+      <circle r="49" fill="#f1d6a4" stroke="#795337" stroke-width="2.8"/>
+      <circle r="45" fill="none" stroke="#fff0c9" stroke-width="2"/>
+      <use href="#radii"/><use href="#radii" transform="rotate(90)"/>
+      <use href="#radii" transform="rotate(180)"/><use href="#radii" transform="rotate(270)"/>
+      <circle r="3.5" fill="#bc946b"/>
+    </g>
+    <g id="edge-disc">
+      <path d="M-49 0Q-5-24 49 0Q2 23-49 0Z" fill="#eacb98" stroke="#805b42" stroke-width="2.5"/>
+      <path d="M-33-1Q-3-13 31-2" fill="none" stroke="#fff0c7" stroke-width="2"/>
+    </g>
+    <pattern id="fossils" patternUnits="userSpaceOnUse" width="102" height="68">
+      <use href="#disc" transform="translate(17 16) scale(.13)"/>
+      <use href="#edge-disc" transform="translate(67 24) rotate(-13) scale(.19)"/>
+      <use href="#disc" transform="translate(81 52) scale(.09)"/>
+      <use href="#edge-disc" transform="translate(31 49) rotate(19) scale(.14)"/>
+      <path d="M4 36l5 1M52 5l4 2M96 11l3-2M43 31l3 1" stroke="#855837" stroke-width="1.5"/>
+    </pattern>
+    <pattern id="blocks" patternUnits="userSpaceOnUse" width="130" height="52">
+      <path d="M0 1H130M0 27H130M23 1V27M89 1V27M57 27V53M122 27V53" fill="none" stroke="#885034" stroke-width="1.8"/>
+      <path d="M0 4H130M0 30H130" stroke="#ffe4ac" stroke-width="1.7" opacity=".7"/>
+    </pattern>
+    <pattern id="fence" width="147" height="238" patternUnits="userSpaceOnUse">
+      <path d="M25 241V37L61 5L98 37V241Z" fill="#dba66e" stroke="#885a38" stroke-width="3"/>
+      <path d="M34 213V41L59 16M46 72l-1 84M87 50l-2 84" fill="none" stroke="#f5cd91" stroke-width="3"/>
+      <path d="M66 74q15-10 9 15t-9-15M71 123l-2 74" fill="none" stroke="#ad754c" stroke-width="2"/>
+    </pattern>
+    <pattern id="roots" width="240" height="100" patternUnits="userSpaceOnUse">
+      <path d="M25-10Q20 29 42 42T53 92M41 42Q64 38 70 61M31 29L8 52M134-8Q113 30 147 49T156 87M143 45L120 68M195-5Q209 25 193 47L188 80M194 45l23 21" fill="none" stroke="#bc9761" stroke-width="3" stroke-linecap="round"/>
+    </pattern>
+
+    <!-- The three moving planes of the magnifier. -->
+    <g id="strand">
+      <path d="M0 355Q23 73 150-36Q48 107 41 354Z" fill="url(#fur-paint)" stroke="#895232" stroke-width="2.5"/>
+      <path d="M12 299Q35 112 106 31" fill="none" stroke="#ffebbc" stroke-width="5" stroke-linecap="round"/>
+    </g>
+    <g id="fur-back">
+      <rect x="-60" y="-60" width="430" height="430" fill="url(#fur-paint)"/>
+      <use href="#strand" x="-105"/><use href="#strand" x="-53"/>
+      <use href="#strand" x="-5"/><use href="#strand" x="45"/>
+      <use href="#strand" x="95"/><use href="#strand" x="147"/>
+      <use href="#strand" x="209"/><use href="#strand" x="260"/>
+      <g fill="none" stroke="#fff0c5" stroke-width="2.5">
+        <path d="M-15 185Q30 52 94-26M80 300Q128 75 241-17M234 293Q254 126 355 69"/>
+      </g>
+    </g>
+    <g id="fur-front" stroke="#875338" stroke-width="3" stroke-linecap="round">
+      <path d="M-33 355Q24 164 120 190Q48 207 28 344" fill="#f7d59a"/>
+      <path d="M37 351Q80 221 166 214Q103 251 101 357" fill="#d9a36d"/>
+      <path d="M158 353Q197 215 335 158Q216 254 229 348" fill="#f7d99d"/>
+      <path d="M293 323Q224 252 267 205Q255 239 349 294" fill="#e5ae70"/>
+      <path d="M-14 310Q1 164 87 114Q25 181 15 330" fill="#e7b274"/>
+      <path d="M3 306Q57 223 76 211M186 297Q205 258 261 215M-4 249Q19 167 56 143" fill="none" stroke="#ffebbb" stroke-width="5"/>
+      <path d="M86 340Q160 178 248 204M220 327Q247 195 333 119" fill="none" stroke="#fff0bf" stroke-width="2.5"/>
+    </g>
+    <g id="hair-back">
+      <rect x="-60" y="-60" width="430" height="430" fill="#b97d51"/>
+      <path d="M-20-8L326 290M-40 60L290 350" stroke="#e6bd82" stroke-width="35" opacity=".45"/>
+      <g transform="rotate(-38 150 150)">
+        <rect x="-110" y="85" width="520" height="137" rx="58" fill="url(#shaft)" stroke="#684226" stroke-width="4"/>
+        <path d="M-36 113Q132 96 341 115M-20 125L330 125" fill="none" stroke="#ffe3a7" stroke-width="5"/>
+        <path d="M4 85Q35 149 10 221M46 85Q78 149 53 221M88 85Q120 149 95 221M130 85Q164 149 138 221M172 85Q203 149 180 221M215 85Q249 149 222 221M260 85Q292 149 266 221M300 85Q334 149 308 221" fill="none" stroke="#946039" stroke-width="2.6"/>
+        <path d="M12 87C-6 32 70 27 62 86M194 88C167 23 258 31 246 88M266 87Q296 45 320 87" fill="none" stroke="#77994a" stroke-width="9"/>
+      </g>
+    </g>
+    <g id="threads" fill="none" stroke-linecap="round">
+      <path d="M20 85C-15 147 37 231 77 218Q110 210 86 176M217 85C267 118 260 219 218 223Q188 227 185 200M282 85Q326 133 278 222M40 191Q76 236 110 243M235 204L269 238"/>
+    </g>
+    <g id="hair-front" transform="rotate(-38 150 150)">
+      <use href="#threads" stroke="#608345" stroke-width="10"/>
+      <use href="#threads" stroke="#d6eaa0" stroke-width="6"/>
+    </g>
+    <g id="ear-back">
+      <rect x="-60" y="-60" width="430" height="430" fill="url(#ear-paint)"/>
+      <g fill="none" stroke-linecap="round">
+        <path d="M-18 246C-43-24 258-87 335 75S227 349 100 323" stroke="#914b47" stroke-width="20"/>
+        <path d="M-8 230C-22-5 252-65 322 81S228 331 105 309" stroke="#ffd1ad" stroke-width="15"/>
+        <path d="M57 247C-15 115 105-16 222 21S313 222 215 257" stroke="#a65551" stroke-width="13"/>
+        <path d="M64 240C4 112 110 0 218 31S300 213 212 246" stroke="#f3a087" stroke-width="8"/>
+        <path d="M99 180C65 92 144 36 205 60S254 173 189 196" stroke="#8f4648" stroke-width="10"/>
+        <path d="M108 178C79 101 146 46 202 69" stroke="#d78574" stroke-width="6"/>
+        <path d="M146 141Q139 88 188 94T210 150" stroke="#763a42" stroke-width="7"/>
+        <path d="M22 166q20-25 39-23M66 50l29 24M243 41l-12 26M280 195l-26-4M18 223l31-8" stroke="#794638" stroke-width="3"/>
+      </g>
+    </g>
+    <g id="ear-front">
+      <path d="M-10 321Q149 196 311 287L341 351H-20Z" fill="#edaa8d" stroke="#a96051" stroke-width="4"/>
+      <path d="M25 288Q138 225 269 281" fill="none" stroke="#ffcfab" stroke-width="9" stroke-linecap="round"/>
+    </g>
+    <g id="finger">
+      <path d="M-13 8Q-19-32-10-55Q-2-72 8-58Q17-43 13 9" fill="#e58d79" stroke="#a8564d" stroke-width="2.4"/>
+      <path d="M-7-23Q-10-50 0-54" fill="none" stroke="#ffccaa" stroke-width="5" stroke-linecap="round"/>
+    </g>
+    <g id="carpet">
+      <use href="#finger" transform="translate(0 5) rotate(-16)"/>
+      <use href="#finger" transform="translate(25 0) rotate(5) scale(1.1)"/>
+      <use href="#finger" transform="translate(53 8) rotate(-8) scale(.9)"/>
+      <use href="#finger" transform="translate(78 5) rotate(16)"/>
+      <use href="#finger" transform="translate(105 6) scale(1.15)"/>
+      <use href="#finger" transform="translate(132 4) rotate(-8)"/>
+      <use href="#finger" transform="translate(158 3) rotate(9) scale(.9)"/>
+      <use href="#finger" transform="translate(183 4) rotate(-7) scale(1.12)"/>
+    </g>
+    <g id="gut-back">
+      <rect x="-60" y="-60" width="430" height="430" fill="url(#gut-paint)"/>
+      <g opacity=".76">
+        <use href="#carpet" transform="translate(-30 19) scale(1 -1)"/>
+        <use href="#carpet" transform="translate(175 13) scale(1 -1)"/>
+        <use href="#carpet" transform="translate(-8 236) rotate(90)"/>
+        <use href="#carpet" transform="translate(306 32) rotate(-90)"/>
+      </g>
+      <use href="#carpet" transform="translate(-10 276) scale(.85)"/>
+      <use href="#carpet" transform="translate(162 268) scale(.85)"/>
+      <path d="M-20 315Q180 245 340 300V350H-20Z" fill="#b96155"/>
+      <g fill="#ad554c" opacity=".5">
+        <circle cx="88" cy="93" r="4"/><circle cx="77" cy="105" r="2.5"/>
+        <circle cx="215" cy="88" r="5"/><circle cx="225" cy="200" r="4"/>
+      </g>
+    </g>
+    <g id="gut-front">
+      <use href="#carpet" transform="translate(-28 306) rotate(-6)"/>
+      <use href="#carpet" transform="translate(171 289) rotate(8)"/>
+      <path d="M-25 300Q131 273 345 300V360H-25Z" fill="#bb6359"/>
+    </g>
+    <g id="drop-back">
+      <rect x="-60" y="-60" width="430" height="430" fill="url(#water-paint)"/>
+      <use href="#bubbles" transform="translate(64 123) scale(.8)"/>
+      <use href="#bubbles" transform="translate(232 212) scale(.85)"/>
+      <use href="#moss-sprig" transform="translate(38 282) rotate(-15) scale(1.8)"/>
+      <use href="#moss-sprig" transform="translate(271 281) rotate(24) scale(1.8)"/>
+    </g>
+    <g id="drop-front">
+      <use href="#moss-sprig" transform="translate(44 339) rotate(12) scale(1.3)"/>
+      <use href="#moss-sprig" transform="translate(137 350) rotate(-23)"/>
+      <use href="#moss-sprig" transform="translate(237 344) rotate(14) scale(1.2)"/>
+    </g>
+    <g id="dry-back">
+      <rect x="-50" y="-50" width="400" height="400" fill="#d5b680"/>
+      <use href="#moss-clump" transform="translate(25 300) scale(2.2)" opacity=".42"/>
+    </g>
+    <g id="dry-front">
+      <path d="M-20 283Q30 201 116 269T321 244V345H-20Z" fill="#ac8a59" stroke="#795c39" stroke-width="3"/>
+      <path d="M12 251l42 4 23-12M164 293l31-25 50 4" stroke="#e6cb91" stroke-width="4" fill="none"/>
+    </g>
+  </defs>
+</svg>
+
+<header class="masthead">
+  <div class="nav-inner">
+    <a href="#top" class="logo" aria-label="TeenyTinyology home">teeny tiny <span><i></i>logy</span></a>
+    <nav id="navigation" aria-label="Main navigation">
+      <a href="#places">Where they live</a>
+      <a href="#size">How small they are</a>
+      <a href="#guide"><svg class="icon" aria-hidden="true"><use href="#book-icon"/></svg>Field guide</a>
+    </nav>
+    <a class="search-link" href="#guide" aria-label="Search the field guide"><svg class="icon" aria-hidden="true"><use href="#search-icon"/></svg></a>
+    <button class="menu-toggle enhanced" aria-expanded="false" aria-controls="navigation" aria-label="Open navigation"><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="room" aria-labelledby="room-title">
+    <div class="wall-light"></div>
+    <svg class="window art" viewBox="0 0 400 550" aria-hidden="true">
+      <defs>
+        <clipPath id="window-hole"><path d="M-35 422V134C-30 48 60 17 117 18Q264 17 270 158V422Z"/></clipPath>
+      </defs>
+      <path d="M-20 459V116Q2 3 123 3Q302 4 308 154V459Z" fill="#b97c4c" opacity=".22" stroke="none" transform="translate(17 12)"/>
+      <path d="M-35 442V135Q-23 6 115 3C228 0 292 57 294 157L293 440Z" fill="url(#timber)"/>
+      <g clip-path="url(#window-hole)" stroke="none">
+        <rect x="-40" width="350" height="430" fill="url(#sky)"/>
+        <circle cx="103" cy="151" r="68" fill="#ffe39a" opacity=".65"/>
+        <circle cx="103" cy="151" r="48" fill="#ffedb6"/>
+        <path d="M-28 168Q4 139 44 159Q83 156 102 174Q141 166 162 188H-30M120 112Q150 91 174 104Q193 72 225 101Q252 87 288 124H124Z" fill="#faf2d5"/>
+        <path d="M-41 338Q64 235 163 298Q219 244 306 257V442H-41Z" fill="#92b58b"/>
+        <path d="M-35 338Q70 281 157 345Q226 305 289 319V442H-35Z" fill="#6f956c"/>
+        <path d="M-15 435Q-7 277 24 228Q34 192 20 180M15 268Q77 233 79 207M6 306Q34 298 89 279" stroke="#617c52" stroke-width="11"/>
+        <path d="M23 237Q-11 216-1 173Q35 174 23 237M25 245Q48 172 74 183Q83 214 25 245M20 285Q-7 272-5 239Q36 256 20 285M61 228Q80 181 120 204Q116 228 61 228M65 287Q97 247 116 265Q109 291 65 287" fill="#73945a"/>
+      </g>
+      <path d="M-35 422V134C-30 48 60 17 117 18Q264 17 270 158V422Z" stroke="#795036" stroke-width="5"/>
+      <path d="M-30 225L278 223V242L-32 244M117 19L117 424H137L137 19" fill="#efc892" stroke="#80563a"/>
+      <path d="M-30 226H269M120 27V414M281 154L281 400" stroke="#ffdda4" stroke-width="4"/>
+      <path d="M-18 419L309 420L324 430L320 453L-18 455Z" fill="#ce925e"/>
+      <path d="M-13 419L310 419L325 430L-12 434Z" fill="#f3ce95"/>
+      <path d="M32 443L211 441M231 443L281 440M282 208L283 289" stroke="#97603f" stroke-width="1.6"/>
+      <g transform="translate(231 421)">
+        <ellipse cy="3" rx="78" ry="12" fill="#795234" opacity=".25" stroke="none"/>
+        <use href="#sprig" transform="translate(-8 -51) rotate(-34) scale(.95)"/>
+        <use href="#sprig" transform="translate(2 -51) rotate(7) scale(1.15)"/>
+        <use href="#sprig" transform="translate(10 -52) rotate(40) scale(.8)"/>
+        <use href="#leaf" transform="translate(6 -70) rotate(-31) scale(1.2)"/>
+        <path d="M-48-77L-34-6Q0 3 30-5L48-78Z" fill="url(#pot-paint)"/>
+        <path d="M-50-83Q0-88 50-83L52-65Q1-60-52-66Z" fill="#eaa379"/>
+        <path d="M-38-58L-27-16M-35-75L-9-75" stroke="#f3b789" stroke-width="4"/>
+        <path d="M-44-7Q-3-2 44-7L46 2Q0 10-46 2Z" fill="#b86d4b"/>
+      </g>
+    </svg>
+
+    <svg class="shelf art" viewBox="0 0 420 520" aria-hidden="true">
+      <path d="M96 178L431 170V212L124 220Z" fill="#ae7445" stroke="none" opacity=".18"/>
+      <g transform="translate(79 116) rotate(-5)">
+        <path d="M0 0Q13-9 24-5L155-3L154 21L13 22Q-1 19 0 0Z" fill="#426b6a"/>
+        <path d="M155 0L27 0L27 17H155" fill="#f1d5a1"/>
+        <path d="M31 6L141 6M48 12H151" stroke="#be9769" stroke-width="1.4"/>
+      </g>
+      <path d="M78 140L226 138Q234 148 226 161L78 164Q68 153 78 140Z" fill="#a94f3b"/>
+      <path d="M79 144L202 143L203 156L80 158" fill="#f5ddb0"/>
+      <path d="M86 150L190 148M212 142L212 158" stroke="#bc8c5e" stroke-width="2"/>
+      <path d="M115 94L219 91Q227 103 219 113L118 116Q108 108 115 94Z" fill="#d99b43"/>
+      <path d="M118 98L202 96V108L118 110" fill="#e9d1ab"/>
+      <path d="M233 69L260 67L268 161L239 162Z" fill="#537b69"/>
+      <path d="M264 48L288 46L301 160L274 161Z" fill="#b95743"/>
+      <path d="M235 83L260 81M239 143L266 140M268 64L289 62M277 146L296 144" stroke="#f0c275" stroke-width="4"/>
+      <path d="M304 83L325 80L343 160L320 163Z" fill="#d4ac65"/>
+      <path d="M44 161L443 160L446 182L51 186Z" fill="url(#timber)"/>
+      <path d="M44 161L53 152L442 150L443 160Z" fill="#edc58a"/>
+      <path d="M75 171Q191 166 279 170M294 175l84-2" stroke="#9c643e" stroke-width="1.7"/>
+      <path d="M90 186L92 228L106 228L150 185Z" fill="#b7784b"/>
+      <path d="M103 188L103 211L130 187Z" fill="#f2d4a9"/>
+      <g transform="translate(378 152)">
+        <use href="#sprig" transform="translate(-1 -61) rotate(-40) scale(.8)"/>
+        <use href="#sprig" transform="translate(-7 -49) rotate(22) scale(.95)"/>
+        <path d="M-48-66Q-44-4-30-2L35-2Q49-24 47-66Z" fill="#e3d4ad"/>
+        <path d="M-49-65Q-7-74 48-65M-43-44Q-8-34 44-44"/>
+        <path d="M-42-30Q-36-38-29-29T-15-29T-1-29T13-29T27-29T40-29" stroke="#4e877d" stroke-width="4"/>
+        <path d="M0-66Q-69-80-55 29T-61 166" stroke="#416144" stroke-width="4"/>
+        <use href="#leaf" transform="translate(-52 15) rotate(-12) scale(.75)"/>
+        <use href="#leaf" transform="translate(-49 43) scale(-.66 .66)"/>
+        <use href="#leaf" transform="translate(-45 74) scale(.7)"/>
+        <use href="#leaf" transform="translate(-47 107) scale(-.65 .65)"/>
+        <use href="#leaf" transform="translate(-51 136) scale(.56)"/>
+      </g>
+      <g transform="translate(235 271) rotate(5)">
+        <path d="M-39 1L2-42L46 1" stroke="#83583c" stroke-width="2"/>
+        <circle cx="2" cy="-42" r="4" fill="#825233"/>
+        <path d="M-59 1L59-1L62 148L-57 149Z" fill="#d6a36a"/>
+        <path d="M-47 12H47L50 135L-44 136Z" fill="#f3e0b9" stroke="#9c6c46" stroke-width="2"/>
+        <use href="#sprig" transform="translate(-3 123) scale(.55)"/>
+      </g>
+    </svg>
+
+    <svg class="sunbeams" viewBox="0 0 1440 800" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 35L230 20L1174 795H619ZM0 156L170 140L720 800H505ZM195 71L241 101L1055 797H969Z" fill="#fff3be" opacity=".2"/>
+      <g fill="#fff7da">
+        <circle cx="319" cy="202" r="4"/><circle cx="442" cy="246" r="3"/>
+        <circle cx="394" cy="334" r="5"/><circle cx="474" cy="382" r="2"/>
+        <circle cx="527" cy="229" r="3"/><circle cx="285" cy="309" r="2"/>
+        <circle cx="1064" cy="264" r="4"/><circle cx="1136" cy="316" r="3"/>
+      </g>
+    </svg>
+    <svg class="floor art" viewBox="0 0 1440 300" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M-5 3Q520 8 1445 2V301H-5Z" fill="#dba46c"/>
+      <path d="M-4 0L1444 0V34L-4 40Z" fill="#edc58c"/>
+      <path d="M-4 15L1444 12M-4 36L1444 33" stroke="#a46b42"/>
+      <path d="M-7 43L1447 40V65H-7Z" fill="#aa6c41" opacity=".22" stroke="none"/>
+      <path d="M-5 99L1444 95M-5 172L1445 168M-5 270L1445 263M188 39L121 98M958 34L993 96M369 99L316 172M1203 95L1292 169M78 172L-33 254M1047 169L1131 265M582 170L536 269M211 270L177 310M1321 264L1401 307" stroke="#ad7549" stroke-width="2.5"/>
+      <path d="M14 66Q108 59 122 69T28 80M502 58L801 61M1059 78Q1155 67 1255 79T1433 72M10 136Q122 127 219 144M38 149L123 150M1173 123Q1252 107 1324 127T1440 131M1214 143L1392 140M25 215Q121 223 316 209M1174 223Q1301 207 1438 214M1291 240L1434 235" stroke="#b87c4c" stroke-width="2"/>
+      <path d="M114 259Q-16 210 168 160Q516 82 1082 128Q1390 155 1347 243Q1303 312 739 329Q276 327 114 259Z" fill="#bf6b4e" stroke="#75442f"/>
+      <path d="M156 249Q31 206 221 169Q646 93 1120 151Q1319 177 1307 225Q1287 290 751 304Q354 308 156 249Z" stroke="#e9b679" stroke-width="10"/>
+      <path d="M175 235Q111 207 277 180Q635 127 1124 168Q1261 185 1247 224Q1215 278 762 283Q382 283 175 235Z" stroke="#8e4639" stroke-dasharray="8 8"/>
+      <path d="M77 200l-46-7M75 212l-48-2M84 227l-45 5M101 244l-41 10M128 258l-37 16M1362 195l47-7M1368 206h43M1362 223l45 4M1355 239l47 11M1338 253l43 14" stroke="#a95943" stroke-width="5"/>
+    </svg>
+
+    <div class="room-intro">
+      <h1 id="room-title">
+        <svg aria-hidden="true"><use href="#rays"/></svg>
+        <span>The tiny creatures living among us</span>
+        <svg aria-hidden="true"><use href="#rays"/></svg>
+      </h1>
+      <p>Move the lens over Mochi. Five of them live here.</p>
+    </div>
+    <div class="cat-map" id="cat-map">
+      <svg class="cushion art" viewBox="0 0 1200 244" aria-hidden="true">
+        <ellipse cx="588" cy="199" rx="574" ry="39" fill="#552f24" stroke="none" opacity=".23"/>
+        <path d="M39 78Q12 97 21 150Q32 202 138 214Q579 250 1048 212Q1168 201 1180 151Q1192 107 1153 79Z" fill="url(#cushion-side)" stroke-width="4"/>
+        <path d="M33 87Q73 21 285 16Q584-5 921 19Q1103 23 1162 76Q1204 123 1112 149Q712 211 181 161Q37 147 33 87Z" fill="url(#cushion-paint)" stroke-width="4"/>
+        <path d="M34 90Q51 152 221 165Q625 202 1025 163Q1172 149 1174 97" stroke="#edc785" stroke-width="7"/>
+        <path d="M39 103Q66 168 250 179Q658 209 1058 171Q1153 160 1175 123" stroke="#314f48" stroke-width="2.5" stroke-dasharray="7 10"/>
+        <path d="M105 62Q177 19 443 24M862 40Q1030 36 1120 81" stroke="#c3d1a9" stroke-width="9" opacity=".7"/>
+        <path d="M111 150l18 18M103 150l8 19M427 186l-11 32M445 185l-9 17M1080 165l-11 22M1112 155l-4 13" stroke="#365b50"/>
+        <ellipse cx="604" cy="111" rx="465" ry="53" fill="#385347" stroke="none" opacity=".22"/>
+      </svg>
+      <img class="mochi" src="assets/cast/mochi-asleep-still.webp" width="1143" height="436" fetchpriority="high" alt="Mochi, a cream and ginger cat, asleep with her head on her paws.">
+      <div class="sleep" aria-hidden="true"><span>z</span><span>z</span><span>z</span></div>
+      <div class="spots enhanced">
+        <button class="spot" style="--x:38%;--y:22%" data-find="pip" aria-label="Look for Pip in the fur"></button>
+        <button class="spot" style="--x:45%;--y:62%" data-find="noodle" aria-label="Look for Noodle in the gut"></button>
+        <button class="spot" style="--x:71%;--y:12%" data-find="waffle" aria-label="Look for Waffle in the ear"></button>
+        <button class="spot" style="--x:14%;--y:48%" data-find="lime" aria-label="Look for Lime on a hair"></button>
+        <button class="spot" style="--x:60%;--y:45%" data-find="cashew" aria-label="Look for Cashew in the gut"></button>
+      </div>
+      <a class="optic cat-optic profile-link" id="lens" href="#pip" aria-describedby="lens-help" aria-label="Meet Pip, the cat flea">
+        <span class="handle"></span>
+        <span class="pane">
+          <svg class="micro back" viewBox="0 0 300 300" aria-hidden="true"><use href="#fur-back"/></svg>
+          <img class="resident" src="assets/cast/pip-still.webp" width="460" height="346" alt="">
+          <svg class="micro front" viewBox="0 0 300 300" aria-hidden="true"><use href="#fur-front"/></svg>
+        </span>
+        <span class="find-tag"><span><strong>Pip</strong><small>Cat flea</small></span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span>
+      </a>
+      <span id="lens-help" class="sr-only">Use the arrow keys to move between the five creatures. Press Enter to meet one.</span>
+      <span id="find-announcement" class="sr-only" aria-live="polite"></span>
+    </div>
+
+    <svg class="yarn art" viewBox="0 0 320 180" aria-hidden="true">
+      <path d="M11 164Q82 110 123 149T237 161Q284 148 318 167" stroke="#934733" stroke-width="5"/>
+      <ellipse cx="207" cy="151" rx="98" ry="14" fill="#5b3425" opacity=".18" stroke="none"/>
+      <path d="M134 94Q133 24 203 17Q268 12 285 83Q298 146 231 156Q153 170 134 94Z" fill="#cf684e" stroke-width="3.5"/>
+      <g stroke="#8f4132" stroke-width="2.5">
+        <path d="M151 130Q141 74 199 20M168 144Q153 74 217 18M183 151Q177 77 233 22M201 157Q191 83 250 32M222 156Q204 83 266 45M250 151Q221 99 278 63"/>
+        <path d="M137 72Q196 67 272 131M142 55Q206 52 282 112M150 41Q212 40 285 94M173 27Q235 35 283 79M137 86Q194 92 257 145M153 127Q188 140 245 111M173 146Q226 147 275 117"/>
+      </g>
+      <path d="M148 62Q156 40 183 30M172 90Q187 51 210 37M230 50l30 21" stroke="#ed9b77" stroke-width="6"/>
+    </svg>
+    <button class="tour-toggle enhanced" aria-label="Pause the lens tour">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause-mark" d="M6 4h4v16H6zM14 4h4v16h-4z"/><path class="play-mark" d="M6 3l15 9-15 9z"/></svg>
+    </button>
+    <svg class="paper-edge" viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 19Q238-2 459 14T902 13T1221 10Q1328 6 1440 22V42H0Z"/>
+    </svg>
+  </section>
+
+  <section class="mochi-note wrap" aria-label="The creatures on Mochi">
+    <p>Mochi is playing every part at once. A real cat would rarely have all of them.</p>
+    <div class="friends">
+      <a class="profile-link" href="#pip"><img src="assets/cast/pip-still.webp" alt="">Pip</a>
+      <a href="noodle.html"><img src="assets/cast/noodle-still.webp" alt="">Noodle</a>
+      <a class="profile-link" href="#waffle"><img src="assets/cast/waffle-still.webp" alt="">Waffle</a>
+      <a class="profile-link" href="#lime"><img src="assets/cast/lime-still.webp" alt="">Lime</a>
+      <a class="profile-link" href="#cashew"><img src="assets/cast/cashew-still.webp" alt="">Cashew</a>
+    </div>
+  </section>
+
+  <section id="places" aria-labelledby="places-title">
+    <h2 class="wrap places-title" id="places-title">Where they live</h2>
+    <nav class="jumps" aria-label="Jump to a place">
+      <a href="#garden">Garden</a>
+      <a href="#moss">Moss</a>
+      <a href="#rumen">Cow</a>
+      <a href="#night">Sea</a>
+      <a href="#ancient">Ancient sea</a>
+    </nav>
+
+    <article class="world garden" id="garden" aria-labelledby="garden-title">
+      <svg class="landscape" viewBox="0 0 1440 820" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M-20 182Q71 123 140 163Q231 121 308 177H-20M622 111Q700 52 774 91Q844 27 923 84Q1012 63 1055 115Z" fill="#fff0c3" opacity=".8"/>
+        <path d="M-20 369Q170 179 403 299T845 296T1460 277V850H-20Z" fill="#a9ba78"/>
+        <path d="M-20 427Q198 265 553 384T1000 333T1460 341V850H-20Z" fill="#91a965"/>
+        <path d="M0 399L1440 391V426L0 434ZM0 498L1440 490V524L0 532Z" fill="#be8756" stroke="#825637" stroke-width="3"/>
+        <rect y="320" width="1440" height="238" fill="url(#fence)" transform="translate(0 0)"/>
+        <path d="M-20 538Q132 452 391 525T830 502T1460 513V840H-20Z" fill="#94ab59" stroke="#6b824b" stroke-width="3"/>
+        <path d="M-20 686Q263 611 594 688T1175 645T1460 650V840H-20Z" fill="#77944e"/>
+        <path d="M13 618q20-26 43 0M121 699q18-13 40 0M315 752q22-20 42 1M621 733q17-17 38 0M1162 700q19-24 40 1M1380 663q18-23 42-1" stroke="#48693e" stroke-width="4" fill="none"/>
+        <use href="#tuft" transform="translate(51 585) rotate(-8) scale(1.5)"/>
+        <use href="#tuft" transform="translate(1354 608) scale(1.8)"/>
+        <use href="#tuft" transform="translate(1250 570) scale(.9)"/>
+        <use href="#tuft" transform="translate(177 721) scale(.75)"/>
+      </svg>
+      <div class="garden-sun"></div>
+      <div class="spread">
+        <div class="world-copy">
+          <h3 id="garden-title">Biscuit’s garden</h3>
+          <p><a class="profile-link" href="#nacho">Nacho</a> lives between Biscuit’s toes. Some dogs’ paws smell like corn chips. Nobody has proved which microbe makes the smell, but Nacho is one of the suspects.</p>
+          <p>A bite from a mosquito like <a class="profile-link" href="#poppy">Poppy</a> can carry a heartworm like <a class="profile-link" href="#dilly">Dilly</a> to a dog.</p>
+        </div>
+        <div class="habitat garden-art">
+          <svg class="fill" viewBox="0 0 680 550" aria-hidden="true">
+            <ellipse cx="335" cy="474" rx="304" ry="32" fill="#40582b" opacity=".2"/>
+            <path d="M421 436Q592 513 673 403" fill="none" stroke="#523d27" stroke-width="2.5" stroke-dasharray="5 8"/>
+            <use href="#tuft" transform="translate(38 468) scale(.72)"/>
+            <use href="#tuft" transform="translate(614 487) scale(.62)"/>
+          </svg>
+          <a href="#biscuit" class="actor dog profile-link">
+            <img src="assets/cast/biscuit-still.webp" width="760" height="408" loading="lazy" alt="Biscuit the dog resting in the garden.">
+            <span class="scribble">Biscuit</span>
+          </a>
+          <a href="#poppy" class="actor mosquito profile-link">
+            <img src="assets/cast/poppy-still.webp" width="560" height="370" loading="lazy" alt="Poppy the mosquito hovering above Biscuit.">
+            <span class="scribble">Poppy</span>
+          </a>
+          <button class="spot enhanced" style="--x:73%;--y:80%" data-world-find="nacho" aria-label="Look between Biscuit’s toes"></button>
+          <button class="spot enhanced" style="--x:78%;--y:12%" data-world-find="dilly" aria-label="Follow the mosquito bite to Dilly"></button>
+        </div>
+        <div class="world-find">
+          <a class="optic profile-link" href="#nacho">
+            <span class="handle"></span>
+            <span class="pane">
+              <svg class="micro back" viewBox="0 0 300 300" aria-hidden="true"><use href="#fur-back"/></svg>
+              <img class="resident" src="assets/cast/nacho-still.webp" width="520" height="187" alt="">
+              <svg class="micro front" viewBox="0 0 300 300" aria-hidden="true"><use href="#fur-front"/></svg>
+            </span>
+            <span class="find-tag"><span><strong>Nacho</strong><small>Paw bacterium</small></span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+          <p class="world-caption" aria-live="polite">Between a dog’s toes.</p>
+        </div>
+      </div>
+      <svg class="join" viewBox="0 0 1440 126" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 31Q187 3 361 26T734 22T1081 19T1440 29V130H0Z" fill="#566e3a"/>
+        <path d="M0 46Q196 19 361 45T734 41T1081 39T1440 45V130H0Z" fill="#6a5139"/>
+        <rect y="44" width="1440" height="82" fill="url(#roots)"/>
+        <path d="M0 103Q173 62 361 100T738 93T1103 91T1440 100V130H0Z" fill="#466d4e"/>
+      </svg>
+    </article>
+
+    <article class="world moss" id="moss" aria-labelledby="moss-title">
+      <div class="moss-colour">
+        <svg class="landscape" viewBox="0 0 1440 820" preserveAspectRatio="none" aria-hidden="true">
+          <g fill="#cce5a3" opacity=".18">
+            <circle cx="106" cy="119" r="77"/><circle cx="362" cy="242" r="120"/>
+            <circle cx="617" cy="87" r="71"/><circle cx="847" cy="180" r="62"/>
+            <circle cx="1156" cy="94" r="126"/><circle cx="1381" cy="237" r="88"/>
+          </g>
+          <g opacity=".55">
+            <use href="#blade" transform="translate(45 547) rotate(-13) scale(2.1)"/>
+            <use href="#blade" transform="translate(140 536) rotate(12) scale(2.4)"/>
+            <use href="#blade" transform="translate(723 573) rotate(-21) scale(2.3)"/>
+            <use href="#blade" transform="translate(1380 539) rotate(7) scale(2.4)"/>
+          </g>
+          <path d="M-20 536Q105 355 225 463Q336 379 471 490Q576 392 706 465Q810 401 972 436Q1034 346 1172 436Q1345 353 1460 457V840H-20Z" fill="#4b7443" stroke="#345035" stroke-width="3"/>
+          <path d="M0 568Q120 492 258 558T617 539T971 548T1440 536V840H0Z" fill="#819f4f" stroke="#42603c" stroke-width="3"/>
+          <use href="#moss-clump" transform="translate(15 578) scale(1.6)"/>
+          <use href="#moss-clump" transform="translate(267 621) scale(1.25)"/>
+          <use href="#moss-clump" transform="translate(650 572) scale(1.45)"/>
+          <use href="#moss-clump" transform="translate(1227 619) scale(1.8)"/>
+          <path d="M-20 707Q205 624 382 682T746 680T1076 653T1460 678V840H-20Z" fill="#386340" stroke="#2b5136" stroke-width="3"/>
+          <use href="#moss-clump" transform="translate(15 795) scale(1.9)"/>
+          <use href="#moss-clump" transform="translate(251 789) scale(1.3)"/>
+          <use href="#moss-clump" transform="translate(1160 789) scale(1.45)"/>
+          <use href="#moss-clump" transform="translate(1359 780) scale(1.8)"/>
+        </svg>
+      </div>
+      <div class="rain" aria-hidden="true"></div>
+      <div class="spread">
+        <div class="world-copy">
+          <h3 id="moss-title">A drop of water on moss</h3>
+          <p>When the moss dries, <a class="profile-link" href="#teddy">Teddy</a> pulls in her head and legs. She can wait like that for years. Rain wakes her.</p>
+          <p><a class="profile-link" href="#willow">Willow</a> sits beside Peanut’s brain. Scientists think she makes the ant climb a blade of grass and bite down as the evening cools.</p>
+        </div>
+        <div class="habitat moss-art">
+          <svg class="fill art" viewBox="0 0 680 550" aria-hidden="true">
+            <g class="vegetation">
+              <use href="#moss-clump" transform="translate(61 495) scale(1.55)"/>
+              <use href="#moss-clump" transform="translate(244 516) scale(1.45)"/>
+              <path d="M267 495Q293 171 565 102Q365 233 324 497Z" fill="#adbf59" stroke="#354a24" stroke-width="4"/>
+              <path d="M290 491Q322 209 547 111" stroke="#63803c"/>
+              <path d="M309 415Q346 231 479 159" stroke="#dfe68b" stroke-width="4"/>
+              <use href="#moss-sprig" transform="translate(203 491) rotate(-25) scale(1.4)"/>
+            </g>
+            <g class="drops">
+              <path d="M100 412Q56 354 133 278Q172 243 176 204Q196 250 224 281Q312 380 246 425Q174 466 100 412Z" fill="#b0e0c6" fill-opacity=".84" stroke="#315c52" stroke-width="4"/>
+              <path d="M126 302Q91 339 101 373M145 283l8-12" stroke="#f8f6dc" stroke-width="10"/>
+              <path d="M118 407Q170 443 226 411" stroke="#73b3a2" stroke-width="5"/>
+              <ellipse cx="72" cy="418" rx="19" ry="13" fill="#b7e5c6" stroke="#396958"/>
+              <ellipse cx="307" cy="351" rx="12" ry="21" transform="rotate(12 307 351)" fill="#c6ead0" stroke="#396958"/>
+              <path d="M62 415l6-3M304 341l-2 8" stroke="#fffde6" stroke-width="4"/>
+            </g>
+            <path d="M530 85Q649 132 645 235" stroke="#eef0bf" stroke-width="2.8" stroke-dasharray="5 9"/>
+          </svg>
+          <a class="actor ant profile-link" href="#peanut">
+            <img src="assets/cast/peanut-still.webp" width="560" height="283" loading="lazy" alt="Peanut the wood ant biting the tip of the grass.">
+            <span class="scribble">Peanut</span>
+          </a>
+          <a class="actor snail profile-link" href="#button">
+            <img src="assets/cast/button-still.webp" width="520" height="331" loading="lazy" alt="Button the land snail at the foot of the grass.">
+            <span class="scribble">Button</span>
+          </a>
+          <button class="spot enhanced" style="--x:26%;--y:64%" data-world-find="teddy" aria-label="Look for Teddy in the moss"></button>
+          <button class="spot enhanced" style="--x:79%;--y:16%" data-world-find="willow" aria-label="Look for Willow inside Peanut’s head"></button>
+        </div>
+        <div class="world-find">
+          <a class="optic profile-link" href="#teddy">
+            <span class="handle"></span>
+            <span class="pane">
+              <svg class="micro back" viewBox="0 0 300 300" aria-hidden="true"><use href="#drop-back"/></svg>
+              <img class="resident" src="assets/cast/teddy-still.webp" width="620" height="280" alt="">
+              <svg class="micro front" viewBox="0 0 300 300" aria-hidden="true"><use href="#drop-front"/></svg>
+            </span>
+            <span class="find-tag"><span><strong>Teddy</strong><small>Water bear</small></span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span>
+          </a>
+          <p class="world-caption" aria-live="polite">In a drop of water on moss.</p>
+          <button class="primary enhanced" id="weather">Dry the moss</button>
+          <noscript><img class="static-tun" src="assets/cast/teddy-tun.webp" width="320" height="192" alt="Teddy curled up in the dry moss."></noscript>
+        </div>
+      </div>
+      <svg class="join" viewBox="0 0 1440 126" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 60Q200 14 424 55T798 62T1162 43T1440 53V130H0Z" fill="#6b915b"/>
+        <path d="M0 95Q190 55 371 88T759 87T1156 78T1440 83V130H0Z" fill="#b8d8bd"/>
+        <path d="M0 112Q190 69 371 104T759 103T1156 92T1440 103V130H0Z" fill="#c7dfc0"/>
+      </svg>
+    </article>
+
+    <article id="rumen" class="world cow" aria-labelledby="cow-title">
+      <div class="meadow">
+        <svg class="landscape" viewBox="0 0 1440 510" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M-30 147Q35 84 113 113Q160 51 248 104Q309 86 361 141ZM827 126Q918 48 1003 96Q1072 21 1130 78Q1210 41 1310 119Z" fill="#eaf0cf"/>
+          <path d="M-20 295Q253 167 545 292T1077 244T1460 265V550H-20Z" fill="#90b37c"/>
+          <path d="M-20 335Q245 239 541 331T983 325T1460 310V550H-20Z" fill="#759b5b"/>
+          <path d="M-20 405Q260 326 582 394T1090 393T1460 377V550H-20Z" fill="#a1b956" stroke="#789445" stroke-width="3"/>
+          <use href="#tuft" transform="translate(63 441) scale(1.1)"/>
+          <use href="#tuft" transform="translate(1305 439) scale(1.3)"/>
+          <use href="#tuft" transform="translate(1380 450) scale(.7)"/>
+          <path d="M118 430l12-22 8 21 14-14M1231 455l11-22 7 16 15-19M987 428l11-21 10 18" fill="none" stroke="#53723b" stroke-width="4"/>
+        </svg>
+        <div class="meadow-inner">
+          <a class="clover actor profile-link" href="#clover">
+            <img src="assets/cast/clover-still.webp" width="900" height="586" loading="lazy" alt="Clover, a brown and white cow, standing in a meadow.">
+            <span class="scribble">Clover</span>
+            <svg class="belly-line" viewBox="0 0 900 586" aria-hidden="true">
+              <ellipse cx="395" cy="295" rx="122" ry="82" fill="#f7b594" fill-opacity=".35" stroke="#fff1c6" stroke-width="5" stroke-dasharray="10 9"/>
+              <path d="M395 377Q375 495 469 630" fill="none" stroke="#fff1c6" stroke-width="5" stroke-dasharray="10 9"/>
+            </svg>
+          </a>
+          <div class="world-copy">
+            <h3 id="cow-title">A cow needs help to eat grass.</h3>
+            <p>On her own, Clover can’t break down the toughest part of grass.</p>
+          </div>
+        </div>
+      </div>
+      <div class="rumen-cut">
+        <svg class="cut-edge" viewBox="0 0 1440 184" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 9Q214 55 364 27T718 39T1115 25T1440 29V186H0Z" fill="#745039"/>
+          <path d="M0 16Q214 62 364 34T718 46T1115 32T1440 36" stroke="#496938" stroke-width="12" fill="none"/>
+          <path d="M0 36Q200 88 353 55T690 62T1090 55T1440 60V187H0Z" fill="#bd6957" stroke="#814739" stroke-width="4"/>
+          <path d="M0 67Q126 166 206 100T369 102T542 90T722 112T891 96T1069 114T1251 87T1440 103V187H0Z" fill="#edaa8b" stroke="#a45849" stroke-width="3"/>
+          <path d="M0 105Q101 197 200 142T369 143T542 127T722 152T891 135T1069 155T1251 128T1440 138V187H0Z" fill="#f6c49e"/>
+          <path d="M16 86Q100 154 172 118M248 86Q311 50 352 100M420 130Q485 145 530 99M775 140Q825 82 869 110M1100 105Q1162 156 1243 101M1321 108Q1378 150 1426 116" fill="none" stroke="#ffd2a9" stroke-width="10" stroke-linecap="round"/>
+        </svg>
+        <div class="rumen-inner">
+          <div class="grass-meal">
+            <svg class="fill art" viewBox="0 0 610 390" aria-hidden="true">
+              <use href="#blade" transform="translate(525 270) rotate(-66) scale(2.2)"/>
+              <use href="#blade" transform="translate(506 251) rotate(-87) scale(2.02)"/>
+              <use href="#blade" transform="translate(77 312) rotate(59) scale(2.19)"/>
+              <path d="M84 207L484 264M117 167L488 248M123 292L470 118" stroke="#e0d28c" stroke-width="3"/>
+              <path d="M128 329q12-20 31-15M468 99l16-16M109 138l15 7" stroke="#8d6e46" stroke-width="3"/>
+            </svg>
+            <a class="optic profile-link" href="#pesto">
+              <span class="handle"></span>
+              <span class="pane">
+                <svg class="micro back" viewBox="0 0 300 300" aria-hidden="true"><use href="#gut-back"/><use href="#blade" transform="translate(279 217) rotate(-78) scale(1.3)"/></svg>
+                <img class="resident" src="assets/cast/pesto-still.webp" width="560" height="205" loading="lazy" alt="">
+                <svg class="micro front" viewBox="0 0 300 300" aria-hidden="true"><use href="#gut-front"/></svg>
+              </span>
+              <span class="find-tag"><span><strong>Pesto</strong><small>Grass-digesting bacterium</small></span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span>
+            </a>
+          </div>
+          <div class="world-copy">
+            <p>The rumen is the biggest part of a cow’s stomach. Billions of microbes in every spoonful of Clover’s rumen break down the grass for her.</p>
+            <p><a class="profile-link" href="#pesto">Pesto</a> cuts tough grass fibre into sugar. What she and the others leave behind gives Clover most of her energy.</p>
+          </div>
+        </div>
+        <svg class="rumen-bottom" viewBox="0 0 1440 154" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M-20 160Q-35 30 54 32Q122 32 104 105Q181-25 237 50Q259 88 236 116Q332 15 385 66Q428 97 404 127Q528-14 573 59Q591 88 563 114Q649 22 707 71Q754 103 736 140Q813 3 884 47Q931 78 891 118Q1034-13 1072 59Q1085 86 1067 116Q1161-17 1246 49Q1270 79 1246 118Q1394-38 1460 40V165Z" fill="#dc8872" stroke="#a15649" stroke-width="4"/>
+          <path d="M0 122Q74 83 142 118T310 110T477 126T637 106T810 120T1012 101T1188 110T1440 105V160H0Z" fill="#a8554f"/>
+          <path d="M15 80Q54 5 89 58M160 68Q215-10 229 63M457 87Q560-22 563 75M810 77Q845 15 882 55M1182 51Q1226 12 1239 68" fill="none" stroke="#ffc5a2" stroke-width="10" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </article>
+
+    <article id="night" class="world night" aria-labelledby="night-title">
+      <svg class="waterline" viewBox="0 0 1440 126" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 0H1440V36Q1340 68 1238 40T1039 41T826 37T618 48T404 39T197 47T0 40Z" fill="#a8554f"/>
+        <path d="M0 40Q99 69 197 47T404 39T618 48T826 37T1039 41T1238 40T1440 36V125H0Z" fill="#2b6977"/>
+        <path d="M0 42Q99 71 197 49T404 41T618 50T826 39T1039 43T1238 42T1440 38" fill="none" stroke="#b3ded4" stroke-width="4"/>
+        <path d="M0 74Q114 112 224 76T454 76T709 75T943 83T1192 74T1440 69V128H0Z" fill="#103c51"/>
+        <path d="M63 83q49 14 94 4M338 65q57-16 114 2M754 70q55-16 114 2M1038 83q55 13 104-5M1325 68l71 3" fill="none" stroke="#79bcbf" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <div class="sea-top">
+        <svg class="landscape" viewBox="0 0 1440 520" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M130 0H318L620 520H314ZM486 0H568L788 520H677ZM1002 0H1137L1413 520H1186Z" fill="#72d4d3" opacity=".07"/>
+          <use href="#bubbles" transform="translate(126 344) scale(1.3)" opacity=".6"/>
+          <use href="#bubbles" transform="translate(1234 250) scale(.9)" opacity=".65"/>
+          <use href="#bubbles" transform="translate(665 179) scale(.6)" opacity=".45"/>
+          <use href="#kelp" transform="translate(27 514) rotate(6) scale(1.1)" opacity=".65"/>
+          <use href="#kelp" transform="translate(1410 567) rotate(-14) scale(1.3)" opacity=".55"/>
+        </svg>
+        <div class="sea-intro">
+          <div class="world-copy">
+            <h3 id="night-title">A little squid hides by turning on a light.</h3>
+            <p>Millions of glowing bacteria live in a pocket in <a class="profile-link" href="#dumpling">Dumpling’s</a> belly.</p>
+          </div>
+          <a class="actor squid profile-link" href="#dumpling">
+            <img src="assets/cast/dumpling-still.webp" width="720" height="376" loading="lazy" alt="Dumpling, a little speckled bobtail squid, swimming at night.">
+            <span class="scribble">Dumpling</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="underwater">
+        <svg class="deep-art landscape" viewBox="0 0 1440 780" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M58 0L420 0L42 685H0V301ZM535 0H660L966 780H790ZM700 0H754L1184 780H1036Z" fill="#5fb6cc" opacity=".055"/>
+          <use href="#bubbles" transform="translate(85 303)" opacity=".55"/>
+          <use href="#bubbles" transform="translate(760 561) scale(.7)" opacity=".45"/>
+          <use href="#bubbles" transform="translate(1360 426) scale(1.2)" opacity=".55"/>
+          <path d="M-10 648Q175 529 380 639T785 657T1110 647T1450 615V807H-10Z" fill="#0d3344"/>
+          <use href="#kelp" transform="translate(67 761) rotate(-5) scale(1.35)"/>
+          <use href="#kelp" transform="translate(170 783) rotate(16) scale(.9)"/>
+          <use href="#kelp" transform="translate(1372 754) rotate(13) scale(1.36)"/>
+          <use href="#kelp" transform="translate(1243 785) rotate(-13) scale(.85)"/>
+          <path d="M0 727Q156 643 322 713T667 723T1005 721T1440 686V800H0Z" fill="#081f31"/>
+        </svg>
+        <div class="fish-view">
+          <div class="pool" role="img" aria-label="Looking up from below, Dumpling makes a dark shape against the moonlit water.">
+            <svg class="ripples fill" viewBox="0 0 700 700" aria-hidden="true">
+              <g fill="none" stroke-linecap="round">
+                <path d="M99 339Q57 247 166 149T411 88M563 168Q647 248 607 371T482 568M345 619Q167 615 102 462" stroke="#75bed6" stroke-width="7" opacity=".4"/>
+                <path d="M154 203Q250 87 368 109M454 121Q579 173 589 301M572 415Q509 566 369 576M252 568Q110 516 107 382" stroke="#c6eff2" stroke-width="4" opacity=".6"/>
+                <path d="M170 160Q198 127 242 121M298 90Q333 81 371 87M539 158q49 35 60 74M612 309q9 36-6 78M525 508q-27 32-64 46M185 513q-28-19-41-42" stroke="#e0f6ed" stroke-width="6" opacity=".5"/>
+                <path d="M198 110Q332 32 484 116M629 208Q691 394 542 534M392 648Q232 664 124 531M76 415Q35 290 114 192" stroke="#4596b7" stroke-width="3" opacity=".75"/>
+                <path d="M81 292q-8-56 28-101M534 116l30 22M529 558l-34 22M127 467l-13-28" stroke="#9fd8ea" stroke-width="3"/>
+              </g>
+              <g fill="#d6f6f0" opacity=".6">
+                <circle cx="161" cy="164" r="4"/><circle cx="209" cy="138" r="2"/>
+                <circle cx="101" cy="236" r="5"/><circle cx="563" cy="457" r="3"/>
+                <circle cx="586" cy="420" r="5"/><circle cx="383" cy="588" r="3"/>
+              </g>
+            </svg>
+            <div class="squid-pair">
+              <img class="below-dark" src="assets/cast/squid-below-dark-still.webp" width="620" height="423" loading="lazy" alt="">
+              <img class="below-lit" src="assets/cast/squid-below-lit-still.webp" width="620" height="423" loading="lazy" alt="">
+            </div>
+            <svg class="looking-fish fill" viewBox="0 0 700 700" aria-hidden="true">
+              <use href="#fish" transform="translate(418 564) rotate(22) scale(1.5)"/>
+              <use href="#fish" transform="translate(253 600) rotate(-21) scale(-.85 .85)"/>
+              <path d="M440 546l-6-15M453 551l5-18M466 555l11-11" stroke="#8cbcbf" stroke-width="3" stroke-linecap="round" fill="none"/>
+            </svg>
+          </div>
+          <p class="view-caption scribble">The view from below</p>
+          <noscript>
+            <div class="pool static-lit"><div class="squid-pair"><img src="assets/cast/squid-below-lit-still.webp" width="620" height="423" alt="Dumpling’s light matches the blue water behind her."></div></div>
+          </noscript>
+        </div>
+        <div class="light-story">
+          <div class="world-find">
+            <a class="optic profile-link" href="#twinkle">
+              <span class="handle"></span>
+              <span class="pane twinkle-pane">
+                <span class="sisters" aria-hidden="true"></span>
+                <img class="resident glow" src="assets/cast/twinkle-still.webp" width="560" height="560" loading="lazy" alt="">
+              </span>
+              <span class="find-tag"><span><strong>Twinkle</strong><small>Glowing bacterium</small></span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span>
+            </a>
+          </div>
+          <div class="world-copy">
+            <p>Alone, <a class="profile-link" href="#twinkle">Twinkle</a> stays dark. Together, she and her sisters light up.</p>
+            <p>Their glow shines down like moonlight, and Dumpling’s dark shape fades away. Scientists think this hides her from hungry fish below.</p>
+          </div>
+          <button class="primary enhanced light-button" id="light">Turn on her light</button>
+          <span class="sr-only" id="light-result" aria-live="polite"></span>
+        </div>
+      </div>
+      <svg class="join" viewBox="0 0 1440 126" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 51Q180 7 367 43T719 42T1102 30T1440 45V130H0Z" fill="#185060"/>
+        <path d="M0 80Q168 35 365 76T708 70T1107 66T1440 73V130H0Z" fill="#337d82"/>
+        <path d="M0 105Q189 64 380 100T732 96T1104 89T1440 98V130H0Z" fill="#599f99"/>
+      </svg>
+    </article>
+
+    <article id="ancient" class="world ancient" aria-labelledby="ancient-title">
+      <div class="old-sea">
+        <svg class="landscape" viewBox="0 0 1440 690" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M50 0H303L643 690H211ZM624 0H767L970 690H822ZM1051 0H1285L1440 480V690H1327Z" fill="#fff0b8" opacity=".16"/>
+          <path d="M0 411Q232 345 423 421T859 400T1440 385V710H0Z" fill="#b69e6b" stroke="#8f7d54" stroke-width="3"/>
+          <path d="M0 462Q207 399 567 488T1051 451T1440 439V710H0Z" fill="#e3c68d" stroke="#a98554" stroke-width="3"/>
+          <use href="#kelp" transform="translate(63 454) rotate(-9) scale(.96)"/>
+          <use href="#kelp" transform="translate(1360 462) rotate(13) scale(1.1)"/>
+          <use href="#bubbles" transform="translate(189 319) scale(.8)" opacity=".65"/>
+          <use href="#bubbles" transform="translate(1224 245) scale(1.2)" opacity=".7"/>
+          <path d="M0 602Q179 513 444 598T910 573T1440 567V705H0Z" fill="#d4aa70"/>
+          <path d="M31 607Q126 577 217 594M610 629Q767 565 918 594M1167 583Q1306 535 1437 551" fill="none" stroke="#f7dca6" stroke-width="6" stroke-linecap="round"/>
+          <use href="#disc" transform="translate(103 530) scale(.56 .43)"/>
+          <use href="#edge-disc" transform="translate(267 614) rotate(-8) scale(.9)"/>
+          <use href="#disc" transform="translate(809 550) scale(.38 .27)"/>
+          <use href="#edge-disc" transform="translate(1107 606) rotate(14) scale(.7)"/>
+          <use href="#disc" transform="translate(1335 511) scale(.85 .69)"/>
+        </svg>
+        <div class="old-sea-inner">
+          <div class="world-copy">
+            <h3 id="ancient-title">The Great Pyramid is full of tiny seashells.</h3>
+            <p>About fifty million years ago, the desert was a warm sea floor. <a class="profile-link" href="#penny">Penny</a> lived there.</p>
+            <p>She was one single cell, as wide as a coin. Her flat, round shell had many little rooms.</p>
+          </div>
+          <div class="penny-scene">
+            <svg class="fill" viewBox="0 0 650 460" aria-hidden="true">
+              <path d="M33 370Q66 318 165 321T384 359Q423 391 332 407T67 398Z" fill="#8a6640" opacity=".25"/>
+              <use href="#edge-disc" transform="translate(119 398) rotate(-12) scale(.92)"/>
+              <use href="#disc" transform="translate(335 394) rotate(14) scale(.73 .51)"/>
+              <path d="M217 241Q378 120 485 207" stroke="#59442b" stroke-width="2.5" stroke-dasharray="6 8" fill="none"/>
+            </svg>
+            <a class="actor living-penny profile-link" href="#penny">
+              <img src="assets/cast/penny-still.webp" width="560" height="522" loading="lazy" alt="Penny alive on the warm sea floor, with fine threads spreading from her flat round shell.">
+              <span class="scribble">Penny</span>
+            </a>
+            <a class="optic profile-link cut-lens" href="#penny">
+              <span class="handle"></span>
+              <span class="pane penny-pane">
+                <img class="resident wide" src="assets/cast/penny-cut-still.webp" width="620" height="617" loading="lazy" alt="Penny’s opened shell, showing all its little rooms.">
+              </span>
+              <span class="find-tag"><span><strong>Penny</strong><small>Inside her shell</small></span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="time-passage">
+        <div class="time-stage">
+          <div class="desert">
+            <svg class="landscape" viewBox="0 0 1440 850" preserveAspectRatio="none" aria-hidden="true">
+              <rect width="1440" height="850" fill="url(#sunset)"/>
+              <path d="M0 255Q201 290 393 231T777 244T1105 211T1440 228" fill="none" stroke="#ffd49b" stroke-width="23" opacity=".3"/>
+              <path d="M0 379Q183 364 346 393T685 374T1124 358T1440 361V870H0Z" fill="#c78055" opacity=".4"/>
+              <path d="M0 537Q267 447 524 519T928 503T1440 502V875H0Z" fill="#cf8a55"/>
+              <path d="M0 616Q252 557 501 616T968 572T1440 580V870H0Z" fill="#e2ad68"/>
+              <path d="M0 699Q232 620 531 694T991 664T1440 693V875H0Z" fill="#f0c885"/>
+              <path d="M0 767Q158 687 413 749T886 736T1440 739V880H0Z" fill="#dda366"/>
+              <path d="M22 747Q162 686 346 725M921 716Q1092 673 1201 692M1012 792Q1161 741 1428 794" stroke="#ae6f48" stroke-width="4" fill="none"/>
+            </svg>
+            <div class="setting-sun"></div>
+            <div class="desert-copy world-copy">
+              <p>The water left. People cut the stone into more than two million blocks for the Great Pyramid.</p>
+            </div>
+            <svg class="pyramid" viewBox="0 0 1030 600" role="img" aria-label="The Great Pyramid at sunset, built from blocks speckled with little round shells.">
+              <defs>
+                <clipPath id="bright-face"><path d="M16 532L476 43L778 568Z"/></clipPath>
+                <clipPath id="dark-face"><path d="M476 43L1014 498L778 568Z"/></clipPath>
+              </defs>
+              <path d="M14 534L482 45L1017 499L779 574Z" fill="#885039" stroke="#74452e" stroke-width="6" stroke-linejoin="round"/>
+              <path d="M16 532L476 43L778 568Z" fill="url(#sun-face)"/>
+              <g clip-path="url(#bright-face)">
+                <g transform="matrix(1 .046 0 1 0 -26)">
+                  <rect width="840" height="650" fill="url(#blocks)"/>
+                  <rect width="840" height="650" fill="url(#fossils)" opacity=".74"/>
+                </g>
+                <path d="M26 526L477 45L529 142L492 118L449 143L380 205L311 238L255 319L177 371L124 451Z" fill="#ffde96" opacity=".16"/>
+              </g>
+              <path d="M476 43L1014 498L778 568Z" fill="url(#shadow-face)"/>
+              <g clip-path="url(#dark-face)">
+                <g transform="matrix(.8 -.24 0 1 402 114)">
+                  <rect x="-160" y="-100" width="1040" height="800" fill="url(#blocks)" opacity=".89"/>
+                  <rect x="-160" y="-100" width="1040" height="800" fill="url(#fossils)" opacity=".4"/>
+                </g>
+              </g>
+              <path d="M16 532L476 43L1014 498L778 568ZM476 43L778 568" fill="none" stroke="#75432e" stroke-width="4" stroke-linejoin="round"/>
+              <path d="M30 527L476 49" stroke="#ffdf9f" stroke-width="5"/>
+              <path d="M0 540Q173 513 394 554T798 557T1030 518V605H0Z" fill="#e6b06c"/>
+              <path d="M44 558Q167 536 328 565T639 581M833 567l136-25" fill="none" stroke="#ae7049" stroke-width="3"/>
+            </svg>
+            <a class="actor camel profile-link" href="#pancake">
+              <img src="assets/cast/pancake-still.webp" width="820" height="678" loading="lazy" alt="Pancake the camel standing in front of the Great Pyramid.">
+              <span class="scribble">Pancake</span>
+            </a>
+            <svg class="near-stone" viewBox="0 0 490 222" aria-hidden="true">
+              <path d="M10 81L120 17L472 51L392 121Z" fill="#f0c988" stroke="#815337" stroke-width="4"/>
+              <path d="M10 81L392 121L389 228H0Z" fill="#d5a16b" stroke="#815337" stroke-width="4"/>
+              <path d="M392 121L472 51L490 205L389 228Z" fill="#a96d4b" stroke="#815337" stroke-width="4"/>
+              <path d="M10 81L392 121L389 228H0Z" fill="url(#fossils)" opacity=".7"/>
+              <use href="#disc" transform="translate(97 149) scale(.65)"/>
+              <use href="#edge-disc" transform="translate(194 185) rotate(10) scale(.7)"/>
+              <use href="#disc" transform="translate(308 169) scale(.43)"/>
+              <use href="#edge-disc" transform="translate(231 74) rotate(5) scale(.8)"/>
+              <path d="M16 92L387 132M32 205l33-8M261 189l16 6" stroke="#f6cf95" stroke-width="4" fill="none"/>
+            </svg>
+          </div>
+          <div class="sediment">
+            <svg class="landscape" viewBox="0 0 1440 800" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="old-water" x2="0" y2="1">
+                  <stop stop-color="#d4aa70"/><stop offset=".18" stop-color="#98c4aa"/>
+                  <stop offset=".7" stop-color="#5c9c96"/><stop offset="1" stop-color="#d4aa70"/>
+                </linearGradient>
+              </defs>
+              <rect width="1440" height="800" fill="url(#old-water)"/>
+              <path d="M113 0H285L600 800H325ZM596 0H675L994 800H858ZM1110 0H1260L1440 525V800H1351Z" fill="#fff1bb" opacity=".12"/>
+              <path d="M0 607Q255 524 457 606T900 601T1440 572V850H0Z" fill="#ddba7e"/>
+              <use href="#kelp" transform="translate(83 645) rotate(-7) scale(1.15)"/>
+              <use href="#kelp" transform="translate(1340 607) rotate(12) scale(.9)"/>
+              <use href="#disc" transform="translate(236 362) rotate(-12) scale(.63 .53)"/>
+              <use href="#edge-disc" transform="translate(343 202) rotate(19) scale(.7)"/>
+              <use href="#disc" transform="translate(1090 289) scale(.43 .39)"/>
+              <use href="#edge-disc" transform="translate(1213 440) rotate(-16) scale(.9)"/>
+            </svg>
+            <div class="shell-rain" aria-hidden="true"></div>
+            <p class="sediment-copy">Millions of empty shells piled up. Pressed together, they turned to stone.</p>
+            <img class="pile" src="assets/cast/penny-pile-still.webp" width="1100" height="343" loading="lazy" alt="A heap of flat, coin-shaped shells on the sea floor.">
+            <svg class="strata" viewBox="0 0 1440 388" preserveAspectRatio="none" role="img" aria-label="Layers of stone with little shells pressed into them.">
+              <path d="M0 47Q218 101 380 52T722 43T1085 59T1440 34V400H0Z" fill="#d3b184" stroke="#805b43" stroke-width="4"/>
+              <path d="M0 104Q200 141 390 104T717 92T1083 114T1440 94V400H0Z" fill="#b8895e"/>
+              <path d="M0 153Q223 197 410 160T736 144T1110 164T1440 150V400H0Z" fill="#e3bf8a"/>
+              <path d="M0 223Q198 256 419 217T746 210T1114 231T1440 202V400H0Z" fill="#b47d53"/>
+              <path d="M0 297Q171 312 412 278T750 274T1110 294T1440 268V400H0Z" fill="#dba36b"/>
+              <path d="M0 47Q218 101 380 52T722 43T1085 59T1440 34V400H0Z" fill="url(#fossils)"/>
+              <path d="M0 126Q200 166 390 125T717 114T1083 134T1440 115M0 240Q198 274 419 237T746 229T1114 249T1440 221" fill="none" stroke="#85583f" stroke-width="4"/>
+              <use href="#disc" transform="translate(150 201) scale(.45)"/>
+              <use href="#edge-disc" transform="translate(505 105) rotate(-7) scale(.7)"/>
+              <use href="#disc" transform="translate(882 263) scale(.5)"/>
+              <use href="#edge-disc" transform="translate(1251 133) rotate(11) scale(.65)"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section id="size" class="size-journey" aria-labelledby="size-title">
+    <div class="wrap strip-heading">
+      <h2 id="size-title">How small they are</h2>
+      <div class="strip-buttons enhanced">
+        <button class="round previous" data-scroll="-1" aria-label="Previous size"><svg class="icon"><use href="#arrow"/></svg></button>
+        <button class="round" data-scroll="1" aria-label="Next size"><svg class="icon"><use href="#arrow"/></svg></button>
+      </div>
+    </div>
+    <div class="size-strip" tabindex="0" role="region" aria-label="Sizes from a ruler to single cells">
+      <figure class="size-stop">
+        <div class="comparison">
+          <div class="ruler-object ruler">
+            <span>0</span><span>5</span><span>10</span><span>15</span><span>20</span><span>25</span><span>30</span>
+          </div>
+          <div class="sample-lens two-samples">
+            <img src="assets/cast/noodle-still.webp" loading="lazy" alt="Noodle">
+            <img src="assets/cast/dilly-still.webp" loading="lazy" alt="Dilly">
+          </div>
+        </div>
+        <figcaption><h3>A 30 cm ruler</h3><p><a href="noodle.html">Noodle</a> can be 10 to 70 cm long. A grown female heartworm like <a class="profile-link" href="#dilly">Dilly</a> is as long as a ruler.</p></figcaption>
+      </figure>
+      <figure class="size-stop">
+        <div class="comparison">
+          <svg class="coin-object" viewBox="0 0 40 40" aria-label="A coin">
+            <circle cx="20" cy="21" r="18" fill="#ac7338" stroke="#68441e" stroke-width="2"/>
+            <circle cx="20" cy="18" r="17" fill="#e9ba60" stroke="#805325" stroke-width="2"/>
+            <circle cx="20" cy="18" r="13" fill="none" stroke="#fff0af" stroke-width="2" stroke-dasharray="2 2"/>
+            <path d="M15 24Q9 13 24 10Q30 19 15 24M14 27l9-14" fill="#cd943f" stroke="#78542b" stroke-width="1.5"/>
+          </svg>
+          <div class="sample-lens stone-sample"><img src="assets/cast/penny-still.webp" loading="lazy" alt="Penny"></div>
+        </div>
+        <figcaption><h3>A coin</h3><p><a class="profile-link" href="#penny">Penny</a> was a single cell as wide as a coin.</p></figcaption>
+      </figure>
+      <figure class="size-stop">
+        <div class="comparison">
+          <span class="sand-object" aria-label="A grain of sand"></span>
+          <div class="sample-lens moss-sample"><img src="assets/cast/teddy-still.webp" loading="lazy" alt="Teddy"></div>
+        </div>
+        <figcaption><h3>A grain of sand</h3><p><a class="profile-link" href="#teddy">Teddy</a> is about as small as a grain of sand.</p></figcaption>
+      </figure>
+      <figure class="size-stop">
+        <div class="comparison">
+          <span class="dot-object" aria-label="A tiny dot"></span>
+          <div class="sample-lens mite-sample">
+            <img src="assets/cast/waffle-still.webp" loading="lazy" alt="Waffle">
+            <img src="assets/cast/sprinkle-still.webp" loading="lazy" alt="Sprinkle">
+          </div>
+        </div>
+        <figcaption><h3>Half a millimetre</h3><p><a class="profile-link" href="#waffle">Waffle</a> and <a class="profile-link" href="#sprinkle">Sprinkle</a> are each about half a millimetre long.</p></figcaption>
+      </figure>
+      <figure class="size-stop">
+        <div class="comparison">
+          <svg class="empty-object" viewBox="0 0 90 60" aria-hidden="true">
+            <path d="M3 30Q44-10 87 30Q44 70 3 30Z" fill="#fff8de" stroke="#30251b" stroke-width="3"/>
+            <circle cx="45" cy="30" r="15" fill="#8ba797" stroke="#30251b" stroke-width="2"/>
+            <circle cx="45" cy="30" r="8" fill="#1e2a3a"/>
+            <circle cx="41" cy="26" r="3" fill="#fff"/>
+          </svg>
+          <div class="sample-lens cell-sample">
+            <img src="assets/cast/nacho-still.webp" loading="lazy" alt="Nacho">
+            <img src="assets/cast/pesto-still.webp" loading="lazy" alt="Pesto">
+            <img src="assets/cast/twinkle-still.webp" loading="lazy" alt="Twinkle">
+            <img src="assets/cast/popcorn-still.webp" loading="lazy" alt="Popcorn">
+            <img src="assets/cast/cashew-still.webp" loading="lazy" alt="Cashew">
+          </div>
+        </div>
+        <figcaption><h3>Too small to see</h3><p><a class="profile-link" href="#nacho">Nacho</a>, <a class="profile-link" href="#pesto">Pesto</a>, <a class="profile-link" href="#twinkle">Twinkle</a>, <a class="profile-link" href="#popcorn">Popcorn</a> and <a class="profile-link" href="#cashew">Cashew</a> are each a single cell.</p></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="guide" class="guide">
+    <div class="wrap">
+      <div class="guide-heading">
+        <div><h2>The field guide</h2><p>Find a creature by name, animal or place.</p></div>
+        <label class="search-box enhanced" for="search">
+          <svg class="icon" aria-hidden="true"><use href="#search-icon"/></svg>
+          <span class="sr-only">Search the field guide</span>
+          <input type="search" id="search" placeholder="Try cat, moss or tapeworm" autocomplete="off">
+        </label>
+      </div>
+      <div class="filters enhanced" role="group" aria-label="Filter by kind">
+        <button aria-pressed="true" data-kind="all">All</button>
+        <button aria-pressed="false" data-kind="worms">Worms and flukes</button>
+        <button aria-pressed="false" data-kind="bacteria">Bacteria</button>
+        <button aria-pressed="false" data-kind="fungi">Fungi</button>
+        <button aria-pressed="false" data-kind="cells">Single cells</button>
+        <button aria-pressed="false" data-kind="insects">Insects and mites</button>
+        <button aria-pressed="false" data-kind="bears">Water bears</button>
+        <button aria-pressed="false" data-kind="hosts">Hosts</button>
+      </div>
+      <p class="result-count" aria-live="polite">15 creatures</p>
+      <div class="entries creatures">
+        <article class="entry" id="noodle" style="--wash:#e99d83" data-kind="worms" data-keys="cat dog gut belly parasite rice grain Dipylidium caninum Mochi flea worm">
+          <a href="noodle.html"><img src="assets/cast/noodle-still.webp" loading="lazy" alt=""><strong>Noodle</strong><span>Flea tapeworm</span></a>
+        </article>
+        <article class="entry" id="pip" style="--wash:#efb963" data-kind="insects" data-keys="Mochi parasite bed insect">
+          <details>
+            <summary><img src="assets/cast/pip-still.webp" loading="lazy" alt=""><strong>Pip</strong><span>Cat flea</span></summary>
+            <div class="bio">
+              <i>Ctenocephalides felis</i>
+              <p>Pip lives in a cat’s fur. Young fleas live in the cat’s bed. They have no legs and eat the crumbs they find, mostly dried flea droppings.</p>
+              <p>Fleas carry young tapeworms from cat to cat.</p>
+              <a class="text-link" href="noodle.html">Meet Noodle <svg class="icon"><use href="#arrow"/></svg></a>
+            </div>
+          </details>
+        </article>
+        <article class="entry" id="waffle" style="--wash:#e5a19b" data-kind="insects" data-keys="Mochi parasite">
+          <details>
+            <summary><img src="assets/cast/waffle-still.webp" loading="lazy" alt=""><strong>Waffle</strong><span>Ear mite</span></summary>
+            <div class="bio"><i>Otodectes cynotis</i><p>Waffle lives on top of the skin in a cat’s ear. She feeds on tiny flakes. She’s about half a millimetre long.</p><p>From egg to grown-up takes about three weeks. A vet can treat ear mites.</p></div>
+          </details>
+        </article>
+        <article class="entry" id="lime" style="--wash:#b5cf73" data-kind="fungi" data-keys="cat Mochi fur fungus">
+          <details>
+            <summary><img src="assets/cast/lime-still.webp" loading="lazy" alt=""><strong>Lime</strong><span>Ringworm fungus</span></summary>
+            <div class="bio"><i>Microsporum canis</i><p>Ringworm is a fungus, not a worm. Lime lives on skin and hair. Her threads are far too thin to see.</p><p>Her spores can last a year or more in a dry home. Some infected hairs shine apple green under a special lamp.</p></div>
+          </details>
+        </article>
+        <article class="entry" id="cashew" style="--wash:#bca7d0" data-kind="cells" data-keys="Mochi parasite mouse belly">
+          <details>
+            <summary><img src="assets/cast/cashew-still.webp" loading="lazy" alt=""><strong>Cashew</strong><span>Toxoplasma</span></summary>
+            <div class="bio"><i>Toxoplasma gondii</i><p>Cashew is a single cell. She can make copies of herself in lots of animals, but can only have babies inside a cat, in its gut.</p><p>Infected mice lose some of their fear. Whether Cashew does it on purpose is still a mystery.</p></div>
+          </details>
+        </article>
+        <article class="entry" id="nacho" style="--wash:#ecca68" data-kind="bacteria" data-keys="dog Biscuit bacterium garden">
+          <details>
+            <summary><img src="assets/cast/nacho-still.webp" loading="lazy" alt=""><strong>Nacho</strong><span>Paw bacterium</span></summary>
+            <div class="bio"><i>Pseudomonas</i><p>Nacho is a single cell that lives between a dog’s toes.</p><p>Some dogs’ paws smell like corn chips. Nobody has proved which microbe makes the smell, but Nacho is one of the suspects.</p></div>
+          </details>
+        </article>
+        <article class="entry" id="poppy" style="--wash:#93c0c4" data-kind="insects" data-keys="dog Biscuit heartworm insect garden">
+          <details>
+            <summary><img src="assets/cast/poppy-still.webp" loading="lazy" alt=""><strong>Poppy</strong><span>Mosquito</span></summary>
+            <div class="bio"><p>Poppy lives in gardens and other places near still water.</p><p>Only female mosquitoes bite. They need blood to make eggs.</p></div>
+          </details>
+        </article>
+        <article class="entry" id="dilly" style="--wash:#d48977" data-kind="worms" data-keys="dog Biscuit parasite garden">
+          <details>
+            <summary><img src="assets/cast/dilly-still.webp" loading="lazy" alt=""><strong>Dilly</strong><span>Dog heartworm</span></summary>
+            <div class="bio"><i>Dirofilaria immitis</i><p>Dilly lives in the arteries of a dog’s lungs. A grown female is as long as a ruler.</p><p>Heartworm reaches a dog through a mosquito bite. Vets can prevent it.</p></div>
+          </details>
+        </article>
+        <article class="entry" id="teddy" style="--wash:#82b682" data-kind="bears" data-keys="tardigrade grass">
+          <details>
+            <summary><img src="assets/cast/teddy-still.webp" loading="lazy" alt=""><strong>Teddy</strong><span>Water bear</span></summary>
+            <div class="bio"><i>Milnesium tardigradum</i><p>Teddy is a tardigrade, about as small as a grain of sand. She lives in drops of water on moss.</p><p>When the moss dries, she pulls in her head and legs and becomes a dry little barrel called a tun. She can wait like that for years. Rain wakes her.</p><img class="tun" src="assets/cast/teddy-tun.webp" width="320" height="192" loading="lazy" alt="Teddy as a dry tun, with her head and legs pulled in."><p>Dried tardigrades have survived ten days in open space. Awake, Teddy is soft and easy to hurt.</p></div>
+          </details>
+        </article>
+        <article class="entry" id="willow" style="--wash:#a7bb69" data-kind="worms" data-keys="ant Peanut Button Clover moss grass parasite">
+          <details>
+            <summary><img src="assets/cast/willow-still.webp" loading="lazy" alt=""><strong>Willow</strong><span>Lancet liver fluke</span></summary>
+            <div class="bio"><i>Dicrocoelium dendriticum</i><p>Willow lives in a snail, then an ant, then a cow. She sits beside an ant’s brain.</p><p>As the evening cools, the ant climbs a blade of grass and bites down. Scientists think Willow does the steering. A cow that eats the grass may eat the ant too.</p></div>
+          </details>
+        </article>
+        <article class="entry" id="sprinkle" style="--wash:#ec9577" data-kind="insects" data-keys="garden bird Sprout">
+          <details>
+            <summary><img src="assets/cast/sprinkle-still.webp" loading="lazy" alt=""><strong>Sprinkle</strong><span>Hummingbird flower mite</span></summary>
+            <div class="bio"><i>Proctolaelaps kirmsei</i><p>Sprinkle is about half a millimetre long. She lives in firebush flowers.</p><p>She rides from flower to flower inside a hummingbird’s nose. She doesn’t hurt the bird.</p></div>
+          </details>
+        </article>
+        <article class="entry" id="pesto" style="--wash:#9abd62" data-kind="bacteria" data-keys="cow Clover gut bacterium">
+          <details>
+            <summary><img src="assets/cast/pesto-still.webp" loading="lazy" alt=""><strong>Pesto</strong><span>Grass-digesting bacterium</span></summary>
+            <div class="bio"><i>Ruminococcus flavefaciens</i><p>Pesto is a single cell. She lives in a cow’s rumen, the biggest part of its stomach.</p><p>She cuts tough grass fibre into sugar. The acids she leaves behind feed the cow.</p></div>
+          </details>
+        </article>
+        <article class="entry" id="popcorn" style="--wash:#e3ad62" data-kind="bacteria" data-keys="Walnut belly bacterium">
+          <details>
+            <summary><img src="assets/cast/popcorn-still.webp" loading="lazy" alt=""><strong>Popcorn</strong><span>Gut bacterium</span></summary>
+            <div class="bio"><i>Alistipes</i><p>Popcorn is a single cell in a ground squirrel’s gut.</p><p>She splits a waste called urea. Some of the nitrogen ends up in the sleeping squirrel’s muscles.</p></div>
+          </details>
+        </article>
+        <article class="entry dark-specimen" id="twinkle" style="--wash:#3b9ca9" data-kind="bacteria" data-keys="Dumpling sea ocean night bacterium">
+          <details>
+            <summary><img src="assets/cast/twinkle-still.webp" loading="lazy" alt=""><strong>Twinkle</strong><span>Glowing bacterium</span></summary>
+            <div class="bio"><i>Vibrio fischeri</i><p>Twinkle is a single cell in a pocket in a bobtail squid’s belly.</p><p>Alone she stays dark. Packed together, millions of them light up.</p></div>
+          </details>
+        </article>
+        <article class="entry dark-specimen" id="penny" style="--wash:#c48a50" data-kind="cells" data-keys="ancient pyramid desert stone fossil">
+          <details>
+            <summary><img src="assets/cast/penny-still.webp" loading="lazy" alt=""><strong>Penny</strong><span>Nummulite</span></summary>
+            <div class="bio"><i>Nummulites gizehensis</i><p>Penny lived on a warm sea floor about fifty million years ago.</p><p>She was one single cell, as wide as a coin. She added new rooms to her flat, round shell.</p><img class="tun" src="assets/cast/penny-cut-still.webp" width="620" height="617" loading="lazy" alt="The rooms inside Penny’s shell."></div>
+          </details>
+        </article>
+      </div>
+
+      <div class="host-section">
+        <h3>The animals they live with</h3>
+        <div class="entries hosts">
+          <article class="entry" id="mochi" style="--wash:#e7b278" data-kind="hosts" data-keys="fur ear gut">
+            <details><summary><img src="assets/cast/mochi-still.webp" loading="lazy" alt=""><strong>Mochi</strong><span>Cat</span></summary><div class="bio"><p>Mochi is sleepy and a bit vain. She’s playing every part at once. A real cat would rarely have all of these creatures.</p></div></details>
+          </article>
+          <article class="entry" id="biscuit" style="--wash:#e4c278" data-kind="hosts" data-keys="paw garden">
+            <details><summary><img src="assets/cast/biscuit-still.webp" loading="lazy" alt=""><strong>Biscuit</strong><span>Dog</span></summary><div class="bio"><p>Biscuit loves the sun and long walks.</p></div></details>
+          </article>
+          <article class="entry" id="peanut" style="--wash:#a6bd73" data-kind="hosts" data-keys="Willow moss grass">
+            <details><summary><img src="assets/cast/peanut-still.webp" loading="lazy" alt=""><strong>Peanut</strong><span>Wood ant</span></summary><div class="bio"><p>Peanut is a wood ant. She’s always busy.</p></div></details>
+          </article>
+          <article class="entry" id="button" style="--wash:#9ab887" data-kind="hosts" data-keys="Willow moss grass">
+            <details><summary><img src="assets/cast/button-still.webp" loading="lazy" alt=""><strong>Button</strong><span>Land snail</span></summary><div class="bio"><p>Button is a land snail.</p></div></details>
+          </article>
+          <article class="entry" id="clover" style="--wash:#b6ca78" data-kind="hosts" data-keys="Pesto rumen meadow">
+            <details><summary><img src="assets/cast/clover-still.webp" loading="lazy" alt=""><strong>Clover</strong><span>Cow</span></summary><div class="bio"><p>Clover is a peaceful cow. She thinks mostly about grass.</p></div></details>
+          </article>
+          <article class="entry" id="dumpling" style="--wash:#74b8c5" data-kind="hosts" data-keys="Twinkle ocean night sea">
+            <details><summary><img src="assets/cast/dumpling-still.webp" loading="lazy" alt=""><strong>Dumpling</strong><span>Bobtail squid</span></summary><div class="bio"><p>Dumpling is shorter than your thumb. Millions of glowing bacteria live in a pocket in her belly.</p></div></details>
+          </article>
+          <article class="entry" id="pancake" style="--wash:#d69b63" data-kind="hosts" data-keys="desert pyramid">
+            <details><summary><img src="assets/cast/pancake-still.webp" loading="lazy" alt=""><strong>Pancake</strong><span>Camel</span></summary><div class="bio"><p>Pancake is a camel. He’s never in a hurry.</p></div></details>
+          </article>
+          <article class="entry" id="sprout" style="--wash:#77ad98" data-kind="hosts" data-keys="bird Sprinkle flower">
+            <details><summary><img src="assets/cast/sprout-still.webp" loading="lazy" alt=""><strong>Sprout</strong><span>Rufous-tailed hummingbird</span></summary><div class="bio"><p>Sprout is a rufous-tailed hummingbird, always in a hurry.</p></div></details>
+          </article>
+          <article class="entry" id="walnut" style="--wash:#c6a17b" data-kind="hosts" data-keys="Popcorn burrow winter">
+            <details><summary><img src="assets/cast/walnut-asleep-still.webp" loading="lazy" alt=""><strong>Walnut</strong><span>Thirteen-lined ground squirrel</span></summary><div class="bio"><p>Walnut is a thirteen-lined ground squirrel who sleeps in a burrow through the winter.</p></div></details>
+          </article>
+        </div>
+      </div>
+      <div class="no-results" hidden>
+        <p>No creatures match that search.</p>
+        <button class="primary" id="reset-guide">Show all creatures</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="closing">
+    <svg viewBox="0 0 1440 360" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 148Q391-19 704 125T1440 93V360H0Z" fill="#2d4951"/>
+      <path d="M0 214Q226 99 546 202T1095 196T1440 174V360H0Z" fill="#1e2a3a"/>
+      <g fill="#f2cd83"><circle cx="212" cy="200" r="3"/><circle cx="310" cy="144" r="4"/><circle cx="419" cy="193" r="2"/><circle cx="995" cy="170" r="4"/><circle cx="1173" cy="144" r="3"/><circle cx="1262" cy="200" r="5"/></g>
+    </svg>
+    <img src="assets/cast/mochi-asleep-still.webp" width="1143" height="436" loading="lazy" alt="Mochi, still fast asleep.">
+    <p>Goodnight, Mochi.</p>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="TeenyTinyology home">teeny tiny <span><i></i>logy</span></a>
+    <a href="#guide">Field guide</a>
+    <a href="noodle.html#short">Watch a Short</a>
+    <a href="#top">Back to the top ↑</a>
+  </div>
+</footer>
+
+<dialog class="profile" aria-labelledby="profile-name">
+  <button class="close-dialog round" aria-label="Close profile">×</button>
+  <div class="profile-content"></div>
+</dialog>
+</body>
+</html>

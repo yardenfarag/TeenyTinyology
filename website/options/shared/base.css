@@ -1,0 +1,26 @@
+/* Shared by the four dark options: fonts, reset, the logo. Everything else belongs to each option. */
+@font-face{font-family:Outfit;src:url(../../mockup/assets/fonts/outfit-variable.ttf);font-weight:100 900}
+@font-face{font-family:Nunito;src:url(../../mockup/assets/fonts/nunito-400-normal.ttf);font-weight:400}
+@font-face{font-family:Nunito;src:url(../../mockup/assets/fonts/nunito-700-normal.ttf);font-weight:700}
+@font-face{font-family:Nunito;src:url(../../mockup/assets/fonts/nunito-800-normal.ttf);font-weight:800}
+@font-face{font-family:Nunito;src:url(../../mockup/assets/fonts/nunito-400-italic.ttf);font-style:italic}
+@font-face{font-family:Fredoka;src:url(../../mockup/assets/fonts/fredoka-600-normal.ttf);font-weight:600}
+@font-face{font-family:Caveat;src:url(../../mockup/assets/fonts/caveat-700-normal.ttf);font-weight:700}
+@font-face{font-family:Cormorant;src:url(../../mockup/assets/fonts/cormorant-garamond-variable.ttf);font-weight:300 700}
+@font-face{font-family:Lora;src:url(../../mockup/assets/fonts/lora-variable.ttf);font-weight:400 700}
+*{box-sizing:border-box}
+html{color-scheme:dark;-webkit-text-size-adjust:100%}
+body{margin:0;overflow-x:clip;-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid #f2b84b;outline-offset:4px;border-radius:6px}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.logo{font:600 27px/1 Outfit,sans-serif;letter-spacing:-.03em;color:#f3ead8;text-decoration:none;white-space:nowrap;display:inline-flex;align-items:center;min-height:44px}
+.logo b{font-weight:600;color:#f2b84b;display:inline-flex;align-items:baseline;margin-left:.22em}
+.logo svg{width:.78em;height:.78em;transform:translateY(.17em);overflow:visible}
+
+/* Poppy's legs are dark: a thin pale edge keeps them visible on a dark page */
+img[src*="/poppy"]{filter:drop-shadow(0 0 1px #c9d3ea) drop-shadow(0 0 1px #c9d3ea)}
