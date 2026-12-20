@@ -575,3 +575,13 @@ The full notes are in each episode's `lessons_new.md`; these are the ones worth 
 - **Run the layout check after the last fix and before the render starts** (e014, **repeat** of e010).
 - **The "still scene" check compares with the episode's own average** (e029, e030): one fast zoom or much moving water gets calm
   scenes flagged. Confirm by eye on a strip.
+
+### From e035 (owl and blind snake)
+- **Before saying "just one study", search for newer studies, also on related species** (a second owl-and-snake study had come
+  out a year earlier). An old radio page is no proof that nobody looked again.
+- **A mark drawn on top of a character takes the same squash as the body**, or it floats off in the crouch.
+- **An owl grabs with her feet, and prey held in the feet is drawn in front of the tail and under the toes** (`chestnut.fly(grip=)`).
+  Pull a long animal out along its own tunnel; never blend it straight through the soil.
+- **Swap a flying pose for a perched one on a cut, or open the wings over 5-6 frames** (`spread`). Repeat of e019, e033.
+- **A light from above on a bending body**: let the light and dark stripes thin out where it turns, never flip sides in one step.
+- **Young ants are legless grubs, termites have no narrow waist.**
