@@ -76,7 +76,11 @@ def _font(path, px):
 
 
 def width(txt, size, bold=False, italic=False, fam=None, semibold=False):
-    return _font(_file(fam, bold, italic, semibold), int(round(size * 4))).getlength(txt) / 4
+    """Advance width of txt at `size` user units. Measured at the same whole-pixel size `draw` rasterises at (on an
+    unscaled context), so a measured word never comes out narrower than it draws. Measuring at 4x size used to give
+    words a few px narrower than drawn, which ate the space after them in captions ("buffaloismade", e036 judge)."""
+    px = max(1, int(round(size)))
+    return _font(_file(fam, bold, italic, semibold), px).getlength(txt) * size / px
 
 
 _cache = OrderedDict()

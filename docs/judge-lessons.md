@@ -585,3 +585,32 @@ The full notes are in each episode's `lessons_new.md`; these are the ones worth 
 - **Swap a flying pose for a perched one on a cut, or open the wings over 5-6 frames** (`spread`). Repeat of e019, e033.
 - **A light from above on a bending body**: let the light and dark stripes thin out where it turns, never flip sides in one step.
 - **Young ants are legless grubs, termites have no narrow waist.**
+
+### From e036 (ants, elephants and lions; pass 1)
+- **"X sees Y" is drawn from X's side** (**repeat** of e029 "it hides her"): on the verb the one who sees faces the other, lifts
+  the head and pricks the ears, and the sight line starts at THEIR eye. Animals walking away read as "she sees them".
+- **Every link of a cause-and-effect chain gets its own picture** (**repeat**, visual payoff ×11): a "swarm" is 15+ bodies, each
+  50+ px on a phone (push in or use a lens), and the bite lands with a reaction (the trunk jerks back).
+- **"Kill" needs contact and a result that stays**: attackers gang onto the victim, who ends on her back, legs up, and stays on
+  screen. No blood. "Eat their young" = the brood pile visibly shrinks. A fade-out reads as "they left".
+- **Frame 0 carries a headline pill that is not the spoken hook** (**repeat** of e001): near y 300-350, clear of the watermark
+  badge (y 202-306); the main animal whole and centred.
+- **Measure text at the size it is drawn** (**repeat** of the `scene.label` 4x bug): `text.width` measured at 4x and divided,
+  so captions lost the space after a word ("buffaloismade"). Fixed in the engine: `text.width` now measures at the draw size.
+- **Circle the place the source names** (**repeat**, viewers check Wikipedia): the ring sat on Madagascar, the sources say
+  Mauritius. Check map points and coastlines (the Horn of Africa) against real coordinates; Ol Pejeta is about 0° N, 37° E.
+- **A comparison label needs its other half** (**repeat** of e011): "5-7x more trees broken" + "than where guards survive".
+- **A scene ends after its caption** (**repeat**): start the next place's shot at `next_line.start - 0.05`.
+- **Show the whole size-comparison object** (**repeat** of e034): scale the lens contents so the rice grain fits whole.
+- **Fade a lens as one group** (rim and contents together), or a dark disc flashes for a few frames.
+- **"It fights back" needs an action and a reaction**: a horn toss and a step, a flinch from the lion; a whoosh, not a boing.
+- (pass 2) **A "distant" animal stands near the horizon, small, far from any face** (**repeat** of e012): feet on the horizon
+  line, ~100 px, open grass and a trunk between it and the hero. At the hero's ground line it reads as a toy she sniffs.
+- (pass 2) **A pinned pose ignores a reaction pose**: `elephant` `branch` pins the trunk tip, so `flinch` did nothing. Move the
+  pinned target itself (20-30 px, ease out) and frame the eye so the squint is seen.
+- (pass 2) **Two animals at two depths, never stacked**: the back one smaller and clearly higher, head above the front one's
+  back line and to one side; a chin on another's head reads as a two-headed animal. Pans that reveal them last ≥ 0.6 s.
+- (pass 2) **Cut every scene at `next_line.start - 0.05`** unless the caption belongs with the next picture (**repeat**).
+- (pass 2) **Map routes end on a coast**: smoothed curves cut corners over land; keep every control point at sea.
+- (pass 3) **A moved route must not end under a label** (**repeat** of "a label covers what it should show"): after moving map
+  routes, check every end dot is visible; the Kenya bubble swallowed the Asia ship.
