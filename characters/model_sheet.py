@@ -706,9 +706,11 @@ CELLS = {
 }
 
 # e036 on: each character's cells live in characters/cells/<name>.py
-from characters.cells import buffalo as _cb, chili as _cc, elephant as _ce, nugget as _cn, whiskey as _cw  # noqa: E402
+from characters.cells import (buffalo as _cb, chili as _cc, clementine as _cl, elephant as _ce, nugget as _cn,  # noqa: E402
+                              whiskey as _cw, ziti as _cz)
 
-for _m, _k in ((_cc, "CELLS_CHILI"), (_cn, "CELLS_NUGGET"), (_ce, "CELLS_ELEPHANT"), (_cb, "CELLS_BUFFALO"), (_cw, "CELLS_WHISKEY")):
+for _m, _k in ((_cc, "CELLS_CHILI"), (_cn, "CELLS_NUGGET"), (_ce, "CELLS_ELEPHANT"), (_cb, "CELLS_BUFFALO"), (_cw, "CELLS_WHISKEY"),
+               (_cl, "CELLS_CLEMENTINE"), (_cz, "CELLS_ZITI")):
     CELLS.update(getattr(_m, _k))
 
 

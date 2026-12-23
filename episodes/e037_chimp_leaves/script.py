@@ -1,0 +1,72 @@
+"""Episode 037 narration: Clementine (chimpanzee) and Ziti (nodule worm). Lines and names approved by the owner 2026-12-23.
+
+Pauses are seconds of silence after each line. "|" marks a caption break (never spoken).
+Hedges (rows of facts.md): "scientists think" (11); "can" (6); "about" (10); the finds are past tense, one case each (12).
+"""
+from engine.voice import Line
+
+SCRIPT = [
+    Line("hook", "This chimp is swallowing | hairy leaves whole, | and they're not food.", 0.9),
+    Line("clementine", "This is Clementine. | She's a chimpanzee, | and today she feels unwell.", 0.7),
+    Line("ziti", "This is Ziti. | He's a worm, | shorter than a paperclip.", 0.6),
+    Line("gut", "He lives in Clementine's gut, | holding on to the wall, | and he's not alone.", 0.8),
+    Line("rain", "In the rainy season, | chimps swallow more young worms | with the plants they eat.", 0.6),
+    Line("pain", "And these worms | can cause belly pain.", 0.9),
+    Line("morning", "So early in the morning, | before breakfast, | Clementine picks a rough leaf.", 0.6),
+    Line("fold", "She folds it with her tongue, | and swallows it | without chewing.", 0.6),
+    Line("more", "Then another. | And another.", 0.6),
+    Line("fifty", "Some chimps swallow | more than fifty.", 0.9),
+    Line("rush", "A meal takes about a day | to pass through a chimp. | These leaves take | about six hours.", 0.8),
+    Line("sweep", "Scientists think | the rough leaves rub the worms loose, | and the rush | carries them away.", 0.7),
+    Line("grip", "Ziti loses his grip.", 0.9),
+    Line("out", "That afternoon, | the leaves come out, | still folded.", 0.6),
+    Line("found", "In leaves like these, | scientists found live worms | trapped in the folds.", 0.6),
+    Line("tugs", "Two were stuck so tightly, | it took three tugs | to pull them off.", 1.0),
+    Line("poison", "The worms were still alive, | so the leaves | hadn't poisoned them. | They had swept them out.", 1.0),
+    Line("test", "When captive chimps | were given rough leaves, | two did this | on their first try.", 0.5),
+    Line("watch", "Four more did it | after watching one of them.", 0.9),
+    Line("lunch", "Now Clementine | is ready for lunch.", 0.6),
+    Line("end", "And this time, | she chews.", 1.4),
+]
+
+# (line_id, word or None, effect, gain, offset): every sound effect, anchored to a word that appears once in its line
+SFX = [
+    ("hook", "swallowing", "gulp", 0.06, 0.25),
+    ("hook", "hairy", "ruffle", 0.05, 0.0),
+    ("clementine", "Clementine", "sparkle", 0.08, 0.0),
+    ("clementine", "unwell", "bubbles", 0.04, 0.0),
+    ("ziti", "Ziti", "sparkle", 0.08, 0.0),
+    ("ziti", "paperclip", "pop", 0.05, 0.0),
+    ("gut", "holding", "boing", 0.04, 0.0),
+    ("gut", "alone", "pop", 0.05, 0.0),
+    ("rain", "rainy", "splash", 0.035, 0.0),
+    ("rain", "swallow", "gulp", 0.05, 0.0),
+    ("pain", "pain", "bubbles", 0.045, 0.0),
+    ("morning", "early", "birdsong", 0.03, 0.0),
+    ("morning", "picks", "snap", 0.05, 0.0),
+    ("fold", "folds", "ruffle", 0.06, 0.0),
+    ("fold", "swallows", "gulp", 0.06, 0.2),
+    ("more", "Then", "gulp", 0.05, 0.55),
+    ("more", "And", "gulp", 0.05, 0.55),
+    ("fifty", "fifty", "chime", 0.05, 0.0),
+    ("rush", "day", "tick", 0.05, 0.0),
+    ("rush", "six", "whoosh", 0.06, 0.0),
+    ("sweep", "rub", "scratch", 0.045, 0.0),
+    ("sweep", "rush", "whoosh", 0.06, 0.0),
+    ("grip", "loses", "boing", 0.06, 0.0),
+    ("out", "out", "pop", 0.06, 0.0),
+    ("out", "folded", "ruffle", 0.05, 0.0),
+    ("found", "found", "click", 0.04, 0.0),
+    ("found", "trapped", "blip", 0.045, 0.0),
+    ("tugs", "three", "boing", 0.04, 0.0),
+    ("tugs", "tugs", "boing", 0.035, 0.0),
+    ("tugs", "pull", "boing", 0.035, 0.0),
+    ("tugs", "off", "pop", 0.06, 0.0),
+    ("poison", "alive", "shimmer", 0.05, 0.0),
+    ("poison", "swept", "ruffle", 0.06, 0.0),
+    ("test", "given", "ruffle", 0.05, 0.0),
+    ("test", "first", "gulp", 0.05, 0.0),
+    ("watch", "watching", "blip", 0.04, 0.0),
+    ("lunch", "lunch", "chime", 0.06, 0.0),
+    ("end", "chews", "sparkle", 0.05, 0.0),
+]

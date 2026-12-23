@@ -614,3 +614,17 @@ The full notes are in each episode's `lessons_new.md`; these are the ones worth 
 - (pass 2) **Map routes end on a coast**: smoothed curves cut corners over land; keep every control point at sea.
 - (pass 3) **A moved route must not end under a label** (**repeat** of "a label covers what it should show"): after moving map
   routes, check every end dot is visible; the Kenya bubble swallowed the Asia ship.
+
+## e037 (chimp and leaves)
+- **A faster trip needs a shorter road that ends**: two equal gut tubes with the load stopped at 6 of 24 hours read as "stuck". End
+  each tube at its own hour and let the load drop out of the open end.
+- **A push-in must not cut the neighbours' heads** (**repeat** of heads in the badge corner): when several faces share a table, cut
+  to one of them alone instead of zooming in on the group.
+- **"Them" means all of them** (**repeat**, visual payoff): if two are stuck, the tool pulls two, and both come off on the word.
+- **Something drops while she walks on**: a walk pose frozen for a second reads as a statue; keep the step cycle running.
+- **Loose bodies of one colour leave one at a time**, up and over, never across each other or the hero.
+- **Chewing = lips closed, jaw grinding, a full cheek**; a mouth that opens and shuts empty looks like talking.
+- **A lens thread over dark fur is cream, and it starts at the thing shown** (the leaf in her hand, not her chin).
+- (pass 2) **An arm folded back over its own shoulder must not fade with it**: `_limb` fades the root into the body, so a hand on the
+  belly lost its wrist and looked cut off. Use `solid=` for a forearm that lies across the trunk, and look at every new pose at full size.
+- (pass 2) **Watchers look at the one they copy**: turn or tilt each head to that one animal and ring it; facing "roughly that way" says someone else.
