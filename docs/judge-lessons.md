@@ -628,3 +628,17 @@ The full notes are in each episode's `lessons_new.md`; these are the ones worth 
 - (pass 2) **An arm folded back over its own shoulder must not fade with it**: `_limb` fades the root into the body, so a hand on the
   belly lost its wrist and looked cut off. Use `solid=` for a forearm that lies across the trunk, and look at every new pose at full size.
 - (pass 2) **Watchers look at the one they copy**: turn or tilt each head to that one animal and ring it; facing "roughly that way" says someone else.
+
+## e038 (penguin's packed lunch)
+- **Look for a photo of the action, not only of the animal**: the real egg hand-over photo showed the neck folded and the beak straight down.
+  An even bend from hip to head reads as a rubber hoop: lower back upright, neck drawn in, body tipped a little (`bagel.reach`, `tuck`).
+- **Food in a mouth is clipped to the gap between the jaws** and drawn before them, or it sticks to the cheek; it enters on the verb, then a swallow.
+- **A flap that opens shares one outline with the body**: stroke its edge BEFORE the body is filled. Fading one line into another leaves
+  doubled, smudged or missing edges. Look at it at 0, 0.25, 0.5, 0.75 and 1, full size.
+- **Feet that fill the frame are new art** (**repeat** of "bigger than 2x"): rounded toes, a web, dark claws growing out of the toes.
+- **Waves pass behind animals on the shore**: paint beach, surf, then the birds on their own clear layer.
+- **No trees where none grow**: jagged snow lines on far mountains read as pine trees (the sub-Antarctic islands have none).
+- **A broken shell has weight**: pieces fly, land and stay in the next shot; nothing fades out in mid-air.
+- (pass 2) **Whoever moves a thing touches it from the first frame**: the beak hooks the far side of the egg and stays there.
+- (pass 3) **He gets under the egg, it does not climb onto him**: beak rolls it, it lies still, the feet shuffle in.
+- (pass 3) **"Many more died" is not "all died"**: keep some of the crowd alive in the picture.

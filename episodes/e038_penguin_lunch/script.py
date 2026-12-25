@@ -1,0 +1,71 @@
+"""Episode 038 narration: Bagel (king penguin dad), Tater (stomach bacterium), Puff (chick). Approved by the owner 2026-12-25.
+
+Pauses are seconds of silence after each line. "|" marks a caption break (never spoken).
+Hedges (rows of facts.md): "scientists think it helps" (9); "many more" = compared with digesting birds (7).
+"""
+from engine.voice import Line
+
+SCRIPT = [
+    Line("hook", "This penguin is carrying a meal | in his belly, | and he's not going to eat it.", 0.9),
+    Line("bagel", "This is Bagel. | He's a king penguin, | and he's going to be a dad.", 0.6),
+    Line("sea", "He's back from the sea | with a belly full of food.", 0.6),
+    Line("egg", "Now it's his turn | to keep the egg warm, | on top of his feet.", 0.6),
+    Line("fast", "He won't eat again | for weeks.", 0.9),
+    Line("chick", "But the food inside him | isn't for him. | It's for the chick.", 0.8),
+    Line("problem", "There's just one problem.", 0.6),
+    Line("tater", "This is Tater. | She's a bacterium, | and she loves leftovers.", 0.8),
+    Line("heat", "Bagel's belly is as warm | as a hot bath. | In that heat, | fish would soon go bad.", 0.9),
+    Line("slow", "So Bagel's stomach | does something strange. | It slows down, | and turns less acidic.", 0.6),
+    Line("own", "He doesn't decide to do it. | His body does it on its own.", 0.7),
+    Line("suit", "That saves the food, | but it should suit Tater perfectly.", 0.6),
+    Line("barely", "Yet she barely grows.", 0.9),
+    Line("looked", "Scientists looked inside penguins | that were saving food, | and found many more dead bacteria | than in penguins | that were digesting.", 0.7),
+    Line("protein", "They also found a tiny protein | that fights germs. | It's called spheniscin.", 0.8),
+    Line("longer", "The longer the food is stored, | the more spheniscin there is.", 0.6),
+    Line("fresh", "Scientists think | it helps keep the meal fresh.", 1.0),
+    Line("weeks", "Two weeks go by. | Then three.", 0.9),
+    Line("puff", "The egg hatches. | This is Puff.", 0.8),
+    Line("hungry", "Puff is hungry, | and mum is still out at sea.", 0.6),
+    Line("covered", "But dad has it covered.", 1.1),
+    Line("end", "Lunch is three weeks old. | And it's still good.", 1.4),
+]
+
+# (line_id, word or None, effect, gain, offset): every sound effect, anchored to a word that appears once in its line
+SFX = [
+    ("hook", "carrying", "wind", 0.03, 0.0),
+    ("hook", "belly", "bubbles", 0.045, 0.0),
+    ("bagel", "Bagel", "sparkle", 0.08, 0.0),
+    ("bagel", "dad", "chime", 0.05, 0.0),
+    ("sea", "sea", "splash", 0.05, 0.0),
+    ("sea", "full", "gulp", 0.05, 0.0),
+    ("egg", "egg", "pop", 0.05, 0.0),
+    ("egg", "feet", "ruffle", 0.05, 0.0),
+    ("fast", "weeks", "wind", 0.035, 0.0),
+    ("chick", "inside", "bubbles", 0.035, 0.0),
+    ("chick", "chick", "chime", 0.05, 0.0),
+    ("problem", "problem", "blip", 0.05, 0.0),
+    ("tater", "Tater", "sparkle", 0.08, 0.0),
+    ("tater", "leftovers", "slurp", 0.05, 0.0),
+    ("heat", "warm", "bubbles", 0.04, 0.0),
+    ("heat", "bad", "boing", 0.04, 0.0),
+    ("slow", "slows", "hum", 0.02, 0.0),
+    ("slow", "less", "bubbles", 0.03, 0.0),
+    ("own", "own", "shimmer", 0.04, 0.0),
+    ("suit", "saves", "chime", 0.045, 0.0),
+    ("suit", "perfectly", "boing", 0.04, 0.0),
+    ("barely", "barely", "blip", 0.04, 0.0),
+    ("looked", "looked", "click", 0.04, 0.0),
+    ("looked", "dead", "blip", 0.035, 0.0),
+    ("protein", "tiny", "sparkle", 0.06, 0.0),
+    ("protein", "fights", "pop", 0.045, 0.0),
+    ("longer", "more", "shimmer", 0.05, 0.0),
+    ("fresh", "fresh", "chime", 0.05, 0.0),
+    ("weeks", "Two", "whoosh", 0.04, 0.0),
+    ("weeks", "three", "whoosh", 0.045, 0.0),
+    ("puff", "hatches", "crunch", 0.05, 0.0),
+    ("puff", "Puff", "sparkle", 0.08, 0.0),
+    ("hungry", "hungry", "chirp", 0.05, 0.35),
+    ("hungry", "sea", "splash", 0.035, 0.0),
+    ("covered", "covered", "gulp", 0.05, 0.3),
+    ("end", "good", "sparkle", 0.05, 0.0),
+]
